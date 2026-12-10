@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Sara Abia: marketing analytics and growth</title>
 <meta name="claude:search" content="A personal portfolio website for a data science and social media strategist. Visitors scroll through an animated night-sky hero, a rotating 3D carousel of project cards, a list of selected work, an experience timeline and a skills section. Each card opens a black and white case study page with role, tools, results and images.">
 <meta name="description" content="Sara Abia is a data scientist who works in marketing. She measures what customers respond to and builds AI tools that act on it. B.Sc. Data Science, Warwick. M.S. Digital Social Media, USC Annenberg.">
@@ -292,6 +293,9 @@ footer a{color:inherit}
 .rb-tile.shot .sh img{width:100%;height:100%;object-fit:cover;display:block}
 .rb-tile.shot .t{font-size:clamp(22px,1.9vw,28px)}
 .rb-tile.shot .t .d{font-size:14px;margin-top:8px}
+.mmenu{display:none;min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid rgba(245,239,230,.6);background:none;color:var(--cream);font:500 13px 'IBM Plex Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.mnav{display:none}
+@media (max-width:760px){.brand{white-space:nowrap;font-size:21px}.nav .aa{display:none}.mmenu{display:inline-flex;align-items:center}.mnav.open{display:flex;flex-direction:column;position:absolute;left:0;right:0;top:84px;z-index:20;background:#0D0B24;padding:6px 24px 16px}.mnav a{color:var(--cream);text-decoration:none;padding:14px 0;border-bottom:1px solid rgba(245,239,230,.12);font:500 14px 'IBM Plex Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase}}
 </style>
 </head>
 <body>
@@ -303,13 +307,16 @@ footer a{color:inherit}
   <header>
     <a href="#top" class="brand serif">Sara Abia</a>
     <nav class="nav" aria-label="Main">
-      <a href="#work" class="hide">Work</a>
-      <a href="#experience" class="hide">Experience</a>
-      <a href="#about" class="hide">About</a>
-      <a href="https://github.com/saraabia" class="hide">GitHub</a>
-      <a href="#contact" class="hide">Contact</a>
+      <a href="work.html" class="hide">Work</a>
+      <a href="about.html" class="hide">About</a>
+      <a href="blog.html" class="hide">Blog</a>
+      <a href="contact.html" class="hide">Contact</a>
       <button type="button" class="aa" id="aa" aria-pressed="false" aria-label="Larger text">Aa</button>
-      <a href="resume.pdf" class="pill">Resume</a>
+      <a href="resume.html" class="pill">Resume</a>
+      <button type="button" class="mmenu" id="mmenu" aria-expanded="false" aria-controls="mnav">Menu</button>
+    </nav>
+    <nav class="mnav" id="mnav" aria-label="Mobile">
+      <a href="work.html">Work</a><a href="about.html">About</a><a href="blog.html">Blog</a><a href="resume.html">Resume</a><a href="contact.html">Contact</a>
     </nav>
   </header>
   <div class="hero-in">
@@ -368,8 +375,8 @@ footer a{color:inherit}
     <ol class="xp-list">
       <li><div class="when mono">Oct 2026 to now</div><div><h3>Marrakech LA <span>Marketing and Communications Lead</span></h3><p>Lead marketing and communications for a newly opened Moroccan restaurant on Melrose: SEO, paid ads and social media. Built its AR menu and the Found in LA feature.</p></div></li>
       <li><div class="when mono">Jan to Apr 2026</div><div><h3>USC × Marimix Consumer Brand Campaign <span>Analytics and Insights Lead</span></h3><p>Led performance tracking and analysis for a plant-based snack brand’s paid campaigns on Reddit and Instacart and its email program. My A/B analysis found the creative that drove 56% of Reddit delivery, and email opened at 40.43%, 15 points above benchmark.</p></div></li>
-      <li><div class="when mono">2020 to 2024</div><div><h3>Riad Deux Palmiers, Marrakech <span>Marketing and Communications</span></h3><p>Ran marketing and guest operations at a boutique property serving 300+ international guests from Europe, the Middle East and North America. Built an AI content engine from guest reviews and booking data.</p></div></li>
-      <li><div class="when mono">Spring internship</div><div><h3>Goldman Sachs, London <span>Spring Intern, Engineering Division</span></h3><p>Conceptualized and designed a consumer expense tracker and pitched it to a panel of investors. Our concept won Best Design.</p></div></li>
+      <li><div class="when mono">2020 to 2024</div><div><h3>Riad Deux Palmiers, Marrakech <span>Operations Lead</span></h3><p>Ran guest operations and marketing at a boutique property serving 300+ international guests from Europe, the Middle East and North America. Built an AI content engine from guest reviews and booking data.</p></div></li>
+      <li><div class="when mono">Apr 2022</div><div><h3>Goldman Sachs, London <span>Spring Intern, Engineering Division</span></h3><p>Conceptualized and designed a consumer expense tracker and pitched it to a panel of investors. Our concept won Best Design.</p></div></li>
       <li><div class="when mono">Sep to Nov 2021</div><div><h3>OCP Group <span>Machine Learning Research Intern</span></h3><p>Joint research project with MIT on finding optimal weather conditions in Morocco.</p></div></li>
     </ol>
   </div>
@@ -394,7 +401,8 @@ footer a{color:inherit}
   <p class="big serif">I have worked in Marrakech, London and Los Angeles. <em>I read customers in English, French and Arabic, and in the data.</em></p>
   <p class="small">I trained as a data scientist at Warwick, ran marketing and guest operations for a boutique property in Marrakech, and now study digital social media at USC Annenberg. Most marketers can report what happened. I can test why it happened, then build the tool that does it again. I am open to marketing analytics, growth and product marketing roles.</p>
   <div id="contact" class="contact">
-    <a href="mailto:abia@usc.edu" class="btn btn-blue">Contact me</a>
+    <a href="contact.html" class="btn btn-blue">Contact me</a>
+    <a href="about.html" class="lnk mono">More about me</a>
     <a href="resume.pdf" class="lnk mono">Download resume</a>
   </div>
 </section>
@@ -402,7 +410,7 @@ footer a{color:inherit}
 <footer class="mono">
   <div class="in">
     <span>Sara Abia · Los Angeles</span>
-    <span style="display:flex;gap:24px"><a href="https://github.com/saraabia">GitHub</a><a href="mailto:abia@usc.edu">Email</a></span>
+    <span style="display:flex;flex-wrap:wrap;gap:24px"><a href="work.html">Work</a><a href="about.html">About</a><a href="blog.html">Blog</a><a href="resume.html">Resume</a><a href="contact.html">Contact</a><a href="https://github.com/saraabia" target="_blank" rel="noopener noreferrer">GitHub</a></span>
   </div>
 </footer>
 
@@ -423,7 +431,7 @@ footer a{color:inherit}
     <div id="pg-gallery" class="gallery"></div>
     <div id="pg-links" class="links"></div>
     <div class="foot">
-      <span class="btns"><a href="mailto:abia@usc.edu" class="btn btn-blue" style="height:48px;padding:0 24px">Contact me</a><a href="resume.pdf" class="btn btn-line" style="height:48px;padding:0 24px">Download resume</a></span>
+      <span class="btns"><a href="contact.html" class="btn btn-blue" style="height:48px;padding:0 24px">Contact me</a><a href="resume.pdf" class="btn btn-line" style="height:48px;padding:0 24px">Download resume</a></span>
       <button type="button" class="pg-btn" id="pg-next"></button>
     </div>
   </div>
@@ -693,6 +701,9 @@ $('pg-next').addEventListener('click', function () { openPg((cur + 1) % WORK.len
 addEventListener('keydown', function (e) { if (e.key === 'Escape' && cur >= 0) closePg(); });
 var m = location.hash.match(/^#story-(\d+)$/);
 if (m && WORK[+m[1] - 1]) openPg(+m[1] - 1);
+</script>
+<script>
+(function(){var b=document.getElementById('mmenu'),n=document.getElementById('mnav');if(!b)return;b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});})();
 </script>
 </body>
 </html>

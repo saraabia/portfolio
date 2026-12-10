@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Reading a Form 990 the way a donor would: Sara Abia</title>
+<meta name="description" content="A charity’s Form 990 is the closest thing a donor has to a receipt. Here is how to read one in ten minutes, using World Central Kitchen’s 2024 numbers.">
+<meta property="og:title" content="Reading a Form 990 the way a donor would: Sara Abia">
+<meta property="og:description" content="A charity’s Form 990 is the closest thing a donor has to a receipt. Here is how to read one in ten minutes, using World Central Kitchen’s 2024 numbers.">
+<meta property="og:image" content="https://saraabia.github.io/portfolio/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E1A5C'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia' font-size='34' fill='%23F5EFE6'%3ESA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="top">
+<header class="hd">
+  <a href="index.html" class="brand">Sara Abia</a>
+  <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="work.html">Work</a>
+    <a href="about.html">About</a>
+    <a href="blog.html" aria-current="page">Blog</a>
+    <a href="resume.html">Resume</a>
+    <a href="contact.html">Contact</a>
+    <button type="button" class="aa" id="aa" aria-pressed="false" aria-label="Larger text">Aa</button>
+  </nav>
+</header>
+<div class="ph">
+  <p class="k mono">Blog</p>
+  <h1>Reading a Form 990 the way a donor would</h1>
+  
+</div>
+</div>
+<main id="main">
+<article class="wrap post">
+<p class="meta">December 2026 · 4 min read · Data storytelling</p>
+<p>About 90 cents of every dollar World Central Kitchen spent in 2024 went to programs. I found that number in ten minutes, in a document most donors never open.</p>
+<p>A Form 990 is the yearly return a US charity files with the IRS. Audited financial statements cover the same ground in more detail. Together, they are the closest thing a donor has to a receipt.</p>
+<figure><img src="img/donation-calculator.jpg" alt="Donation calculator showing how $100 splits between programs, management and fundraising"><figcaption>My dashboard: move the slider and watch where a donation goes.</figcaption></figure>
+<h2>Step 1: find the expense table</h2>
+<p>Skip the narrative pages. Go to the statement of functional expenses. On the 990, it is Part IX.</p>
+<p>This table splits every dollar into three groups the IRS requires: programs, management and general, and fundraising.</p>
+<h2>Step 2: divide programs by the total</h2>
+<p>World Central Kitchen spent $313.1 million in 2024. Programs took $281.9 million, which is 90%. Management took 5.7% and fundraising 4.2%.</p>
+<p>CharityWatch treats 75% as the bar for an efficient relief group. World Central Kitchen clears it by 15 points.</p>
+<h2>Step 3: look inside programs</h2>
+<p>The biggest line tells you what the charity actually buys. Here, food itself cost $189.3 million, or 60.5% of all spending.</p>
+<p>Many large relief groups spend more on logistics, staff or grants than on the relief item. This one spends most on the meals.</p>
+<h2>Step 4: compare two years</h2>
+<p>Spending rose 15.3% from $271.5 million in 2023. The program share held steady at 90%, so growth did not come at the cost of efficiency.</p>
+<h2>Step 5: be careful with “meals per dollar”</h2>
+<p>The charity reported 109 million meals. Divide that by program spending and you get about 0.39 meals per program dollar, or roughly 35 meals for a $100 gift.</p>
+<p>Treat that as a direction, not a unit cost. Meals vary in size, and the meal count comes from the charity’s own reporting.</p>
+<h2>Why I built a dashboard</h2>
+<p>A table convinces analysts. A slider convinces donors. I turned the statement into a calculator and a flow diagram, with no chart libraries, so every bar matches the real figure.</p>
+<p>That is the job I want in marketing: take a dense source, find the two numbers that matter, and make them clear in ten seconds.</p>
+<aside class="related"><p class="lbl">Related work</p><p><a href="index.html#story-5">Where Does My Donation Go? The interactive dashboard</a></p></aside>
+<div class="btns"><a class="btn btn-blue" href="contact.html">Contact me</a><a class="btn btn-line" href="blog.html">All posts</a></div>
+</article>
+</main>
+<footer class="ft">
+  <div class="in">
+    <span>Sara Abia · Los Angeles · English, French, Arabic</span>
+    <nav aria-label="Footer">
+      <a href="work.html">Work</a><a href="about.html">About</a><a href="blog.html">Blog</a><a href="resume.html">Resume</a><a href="contact.html">Contact</a><a href="https://github.com/saraabia" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </div>
+</footer>
+<script>
+(function(){
+  var m=document.getElementById('menu'),n=document.getElementById('nav');
+  m.addEventListener('click',function(){var o=n.classList.toggle('open');m.setAttribute('aria-expanded',o?'true':'false');});
+  var a=document.getElementById('aa');
+  function setBig(on){document.body.classList.toggle('big',on);a.setAttribute('aria-pressed',on?'true':'false');}
+  try{setBig(localStorage.getItem('sa-big')==='1');}catch(e){}
+  a.addEventListener('click',function(){var on=!document.body.classList.contains('big');setBig(on);try{localStorage.setItem('sa-big',on?'1':'0');}catch(e){}});
+})();
+</script>
+
+</body>
+</html>

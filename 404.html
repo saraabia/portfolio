@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Page not found: Sara Abia</title>
+<meta name="description" content="This page does not exist.">
+<meta property="og:title" content="Page not found: Sara Abia">
+<meta property="og:description" content="This page does not exist.">
+<meta property="og:image" content="https://saraabia.github.io/portfolio/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E1A5C'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia' font-size='34' fill='%23F5EFE6'%3ESA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://saraabia.github.io/portfolio/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="top">
+<header class="hd">
+  <a href="https://saraabia.github.io/portfolio/index.html" class="brand">Sara Abia</a>
+  <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="https://saraabia.github.io/portfolio/work.html">Work</a>
+    <a href="https://saraabia.github.io/portfolio/about.html">About</a>
+    <a href="https://saraabia.github.io/portfolio/blog.html">Blog</a>
+    <a href="https://saraabia.github.io/portfolio/resume.html">Resume</a>
+    <a href="https://saraabia.github.io/portfolio/contact.html">Contact</a>
+    <button type="button" class="aa" id="aa" aria-pressed="false" aria-label="Larger text">Aa</button>
+  </nav>
+</header>
+<div class="ph">
+  <p class="k mono">404</p>
+  <h1>This page does <em>not exist.</em></h1>
+  <p class="lead">Here is my work instead.</p>
+</div>
+</div>
+<main id="main">
+<section class="wrap"><div class="btns"><a class="btn btn-blue" href="https://saraabia.github.io/portfolio/work.html">See my work</a><a class="btn btn-line" href="https://saraabia.github.io/portfolio/">Go to the homepage</a></div></section>
+</main>
+<footer class="ft">
+  <div class="in">
+    <span>Sara Abia · Los Angeles · English, French, Arabic</span>
+    <nav aria-label="Footer">
+      <a href="https://saraabia.github.io/portfolio/work.html">Work</a><a href="https://saraabia.github.io/portfolio/about.html">About</a><a href="https://saraabia.github.io/portfolio/blog.html">Blog</a><a href="https://saraabia.github.io/portfolio/resume.html">Resume</a><a href="https://saraabia.github.io/portfolio/contact.html">Contact</a><a href="https://github.com/saraabia" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </div>
+</footer>
+<script>
+(function(){
+  var m=document.getElementById('menu'),n=document.getElementById('nav');
+  m.addEventListener('click',function(){var o=n.classList.toggle('open');m.setAttribute('aria-expanded',o?'true':'false');});
+  var a=document.getElementById('aa');
+  function setBig(on){document.body.classList.toggle('big',on);a.setAttribute('aria-pressed',on?'true':'false');}
+  try{setBig(localStorage.getItem('sa-big')==='1');}catch(e){}
+  a.addEventListener('click',function(){var on=!document.body.classList.contains('big');setBig(on);try{localStorage.setItem('sa-big',on?'1':'0');}catch(e){}});
+})();
+</script>
+
+</body>
+</html>
