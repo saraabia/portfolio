@@ -133,3 +133,5 @@ textarea{min-height:160px;resize:vertical}
 .ft a{color:#C9C3DC}
 .ft nav{display:flex;flex-wrap:wrap;gap:22px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.bio img.portrait{aspect-ratio:1/1;border-radius:50%;object-fit:cover;background:none;max-width:320px;box-shadow:0 14px 40px rgba(28,27,51,.18)}
+@media (max-width:820px){.bio img.portrait{max-width:220px}}

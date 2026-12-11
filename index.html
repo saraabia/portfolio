@@ -373,11 +373,10 @@ footer a{color:inherit}
     <p class="idx-k mono">Experience</p>
     <h2 id="xp-h" class="serif">Where I have worked.</h2>
     <ol class="xp-list">
-      <li><div class="when mono">Oct 2026 to now</div><div><h3>Marrakech LA <span>Marketing and Communications Lead</span></h3><p>Lead marketing and communications for a newly opened Moroccan restaurant on Melrose: SEO, paid ads and social media. Built its AR menu and the Found in LA feature.</p></div></li>
       <li><div class="when mono">Jan to Apr 2026</div><div><h3>USC × Marimix Consumer Brand Campaign <span>Analytics and Insights Lead</span></h3><p>Led performance tracking and analysis for a plant-based snack brand’s paid campaigns on Reddit and Instacart and its email program. My A/B analysis found the creative that drove 56% of Reddit delivery, and email opened at 40.43%, 15 points above benchmark.</p></div></li>
       <li><div class="when mono">2020 to 2024</div><div><h3>Riad Deux Palmiers, Marrakech <span>Operations Lead</span></h3><p>Ran guest operations and marketing at a boutique property serving 300+ international guests from Europe, the Middle East and North America. Built an AI content engine from guest reviews and booking data.</p></div></li>
       <li><div class="when mono">Apr 2022</div><div><h3>Goldman Sachs, London <span>Spring Intern, Engineering Division</span></h3><p>Conceptualized and designed a consumer expense tracker and pitched it to a panel of investors. Our concept won Best Design.</p></div></li>
-      <li><div class="when mono">Sep to Nov 2021</div><div><h3>OCP Group <span>Machine Learning Research Intern</span></h3><p>Joint research project with MIT on finding optimal weather conditions in Morocco.</p></div></li>
+      <li><div class="when mono">Sep to Nov 2021</div><div><h3>OCP Group <span>Machine Learning Research Intern</span></h3><p>Built machine learning models on weather conditions in Morocco, as part of a joint research project with MIT.</p></div></li>
     </ol>
   </div>
 </section>
@@ -387,7 +386,7 @@ footer a{color:inherit}
     <p class="idx-k mono">Skills and tools</p>
     <h2 id="sk-h" class="serif">The analyst who also builds.</h2>
     <div class="sk-grid">
-      <div><h3>Analytics</h3><p>SQL, Python (pandas), R, Excel, Tableau, A/B testing, KPI reporting</p></div>
+      <div><h3>Analytics</h3><p>SQL, Python (pandas, scikit-learn), R, Excel, Tableau, A/B testing, KPI reporting</p></div>
       <div><h3>Marketing</h3><p>Content strategy, SEO, paid social, email marketing, campaign analysis</p></div>
       <div><h3>AI and building</h3><p>Claude API, retrieval (RAG), Streamlit, rapid prototyping</p></div>
       <div><h3>Immersive</h3><p>Gaussian splatting, photogrammetry, AR, 360 tours</p></div>
@@ -410,7 +409,7 @@ footer a{color:inherit}
 <footer class="mono">
   <div class="in">
     <span>Sara Abia · Los Angeles</span>
-    <span style="display:flex;flex-wrap:wrap;gap:24px"><a href="work.html">Work</a><a href="about.html">About</a><a href="blog.html">Blog</a><a href="resume.html">Resume</a><a href="contact.html">Contact</a><a href="https://github.com/saraabia" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+    <span style="display:flex;flex-wrap:wrap;gap:24px"><a href="work.html">Work</a><a href="about.html">About</a><a href="blog.html">Blog</a><a href="resume.html">Resume</a><a href="contact.html">Contact</a><a href="https://www.linkedin.com/in/saraabia" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/saraabia" target="_blank" rel="noopener noreferrer">GitHub</a></span>
   </div>
 </footer>
 
@@ -442,7 +441,7 @@ var WORK = [
   { kicker:'Campaign', title:'Marimix', what:'A paid social and email campaign for a snack brand. I led the testing and the analysis.', skills:['A/B testing','Paid social','Email marketing','Performance analysis'], bg:'#15123A', fg:'#F5EFE6', thumb:'img/marimix-snack-smart.jpg', tilePos:'center 30%', thumbPos:'center top', hero:'img/marimix-reddit-ab.jpg', heroFit:'contain', heroBg:'#FFFFFF',
     result:'Winning ad: 56% of delivery',
     lead:'Finding the message that carried a campaign.',
-    glance:[['Role','Analytics and insights lead, team of 4'],['Channels','Reddit ads, Instacart ads, email'],['Tools','A/B testing, Reddit Ads Manager, Instacart Ads, Klaviyo'],['Result','40.43% email open rate, 15 points above benchmark']],
+    glance:[['Role','Analytics and Insights Lead'],['Channels','Reddit ads, Instacart ads, email'],['Tools','A/B testing, Reddit Ads Manager, Instacart Ads, Klaviyo'],['Result','40.43% email open rate, 15 points above benchmark']],
     sections:[
       ['The brief','Marimix is a plant-based, gluten-free snack mix brand. Our team planned and ran paid campaigns on Reddit and Instacart and an email program, from January to April 2026, against set KPI goals. I led performance tracking, data analysis and the learnings we reported back.'],
       ['What we tested','On Reddit we tested three creative angles: fiber benefits, a balanced snack and a comparison ad, “Snack Smart.” In email we tested product proof, product proof with the founder’s story, and identity-led “Smart Snacker” messaging.'],
@@ -451,13 +450,13 @@ var WORK = [
     imgs:[{src:'img/marimix-reddit-ab.jpg', alt:'Reddit A/B test: Fiber Forward, Balanced Snack and Snack Smart ad creatives'},
           {src:'img/marimix-email-ab.jpg', alt:'Email A/B test: product proof, founder journey, Smart Snacker and the optimized email'}] },
 
-  { kicker:'Prototype', title:'Shelf Signal', what:'An AI tool that turns retail store audits into weekly reports for a marketing team.', thumb:'img/shelf-signal-app.jpg', tilePos:'center 80%', thumbPos:'left top', hero:'img/shelf-signal-app.jpg', heroFit:'contain', heroBg:'#FFFFFF', skills:['Python','AI and RAG','Retail analytics'], bg:'#15123A', fg:'#F5EFE6',
+  { kicker:'AI tool', title:'Shelf Signal', what:'An AI tool that turns retail store audits into weekly reports for a marketing team.', thumb:'img/shelf-signal-app.jpg', tilePos:'center 80%', thumbPos:'left top', hero:'img/shelf-signal-app.jpg', heroFit:'contain', heroBg:'#FFFFFF', skills:['Python','AI and RAG','Retail analytics'], bg:'#15123A', fg:'#F5EFE6',
     result:'Working AI app, open source',
     lead:'Retail intelligence for graphics card shelves, online and in store.',
     glance:[['Role','Solo: product, data and build'],['Tools','Python, Streamlit, pandas, scikit-learn, Claude API'],['Data','29 audits from Best Buy, Newegg and Micro Center'],['Result','Recaps that cite every record they use']],
     sections:[
       ['The problem','A retail marketing team needs to know how its products show up on shelves and retail sites: price, promotions, sponsored placements, demo units and whether staff can explain the product. That information usually lives in scattered spreadsheets and store-visit notes.'],
-      ['What I built','Shelf Signal keeps online and in-store audits in one place. pandas computes every figure, so the AI never does arithmetic. Each audit becomes a short document in a search index, a question pulls only the closest records, and the Claude API writes the answer from them and cites each record it used. One click gives a weekly executive recap, a competitor watch or a Back-to-School readiness check.'],
+      ['What I built','Shelf Signal keeps online and in-store audits in one place. The pandas library computes every figure, so the AI never does arithmetic. Each audit becomes a short document in a search index, a question pulls only the closest records, and the Claude API writes the answer from them and cites each record it used. One click gives a weekly executive recap, a competitor watch or a Back-to-School readiness check.'],
       ['Why it is built this way','Marketing leaders will only act on an AI summary if they can check it. Citing record IDs and keeping the math outside the model makes every sentence traceable to a source row.'] ],
     art:'<div class="art art-flow"><span>Audits<em>online + in store</em></span><i>→</i><span>pandas<em>every number</em></span><i>→</i><span>Search<em>closest records</em></span><i>→</i><span>Claude<em>recap with [A12] citations</em></span></div>',
     links:[{label:'View the code on GitHub', url:'https://github.com/saraabia/shelf-signal'}] },
@@ -480,7 +479,7 @@ var WORK = [
     glance:[['Role','Writer, 3D capture, 360 video and AR'],['Tools','Gaussian splatting, GoPro 360, ThingLink, photogrammetry, MyWebAR'],['Outlet','Found in LA, USC Annenberg'],['Result','Published December 1, 2026']],
     sections:[
       ['The brief','Found in LA is a class magazine where each writer features something found in Los Angeles. I chose Marrakech LA, a Moroccan restaurant on Melrose, and set out to show Moroccan culture through three sides of it: the food, the hospitality and the space itself.'],
-      ['What I built','The experience starts at the door, because a riad faces inward and from the street its door is the main decorative element. I captured the restaurant’s carved riad door as a Gaussian splat and trained it on NVIDIA GPUs. Hotspots explain what a guest passes on the way in: the horseshoe archway, the rug and the pouf. Then you step into the salon and are welcomed with mint tea, as a guest would be in Morocco.',
+      ['What I built','The experience starts at the door, because a riad faces inward and from the street its door is the main decorative element. I captured the restaurant’s carved riad door as a Gaussian splat, trained and refined on NVIDIA GPUs. Hotspots explain what a guest passes on the way in: the horseshoe archway, the rug and the pouf. Then you step into the salon and are welcomed with mint tea, as a guest would be in Morocco.',
        'A 360 tour of the dining room, shot on a GoPro and built in ThingLink, explains why each detail is there, from the mosaic fountain that cools the courtyard to the pierced-metal lanterns.'],
       ['The AR menu','The third part is a menu I redesigned for the restaurant. Each dish sits on a plate drawn in the style of Fez pottery, on a background of zellige, the hand-cut mosaic tile found across Morocco. Scan the printed menu with a phone and seven signature dishes appear in 3D. They are photogrammetry scans of the real plates as they are served, so what a diner sees on the phone is what comes to the table.'],
       ['Why it matters for a team','Every design choice points back to a cultural fact a reader can check. That is the same discipline I bring to content strategy: decide what the audience should understand, then pick the format that shows it best.'] ],
