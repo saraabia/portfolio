@@ -24,8 +24,8 @@ function memo(m,list){
     const declining=list.filter(r=>r.delta<0);
     const loss=declining.reduce((s,r)=>s-r.delta,0);
     title='Start below the total.';
-    observed=declining.length?`${declining.length} merchants declined by a combined ${money(loss)} in gross merchandise value. The first review is ${declining[0].name}; examine the drivers before choosing an intervention.`:'No merchant in this view declined in gross merchandise value. Check whether the gains are repeatable and whether refunds change the picture.';
-    check='A stable total can hide different merchant stories. Review traffic, conversion and basket value separately, then inspect SKU availability and the 28-day refund cohorts.';
+    observed=declining.length?`${declining.length} ${declining.length === 1 ? 'merchant' : 'merchants'} declined by a combined ${money(loss)} in gross merchandise value. The first review is ${declining[0].name}; examine the drivers before choosing an intervention.`:'No merchant in this view declined in gross merchandise value. Check whether the gains are repeatable and whether refunds change the picture.';
+    check='Category totals can hide different merchant stories. Review traffic, conversion and basket value separately, then inspect SKU availability and the 28-day refund cohorts.';
     next='Choose a merchant above. Write down the metric, the evidence still needed, an owner and a decision rule before changing inventory, creative or promotion.';
     owner='Category manager + analytics';
   }else{
@@ -47,7 +47,7 @@ function render(){
   const list=selected(),ids=new Set(list.map(m=>m.id)),c=compare(data.weekly.filter(r=>ids.has(r.merchant_id))),b=c.before,a=c.after;
   const label=$('merchant').value==='all'?($('category').value==='all'?'All six merchants':$('category').value+' merchants'):list[0].name;
   $('kpis').innerHTML=[
-    ['Current GMV',money(a.gmv),`${signed(c.delta)} · ${change(c.change)} vs baseline`,tone(c.delta)],
+    ['Current GMV',money(a.gmv),`${signed(c.delta)} · ${c.change===null?'No prior sales for percentage comparison':change(c.change)+' vs baseline'}`,tone(c.delta)],
     ['Placed orders',n.format(a.orders),`${n.format(b.orders)} in the baseline`, ''],
     ['Weighted conversion',pct(a.conversion),`${pct(b.conversion)} baseline · ${pp(a.conversion,b.conversion)}`,''],
     ['28-day refund rate',pct(a.refundRate),`${pct(b.refundRate)} baseline · same order cohorts`,'']
