@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An independent product concept by Sara Abia. Check internship requirements and the evidence behind them before investing in an application.">
+  <meta name="theme-color" content="#142c2a">
+  <title>Shortlist — Know before you apply</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to internship list</a>
+  <header class="header shell">
+    <a class="brand" href="./" aria-label="Shortlist home"><span class="brand-mark" aria-hidden="true">s</span>shortlist<span class="concept">PRODUCT CONCEPT</span></a>
+    <nav aria-label="Project"><button class="text-button" id="brief-open">The thinking behind it</button><a class="author" href="https://saraabia.com/" target="_blank" rel="noopener noreferrer">By Sara Abia</a></nav>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="intro-title">
+      <div>
+        <p class="eyebrow">LESS SECOND-GUESSING. BETTER APPLICATIONS.</p>
+        <h1 id="intro-title">Find the catch.<br><span>Before you apply.</span></h1>
+        <p class="lede">“Remote” can hide a state restriction. “Student” can mean undergrad only. See the requirements—and the evidence—before a role reaches your shortlist.</p>
+      </div>
+      <aside class="intro-note" aria-label="How this concept works">
+        <p class="note-kicker">A SMALLER, MORE USEFUL LIST</p>
+        <p>Start with what’s known.<br>Keep uncertainty visible.<br>Spend your time on the next step.</p>
+        <div class="note-footer"><span class="note-line"></span><span>No mystery match score</span></div>
+      </aside>
+    </section>
+    <div class="demo-note"><span class="demo-label">INTERACTIVE DEMO</span><p>All eight roles and their evidence are fictional. Try changing your profile or opening an evidence card. This is an independent concept, not a live job board or a WayUp product.</p></div>
+
+    <section class="workspace" id="workspace" aria-label="Internship shortlist workspace">
+      <aside class="profile-panel">
+        <div class="section-top"><h2>Your filters</h2><button id="reset" class="small-button">Reset</button></div>
+        <p class="panel-description">A sample profile. Nothing is sent to a server.</p>
+        <form id="profile-form">
+          <label for="level">Education level</label>
+          <select id="level" name="level"><option value="graduate">Graduate student</option><option value="undergraduate">Undergraduate student</option><option value="recent">Recent graduate</option></select>
+          <label for="state">Working from</label>
+          <select id="state" name="state"><option value="CA">California</option><option value="NY">New York</option><option value="MI">Michigan</option><option value="TX">Texas</option></select>
+          <label for="term">Internship term</label>
+          <select id="term" name="term"><option value="spring">Spring 2027</option><option value="summer">Summer 2027</option></select>
+          <label for="hours">Weekly availability</label>
+          <select id="hours" name="hours"><option value="15">Up to 15 hours</option><option value="20" selected>Up to 20 hours</option><option value="40">Up to 40 hours</option></select>
+          <label class="check-label" for="remote"><input id="remote" name="remote" type="checkbox" checked><span>Remote roles only</span></label>
+          <label class="check-label" for="paid"><input id="paid" name="paid" type="checkbox" checked><span>Wages or salary required</span></label>
+        </form>
+        <div class="scope-note"><strong>What this checks</strong><p>Listing status and your selected requirements. It does not assess work authorization, your qualifications, or your chance of getting hired.</p></div>
+        <button class="scenario-button" id="scenario">Try a different profile<span>Undergraduate · Michigan · 20 hours</span></button>
+      </aside>
+
+      <div class="results-panel">
+        <div class="results-heading"><div><p class="eyebrow">YOUR FIRST PASS</p><h2>Evidence before effort.</h2></div><button id="export" class="primary-button" disabled>Export shortlist <span id="export-count">0</span></button></div>
+        <div class="stats" aria-label="Results summary">
+          <div class="stat ready"><strong id="ready-count">0</strong><span>Ready to review</span></div>
+          <div class="stat confirm"><strong id="confirm-count">0</strong><span>Confirm first</span></div>
+          <div class="stat blocked"><strong id="blocked-count">0</strong><span>Outside your filters</span></div>
+        </div>
+        <div class="list-controls">
+          <div class="views" role="group" aria-label="Filter results by decision">
+            <button data-view="all" class="view active" aria-pressed="true">All roles</button>
+            <button data-view="ready" class="view" aria-pressed="false">Ready</button>
+            <button data-view="confirm" class="view" aria-pressed="false">Confirm</button>
+            <button data-view="saved" class="view" aria-pressed="false">Saved <span id="saved-count">0</span></button>
+          </div>
+          <label class="sort-label">Sort <select id="sort"><option value="decision">Decision first</option><option value="recent">Evidence date</option></select></label>
+        </div>
+        <p id="results-description" class="results-description" aria-live="polite" aria-atomic="true"></p>
+        <div id="job-list" class="job-list"></div>
+        <div id="empty" class="empty" hidden><h3>No roles in this view.</h3><p id="empty-message"></p><button class="secondary-button" id="show-all">Show all roles</button></div>
+        <p class="list-footnote">“Ready” means these filters match the example evidence. Every real application would still need a current employer check.</p>
+      </div>
+    </section>
+
+    <section class="product-strip" aria-labelledby="product-heading"><div><p class="eyebrow">THE PRODUCT QUESTION</p><h2 id="product-heading">What if a job platform optimized for<br>applications worth starting?</h2></div><div><p>This prototype tests a simple idea: make eligibility uncertainty visible early, without turning missing information into an automatic rejection.</p><button class="text-button" id="brief-open-bottom">Read the product brief</button></div></section>
+  </main>
+  <footer class="footer shell"><p>Designed and built by <a href="https://saraabia.com/" target="_blank" rel="noopener noreferrer">Sara Abia</a></p><p>Independent concept · Illustrative data · December 2026</p></footer>
+
+  <dialog id="evidence-dialog" class="evidence-dialog" aria-labelledby="evidence-title"><div class="dialog-inner"><div class="dialog-top"><p class="eyebrow">THE EVIDENCE CARD</p><button class="close-button" data-close aria-label="Close evidence card">×</button></div><div id="evidence-content"></div></div></dialog>
+  <dialog id="brief-dialog" class="brief-dialog" aria-labelledby="brief-title"><div class="dialog-inner"><div class="dialog-top"><p class="eyebrow">A PRODUCT CASE BY SARA ABIA</p><button class="close-button" data-close aria-label="Close product brief">×</button></div><h2 id="brief-title">Make the first pass trustworthy.</h2><p class="brief-lede">A focused experiment in early-career job discovery, built from problems encountered while researching Spring 2027 internships.</p>
+    <section><h3>The observation</h3><p>Job search can surface plausible roles that fail basic requirements: an employer page is closed, a remote role excludes a state, or the degree requirement is narrower than the title suggests. These are different from a poor skills match, so they deserve different treatment.</p><p class="muted">This is an observation from one search workflow, not a representative study. No interviews or measured user outcomes are claimed.</p></section>
+    <section><h3>The hypothesis</h3><p>If a platform shows requirement evidence before the application step, students will spend less time on avoidable dead ends while retaining access to uncertain opportunities.</p></section>
+    <section><h3>The deliberate choices</h3><ul><li><strong>Three outcomes, not a percentage.</strong> A role can match, need confirmation, or conflict with a stated filter.</li><li><strong>Employer evidence wins when sources conflict.</strong> A job-board badge cannot override a closed employer application.</li><li><strong>Unknown is not “no.”</strong> Missing state or degree rules create a question to resolve.</li><li><strong>Evidence can expire.</strong> An old positive status needs rechecking before it can support “Ready.”</li><li><strong>Keep the applicant in control.</strong> Any role can be saved, including one outside the current filters.</li></ul></section>
+    <section><h3>What I would validate next</h3><ol><li>Interview students and campus career staff about the last application they abandoned. Compare the cause with this model.</li><li>Ask participants to shortlist roles with and without evidence cards. Measure time and avoidable requirement conflicts, not clicks alone.</li><li>Audit disagreements with employer-confirmed requirements. Check that uncertainty labels do not unfairly hide eligible applicants.</li></ol></section>
+    <section><h3>A proposed success measure</h3><p><strong>Qualified application starts:</strong> the share of application starts with current employer evidence and no unresolved required eligibility gates. Track time to shortlist and false exclusions alongside it. No improvement is claimed until tested.</p></section>
+    <section><h3>Built, scoped, and intentionally limited</h3><p>The browser prototype implements profile matching, source precedence, stale-evidence handling, explainable decisions, saving and CSV export. All eight roles are fictional; no live ingestion, application submission, legal eligibility assessment or hiring prediction is implemented.</p><p>A production version would need employer integrations, monitored evidence updates, review queues and explicit correction paths. AI could suggest structured facts; the evidence record and deterministic rules would still govern the displayed decision.</p></section>
+    <div class="brief-links"><a href="PRODUCT_BRIEF.md">Full product specification</a><a href="README.md">Implementation notes</a></div>
+  </div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <noscript><p class="noscript">This interactive concept needs JavaScript. The written <a href="PRODUCT_BRIEF.md">product brief</a> is still available.</p></noscript>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
