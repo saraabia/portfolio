@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+<title id="title">Kitsch Creative Review — independent concept by Sara Abia</title>
+<desc id="desc">An original interface illustration showing a fictional social-performance review and a proposed creator brief.</desc>
+<rect width="1200" height="750" fill="#f1eee5"/>
+<rect x="61" y="51" width="1078" height="648" rx="11" fill="#fffefa" stroke="#cfd2c5"/>
+<path d="M61 94H1139" stroke="#d9dbcf"/>
+<circle cx="85" cy="73" r="4" fill="#d6b09a"/><circle cx="101" cy="73" r="4" fill="#d5cfb5"/><circle cx="117" cy="73" r="4" fill="#a7b295"/>
+<text x="155" y="78" font-family="Arial,sans-serif" font-size="12" fill="#67675e">saraabia.com/kitsch</text>
+<text x="97" y="132" font-family="Arial,sans-serif" font-size="10" letter-spacing="2" fill="#3d4e35">KITSCH CREATIVE REVIEW / INDEPENDENT CONCEPT</text>
+<text x="95" y="184" font-family="Georgia,serif" font-size="37" fill="#292925">The recap is done. What should we try next?</text>
+<text x="97" y="216" font-family="Arial,sans-serif" font-size="13" fill="#67675e">A post-level signal. A clear question. A better creator brief.</text>
+<rect x="97" y="242" width="1006" height="33" rx="3" fill="#efe9df"/>
+<circle cx="112" cy="258" r="3" fill="#a57548"/>
+<text x="124" y="263" font-family="Arial,sans-serif" font-size="11" fill="#67675e">Fictional demo data · Invented posts and metrics, not Kitsch results.</text>
+<rect x="97" y="294" width="624" height="355" rx="4" fill="#fffefa" stroke="#d9dbcf"/>
+<text x="117" y="322" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.6" fill="#67675e">01 / REVIEW</text>
+<text x="117" y="353" font-family="Arial,sans-serif" font-size="21" fill="#292925">Keep the comparison fair.</text>
+<rect x="117" y="371" width="160" height="31" rx="3" fill="#fff" stroke="#cfd2c5"/><text x="129" y="391" font-family="Arial,sans-serif" font-size="11" fill="#292925">TikTok</text>
+<rect x="289" y="371" width="233" height="31" rx="3" fill="#fff" stroke="#cfd2c5"/><text x="301" y="391" font-family="Arial,sans-serif" font-size="11" fill="#292925">Saves · useful enough to revisit</text>
+<rect x="534" y="371" width="165" height="31" rx="3" fill="#fff" stroke="#cfd2c5"/><text x="546" y="391" font-family="Arial,sans-serif" font-size="11" fill="#292925">5,000 minimum views</text>
+<rect x="98" y="417" width="622" height="69" fill="#f2f4ec"/>
+<text x="119" y="449" font-family="Arial,sans-serif" font-size="27" fill="#292925">3</text><text x="119" y="469" font-family="Arial,sans-serif" font-size="10" fill="#67675e">eligible posts</text>
+<text x="267" y="449" font-family="Arial,sans-serif" font-size="27" fill="#292925">18.0</text><text x="267" y="469" font-family="Arial,sans-serif" font-size="10" fill="#67675e">saves per 1,000 views</text>
+<text x="471" y="443" font-family="Arial,sans-serif" font-size="10" fill="#67675e">A signal to investigate.</text><text x="471" y="462" font-family="Arial,sans-serif" font-size="10" fill="#67675e">Not proof of sales.</text>
+<text x="119" y="510" font-family="Arial,sans-serif" font-size="9" letter-spacing="1" fill="#67675e">POST CONCEPT</text><text x="414" y="510" font-family="Arial,sans-serif" font-size="9" fill="#67675e">VIEWS</text><text x="508" y="510" font-family="Arial,sans-serif" font-size="9" fill="#67675e">SAVES / 1K</text>
+<rect x="98" y="522" width="622" height="42" fill="#eef2e5"/><text x="119" y="548" font-family="Arial,sans-serif" font-size="12" fill="#292925">First wrap clearly</text><text x="414" y="548" font-family="Arial,sans-serif" font-size="12" fill="#292925">18,000</text><text x="508" y="548" font-family="Arial,sans-serif" font-size="15" fill="#292925">18.0</text><rect x="611" y="532" width="88" height="23" rx="3" fill="#3d4e35"/><text x="625" y="547" font-family="Arial,sans-serif" font-size="9" fill="white">Use signal →</text>
+<text x="119" y="588" font-family="Arial,sans-serif" font-size="12" fill="#292925">What is inside the set</text><text x="414" y="588" font-family="Arial,sans-serif" font-size="12" fill="#292925">26,000</text><text x="508" y="588" font-family="Arial,sans-serif" font-size="15" fill="#292925">12.0</text>
+<path d="M98 603H720" stroke="#e9eae2"/><text x="119" y="628" font-family="Arial,sans-serif" font-size="12" fill="#292925">Overnight setup</text><text x="414" y="628" font-family="Arial,sans-serif" font-size="12" fill="#292925">64,000</text><text x="508" y="628" font-family="Arial,sans-serif" font-size="15" fill="#292925">6.0</text>
+<rect x="741" y="294" width="362" height="355" rx="4" fill="#e3e9d7"/>
+<text x="764" y="322" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.6" fill="#56614b">02 / DRAFT</text>
+<text x="764" y="356" font-family="Georgia,serif" font-size="26" fill="#292925">Give the next idea</text><text x="764" y="387" font-family="Georgia,serif" font-size="26" fill="#292925">a clear question.</text>
+<text x="764" y="425" font-family="Arial,sans-serif" font-size="9" letter-spacing="1" fill="#56614b">OPENING HOOK</text>
+<rect x="764" y="438" width="315" height="41" rx="3" fill="#fffefa" stroke="#c7cfb9"/><text x="776" y="463" font-family="Arial,sans-serif" font-size="12" fill="#292925">Your first wrap, one step at a time.</text>
+<text x="764" y="507" font-family="Arial,sans-serif" font-size="9" letter-spacing="1" fill="#56614b">QUESTION TO TEST</text>
+<rect x="764" y="520" width="315" height="75" rx="3" fill="#fffefa" stroke="#c7cfb9"/><text x="776" y="545" font-family="Arial,sans-serif" font-size="11" fill="#292925">Could a continuous view of one step</text><text x="776" y="565" font-family="Arial,sans-serif" font-size="11" fill="#292925">make the tutorial more useful to revisit?</text>
+<text x="764" y="625" font-family="Arial,sans-serif" font-size="10" fill="#56614b">Proposed experiment · Team review needed</text>
+<text x="97" y="678" font-family="Arial,sans-serif" font-size="10" fill="#67675e">Built by Sara Abia · Original interface illustration</text>
+</svg>
