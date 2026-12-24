@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cite check | Sara Abia</title>
+<meta name="description" content="Checks every citation and quotation in an AI-drafted compliance memo against the official text of the SEC Marketing Rule, 17 CFR 275.206(4)-1.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta property="og:title" content="Cite check"><meta property="og:description" content="Every citation and quotation in an AI-drafted compliance memo, checked against the official text of the SEC Marketing Rule."><meta property="og:image" content="https://saraabia.com/citecheck/preview.png">
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url(fonts/source-serif-4.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#d9d9d9,#2c2c2c);--red:light-dark(#e4002b,#ff4d6a);--redbg:light-dark(#fde8ec,#3a0d16);--paper:light-dark(#f6f6f6,#171717)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:800;font-stretch:112%}
+button{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 18px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button.go{background:var(--ink);color:var(--bg)}button:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-top:10px solid var(--ink)}
+.top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;padding:28px 0 24px;align-items:end}
+.top h1{font-size:clamp(40px,7vw,76px);line-height:1}
+.top p{margin:12px 0 0;max-width:56ch;color:var(--grey)}
+.tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+.tally div{padding:10px 12px 0 0}
+.tally b{display:block;font:800 clamp(44px,7vw,84px)/1 Archivo;font-stretch:112%;font-variant-numeric:tabular-nums}
+.tally .w b{color:var(--red)}.tally span{font-size:14px;color:var(--grey)}
+@media(max-width:760px){.top{grid-template-columns:1fr}}
+</style>
+<header><div class="wrap top">
+  <div><h1>Cite check</h1><p>Every citation and quotation in an AI-drafted compliance memo, checked against the official text of the SEC Marketing Rule, 17 CFR 275.206(4)-1.</p></div>
+  <div class="tally"><div class="w"><b id="nw">0</b><span>wrong</span></div><div><b id="nk">0</b><span>verified</span></div><div><b id="nc">0</b><span>check by hand</span></div></div>
+</div></header>
+
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-top:2px solid var(--ink)}
+.col{padding:18px 0 40px}.col+.col{border-left:2px solid var(--ink);padding-left:28px}.col:first-child{padding-right:28px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}.bar h2{font-size:20px;margin-right:auto}
+.note{font-size:13px;color:var(--grey);margin:0 0 12px}
+#memo{white-space:pre-wrap;font:17px/1.7 "Source Serif 4",Georgia,serif;background:var(--paper);padding:20px 22px;margin:0}
+#edit{display:none;width:100%;min-height:560px;font:16px/1.6 "Source Serif 4",Georgia,serif;padding:20px 22px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);resize:vertical}
+mark{background:none;color:inherit;cursor:pointer;border-bottom:2px solid var(--ink);padding:0 1px}
+mark.wrong{background:var(--redbg);border-bottom-color:var(--red)}mark.check{border-bottom:2px dashed var(--grey)}
+mark sup{font:800 11px Archivo;margin-left:2px;color:var(--grey)}mark.wrong sup{color:var(--red)}
+mark.on{outline:2px solid var(--ink)}
+@media(max-width:860px){main{grid-template-columns:1fr}.col+.col{border-left:0;border-top:2px solid var(--ink);padding-left:0}.col:first-child{padding-right:0}}
+</style>
+<main class="wrap">
+  <section class="col">
+    <div class="bar"><h2>The memo</h2><button id="sample">Sample memo</button><button id="paste">Paste your own</button><button id="run" class="go">Check</button></div>
+    <p class="note" id="memonote">Sample, invented: a memo drafted by an AI about a made-up adviser's pitch deck, with mistakes left in on purpose.</p>
+    <pre id="memo"></pre>
+    <textarea id="edit" aria-label="Memo text" placeholder="Paste a memo that cites Rule 206(4)-1, then press Check."></textarea>
+  </section>
+
+<style>
+.f{border-top:1px solid var(--line);padding:12px 0}.f:first-child{border-top:2px solid var(--ink)}
+.f>button{all:unset;display:grid;grid-template-columns:2.2em 6.5em minmax(0,1fr);gap:10px;width:100%;cursor:pointer;align-items:baseline}
+.f>button:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.n{font:800 20px Archivo;font-stretch:112%;font-variant-numeric:tabular-nums}.st{font-weight:600;font-size:14px}
+.f.wrong .n,.f.wrong .st{color:var(--red)}.f.check .st,.f.check .n{color:var(--grey)}
+.cite{font-weight:600}.kind{display:block;font-size:14px;color:var(--grey)}
+.d{display:none;margin:10px 0 4px calc(2.2em + 10px)}.f.open .d{display:block}
+.d p{margin:0 0 8px}.src{font:15px/1.6 "Source Serif 4",Georgia,serif;border-left:4px solid var(--ink);padding:4px 0 4px 14px;margin:10px 0 0}
+.src small{display:block;font:600 12px Archivo;color:var(--grey);margin-bottom:4px}
+.src em{font-style:normal;background:light-dark(#111,#f2f2f2);color:var(--bg);padding:0 2px}
+.diff{font:15px/1.7 "Source Serif 4",Georgia,serif;margin:8px 0}.diff s{color:var(--red)}.diff ins{text-decoration:none;font-weight:600;border-bottom:2px solid var(--ink)}
+.diff small{display:block;font:12px Archivo;color:var(--grey)}
+</style>
+  <section class="col">
+    <div class="bar"><h2>Findings</h2><button id="copy">Copy report</button></div>
+    <p class="note">Open a finding to see the official text. Red means wrong, black means verified word for word, grey means the memo paraphrases and a person should read it.</p>
+    <div id="list"></div>
+  </section>
+</main>
+
+<style>
+.how{border-top:10px solid var(--ink);padding:26px 0 30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.how h3{font-size:18px;margin-bottom:6px}.how p{margin:0;color:var(--grey);font-size:15px}
+footer{border-top:2px solid var(--ink);padding:16px 0 40px;font-size:13px;color:var(--grey)}footer p{margin:0 0 6px}
+@media(max-width:760px){.how{grid-template-columns:1fr}}
+</style>
+<section class="wrap how">
+  <div><h3>Finds every citation</h3><p>Rule 206(4)-1 down to the clause, the old Rule 206(4)-3, and the Advisers Act. Quotes in the same sentence are tied to the citation before them.</p></div>
+  <div><h3>Checks it against the source</h3><p>Is the paragraph real? Is the quote word for word, and in that paragraph? Do the dollar figures match? Does the memo call something allowed that the rule prohibits?</p></div>
+  <div><h3>Leaves judgement to a person</h3><p>Code does the checking, not another AI, so the same memo always gets the same result. Paraphrases are marked for a person to read.</p></div>
+</section>
+<footer class="wrap">
+  <p>Official text: eCFR, 17 CFR 275.206(4)-1, current as of December 21, 2026 (86 FR 13024, Mar. 5, 2021, as amended at 87 FR 22447, Apr. 15, 2022). Rescission of Rule 206(4)-3 and the November 4, 2022 compliance date: SEC adopting release and its Small Entity Compliance Guide.</p>
+  <p>Built by <a href="/" style="color:inherit">Sara Abia</a>. Font licenses: <a href="licenses.txt" style="color:inherit">licenses.txt</a>. A research prototype: the sample memo and adviser are invented, and nothing here is legal advice. The memo you paste stays in your browser and is never sent anywhere.</p>
+</footer>
+
+<script src="rule.js"></script>
+<script src="sample.js"></script>
+<script src="check.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id), cc = CiteCheck.make(RULE);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const WORD = { ok: 'Verified', wrong: 'Wrong', check: 'Check by hand' };
+  let text = SAMPLE, results = [], editing = false;
+
+  function highlight(src, quotes) {
+    let h = esc(src);
+    for (const q of quotes) { const t = esc(q.replace(/[.,;]+$/, '')), i = h.toLowerCase().indexOf(t.toLowerCase()); if (i >= 0) h = h.slice(0, i) + '<em>' + h.slice(i, i + t.length) + '</em>' + h.slice(i + t.length); }
+    return h;
+  }
+  function render() {
+    results = cc.check(text);
+    const c = { ok: 0, wrong: 0, check: 0 }; results.forEach(f => c[f.status]++);
+    $('nw').textContent = c.wrong; $('nk').textContent = c.ok; $('nc').textContent = c.check;
+    let html = '', at = 0;
+    for (const f of results) { html += esc(text.slice(at, f.start)) + `<mark class="${f.status}" data-n="${f.n}" tabindex="0">${esc(text.slice(f.start, f.end))}<sup>${f.n}</sup></mark>`; at = f.end; }
+    $('memo').innerHTML = html + esc(text.slice(at));
+    $('list').innerHTML = results.length ? results.map(f => `<div class="f ${f.status}" id="f${f.n}">
+      <button aria-expanded="false"><span class="n">${f.n}</span><span class="st">${WORD[f.status]}</span><span><span class="cite">${esc(f.text)}</span>${f.kind ? `<span class="kind">${esc(f.kind)}</span>` : ''}</span></button>
+      <div class="d">${f.notes.map(n => `<p>${esc(n)}</p>`).join('')}
+      ${f.diff ? `<div class="diff"><small>Memo against the rule: struck words are the memo's, underlined words are the rule's.</small>${f.diff.map(d => d.op === 'same' ? esc(d.w) : d.op === 'memo' ? `<s>${esc(d.w)}</s>` : `<ins>${esc(d.w)}</ins>`).join(' ')}</div>` : ''}
+      ${f.source ? `<div class="src"><small>Official text, ${f.source.id ? 'paragraph ' + esc(f.source.id) : 'opening paragraph'}</small>${highlight(f.source.text, f.status === 'ok' ? f.quotes : [])}</div>` : ''}</div></div>`).join('') : '<p class="note">No citations found. The checker looks for Rule 206(4)-1, § 275.206(4)-1, Rule 206(4)-3 and Section 206(4).</p>';
+  }
+  function open(n, scroll) {
+    const el = $('f' + n); if (!el) return;
+    el.classList.add('open'); el.querySelector('button').setAttribute('aria-expanded', 'true');
+    document.querySelectorAll('mark.on').forEach(m => m.classList.remove('on'));
+    document.querySelector(`mark[data-n="${n}"]`)?.classList.add('on');
+    if (scroll) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  $('list').addEventListener('click', e => { const b = e.target.closest('.f>button'); if (!b) return; const f = b.parentElement; if (f.classList.contains('open')) { f.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); } else open(f.id.slice(1), false); });
+  $('memo').addEventListener('click', e => { const m = e.target.closest('mark'); if (m) open(m.dataset.n, true); });
+  $('memo').addEventListener('keydown', e => { const m = e.target.closest('mark'); if (m && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(m.dataset.n, true); } });
+  function setEditing(on) { editing = on; $('edit').style.display = on ? 'block' : 'none'; $('memo').style.display = on ? 'none' : 'block'; if (on) $('edit').focus(); }
+  $('paste').onclick = () => { $('edit').value = ''; $('memonote').textContent = 'Your memo. It stays in this page and is not sent anywhere.'; setEditing(true); };
+  $('sample').onclick = () => { text = SAMPLE; $('edit').value = SAMPLE; $('memonote').textContent = 'Sample, invented: a memo drafted by an AI about a made-up adviser\u2019s pitch deck, with mistakes left in on purpose.'; setEditing(false); render(); };
+  $('run').onclick = () => { if (editing) { text = $('edit').value; setEditing(false); } render(); if (results[0]) open(results.find(f => f.status === 'wrong')?.n ?? 1, false); };
+  $('copy').onclick = async () => {
+    const r = results.map(f => `${f.n}. ${WORD[f.status].toUpperCase()}${f.kind ? ` (${f.kind})` : ''}: ${f.text}\n   ${f.notes.join(' ')}`).join('\n');
+    try { await navigator.clipboard.writeText(`Cite check against 17 CFR 275.206(4)-1\n\n${r}\n`); $('copy').textContent = 'Copied'; } catch { $('copy').textContent = 'Copy blocked here'; }
+    setTimeout(() => ($('copy').textContent = 'Copy report'), 1800);
+  };
+  $('edit').value = SAMPLE;
+  render(); open(results.find(f => f.status === 'wrong')?.n ?? 1, false);
+}
+</script>
+</body>
+</html>
