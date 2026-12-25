@@ -3,122 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Parallax: the same game, seen from two store pages</title>
-<meta name="description" content="On the App Store, Lost in Play lists 27 languages. On Apple Arcade, its page lists one. A look at 284 Arcade games by Sara Abia.">
+<title>Parallax · Scouting games for Apple Arcade | Sara Abia</title>
+<meta name="description" content="An independent study by Sara Abia. Compare 100 games and test 54,740 possible groups of three for Apple Arcade.">
 <link rel="canonical" href="https://saraabia.com/parallax/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://saraabia.com/parallax/">
-<meta property="og:title" content="Parallax: the same game, seen from two store pages">
-<meta property="og:description" content="On the App Store, Lost in Play lists 27 languages. On Apple Arcade, its page lists one.">
+<meta property="og:title" content="Parallax · Which games should Apple Arcade pursue?">
+<meta property="og:description" content="Explore 100 games and test 54,740 three-game combinations in Sara Abia’s independent study.">
 <meta property="og:image" content="https://saraabia.com/parallax/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Parallax by Sara Abia, showing a map of 100 games">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
+<script defer src="games.js"></script>
+<script defer src="langs.js"></script>
+<script defer src="model.js"></script>
+<script defer src="app.js"></script>
 </head>
-<body>
-<header class="top">
-  <a class="mark" href="#top" aria-label="Parallax, back to top"><svg id="mark" aria-hidden="true"></svg></a>
-  <nav aria-label="Page"><a href="#list">The 12 games</a><a href="#seat">Pick a country</a><a href="scout/index.html">100-game map</a></nav>
-</header>
+<body id="top">
+<header class="outside"><a href="../"><strong>Sara Abia</strong></a><nav aria-label="Project links"><a href="../work.html">All work</a><a href="#brief">Read the brief</a><a href="https://github.com/saraabia/portfolio/tree/main/parallax" target="_blank" rel="noopener">GitHub</a></nav></header>
+<main>
+<div id="plx">
+<div class="brand"><span class="orb"></span>Parallax<span class="sig">Apple Arcade &nbsp; / &nbsp; Independent study</span></div>
+<div class="nav" id="pxnav" aria-label="Workspace"></div>
+<div id="pxmain"><noscript>Enable JavaScript to explore the atlas. The brief is below.</noscript></div>
+<div class="spread footer mini"><span>December 2026 · Independent research</span><button data-action="method">How it works</button></div>
+</div>
 
-<main id="top">
-<section class="hero" aria-labelledby="say">
-  <h1 id="say" aria-live="polite">On the App Store, Lost in Play lists 27 languages. On Apple Arcade, its page lists one.</h1>
-  <p class="sub">It’s the same game from the same studio. Drag the circle to see what Arcade’s page shows.</p>
-  <div id="wall" class="wall">
-    <svg id="ink" role="img" aria-label=""></svg>
-    <button id="lens" type="button" aria-label="Arcade view. Drag it, or move it with the arrow keys."><span>Arcade’s page</span></button>
-  </div>
-  <div class="under">
-    <div class="switch" role="group" aria-label="Choose a page"><button type="button" data-side="0" aria-pressed="true">App Store page</button><button type="button" data-side="1" aria-pressed="false">Arcade page</button></div>
-    <dl class="lines">
-      <div><dt><i class="sw red"></i><a id="us" target="_blank" rel="noopener">App Store page</a></dt><dd id="ls"></dd></div>
-      <div><dt><i class="sw ink"></i><a id="ua" target="_blank" rel="noopener">Arcade page</a></dt><dd id="la"></dd></div>
-    </dl>
-  </div>
-  <div class="picks" role="group" aria-label="Choose a game" id="picks"></div>
-</section>
-
-<section class="say">
-  <p class="big">I went looking for a game Arcade should add next. I ended up reading the pages of the games it already has.</p>
-  <div class="cols">
-    <p>Every page on the App Store says which languages a game is in. I read all 284 Arcade pages I could find in the US store. Then I matched the games with a + in their name to the version the same studio sells on the App Store.</p>
-    <p>Most of them agree. In 86 of the 110 pairs, both pages list the same languages, and in nine Arcade lists more. In 12, Arcade’s page lists fewer. Across those 12 games, 182 languages are missing.</p>
-  </div>
-</section>
-
-<section id="list" aria-labelledby="lh">
-  <div class="head"><h2 id="lh">Twelve games to check</h2><a class="btn" href="twelve-games.csv" download>Download the list</a></div>
-  <p class="key"><span><i class="sw ink"></i>on both pages</span><span><i class="sw red"></i>only on the App Store page</span></p>
-  <ol id="rows" class="rows"></ol>
-  <p class="note">Five more list only English on iPhone, on both pages, and 10 to 14 languages on Steam: Human Fall Flat+, Goat Simulator+, Pocket City 2+, Prune+ and Kingdom Two Crowns+.</p>
-</section>
-
-<section class="why" aria-labelledby="wh">
-  <h2 id="wh">It could be a small fix</h2>
-  <div class="cols">
-    <div>
-      <p><a href="https://developer.apple.com/forums/thread/765946" target="_blank" rel="noopener">An Apple engineer explains</a> that the App Store reads this list from files inside the app. A game can be fully translated and still say “English” if those files are missing.</p>
-      <p>Three pages make me think that’s happening here.</p>
-    </div>
-    <ul class="clues">
-      <li><b>Return to Monkey Island+</b> doesn’t list English. The game was written in English.</li>
-      <li><b>Hill Climb Racing+</b> lists only English. In 2024 its update notes said “Translation updates” three times.</li>
-      <li><b>Lost in Play+</b> lists only English. Its latest update note says “Localization fixes.”</li>
-    </ul>
-  </div>
-  <p class="test">I can’t see inside an app from its store page, but a phone can. Set an iPhone to French and open the game. If it opens in French, only the page needs fixing. If it opens in English, the App Store version lists that translation, so it could come across.</p>
-</section>
-
-<section id="seat" class="seat" aria-labelledby="sh">
-  <h2 id="sh">Arcade has new players</h2>
-  <p class="intro">In September 2026, <a href="https://www.apple.com/ma/newsroom/2026/09/icloud-plus-expands-to-include-apple-tv-and-apple-arcade/" target="_blank" rel="noopener">Apple added Arcade to iCloud+</a> in over 100 countries. Pick one and see which games list a language people read there.</p>
-  <div class="ctl">
-    <label>I’m in <select id="cty"></select></label>
-    <div class="chips" id="chips" role="group" aria-label="Language"></div>
-    <label class="tick"><input type="checkbox" id="kid"> Only games rated 4+</label>
-  </div>
-  <p class="count" id="count" aria-live="polite"></p>
-  <p class="key"><span><i class="sw ink"></i>lists it</span><span id="kred"><i class="sw red"></i>only its App Store page lists it</span><span><i class="sw none"></i>doesn’t list it</span></p>
-  <div class="blocks">
-    <div><h3>Games with a + <span id="cp"></span></h3><p class="gloss">These came to Arcade from the App Store.</p><div class="names" id="np"></div></div>
-    <div><h3>All the others <span id="co"></span></h3><p class="gloss">Mostly games that started on Arcade.</p><div class="names" id="no"></div></div>
-  </div>
-</section>
-
-<section class="pick" aria-labelledby="ph">
-  <div>
-    <h2 id="ph">The game I’d love to see on Arcade</h2>
-    <p><b>Chants of Sennaar</b> is about people who share a tower and can’t understand each other. You learn their languages by watching them. By the end, you’re the one who can translate.</p>
-    <p>It’s already on iPhone. It’s rated 9+, and players in the US give it 4.8 stars. It lists 12 languages, and Arabic isn’t one of them yet. For a game about translation, I’d start there.</p>
-    <p><a href="https://apps.apple.com/us/app/chants-of-sennaar/id6566195667" target="_blank" rel="noopener">See it on the App Store</a> or <a href="scout/index.html">look at the 100 games I compared</a>.</p>
-  </div>
-  <svg id="chants" role="img" aria-label="The 12 languages Chants of Sennaar lists, with Arabic drawn as an empty outline"></svg>
-</section>
-
-<section class="ask" aria-labelledby="ah">
-  <h2 id="ah">What I’d love to know</h2>
-  <p class="big">When a game gets its +, who checks the languages on its page: Apple or the studio?</p>
-  <p class="me">I’m Sara Abia. I speak French, Arabic and English. I studied data science at Warwick, and I’m doing a master’s in digital social media at USC. <a href="https://www.linkedin.com/in/saraabia/" target="_blank" rel="noopener">LinkedIn</a> and <a href="https://saraabia.com/" target="_blank" rel="noopener">my other work</a>.</p>
-</section>
-
-<details class="how">
-  <summary>How I checked this</summary>
-  <ul>
-    <li>Every number comes from the US App Store on December 25, 2026, through Apple’s public lookup service. Pages change, so open both before you rely on one.</li>
-    <li>I found 284 Arcade games. A few may be missing, and the catalog can differ by country.</li>
-    <li>I matched games by studio and name, and left out pairs I wasn’t sure were the same game. In three of the 110 pairs, each page lists something the other doesn’t.</li>
-    <li>A store page shows what the app declares. It doesn’t prove what’s inside the game. I haven’t tested these on a phone yet, so treat the cause as a guess.</li>
-    <li>Simplified and Traditional Chinese count as two languages, the way Apple counts them.</li>
-    <li>The country list is <a href="https://www.macrumors.com/2026/09/15/icloud-plus-includes-apple-tv-arcade-100-countries/" target="_blank" rel="noopener">the one MacRumors published</a> in September 2026. The languages for each country come from Unicode CLDR.</li>
-    <li>Ratings and Steam languages are from the same week.</li>
-  </ul>
-  <p>Parallax is an independent project. It isn’t affiliated with Apple or any studio named here. Game names belong to their owners. <a href="https://github.com/saraabia/portfolio/tree/main/parallax" target="_blank" rel="noopener">Data and code</a>.</p>
-</details>
-</main>
-<script src="data.js"></script>
-<script src="words.js"></script>
-<script src="app.js"></script>
+<article id="brief">
+<p class="stamp">Sara Abia &nbsp; · &nbsp; December 2026</p>
+<h1>Which games should Apple Arcade pursue?</h1>
+<p class="lead">My pick is <strong>Chants of Sennaar</strong>, with <em>Tiny Bookshop</em> close behind. Chants came first once I set aside three games with bad timing, and it stayed in the top three in all 16 versions of the scoring I tried.</p>
+<h2>Why Chants of Sennaar</h2>
+<p>It’s a puzzle game about people who share a tower and can’t understand each other. You learn their languages by watching them, and by the end you’re the one who can translate.</p>
+<p>It’s already <a href="https://apps.apple.com/us/app/chants-of-sennaar/id6566195667" target="_blank" rel="noopener noreferrer">on iPhone</a>, rated 9+, with 4.8 stars from US players. Playdigious brought it to iPhone and already has <em>Dead Cells+</em> on Arcade. On Steam, 98% of its English reviews are positive.</p>
+<p><strong>What I’d test.</strong> Give 12 players the first area on a small iPhone. Can they read the glyphs and keep track of words without zooming? Do they start the next area on their own?</p>
+<h2>Three I set aside</h2>
+<p><strong>Dorfromantik.</strong> A mobile version is already on the way. Toukana <a href="https://www.gamespress.com/Dorfromantik-Coming-to-Mobile-and-Consoles" target="_blank" rel="noopener noreferrer">announced it in May 2025</a> with Clockstone and Headup, and still called it in the works when the Mac version came out in June 2026. Worth another look once it’s on iPhone.</p>
+<p><strong>The Case of the Golden Idol.</strong> <a href="https://playstack.zendesk.com/hc/en-us/articles/36000528158877-What-happened-to-Golden-Idol-on-Netflix" target="_blank" rel="noopener noreferrer">Playstack confirmed on December 8</a> that it left Netflix and went back on sale for phones. That makes the timing hard for a subscription, and it’s rated 13+.</p>
+<p><strong>Slay the Spire 2.</strong> <a href="https://store.steampowered.com/app/2868840/" target="_blank" rel="noopener noreferrer">Steam lists it in Early Access</a>, so it’s still changing. The first game is already on Arcade, so a finished sequel would fit well.</p>
+<p>In <strong>Pick three</strong>, these three start out set aside. Bring any of them back to see how the picks change.</p>
+<h2>How I built it</h2>
+<p>I compared 70 games I was curious about with 30 that have been on Arcade, using Steam reviews and the tags players use to describe them. I left out big licensed brands like LEGO and NBA on purpose, since those start with a brand deal. The groups, the weights and how hard each game is to bring to touch are my own judgment. Each game links to its sources.</p>
+<p>The score is a place to start a conversation. It can’t tell you what’s already in Apple’s pipeline, who holds the rights, or whether a game keeps people playing. <a href="https://developer.apple.com/videos/play/meet-with-apple/244/" target="_blank" rel="noopener noreferrer">Apple’s team explains how they find games here</a>.</p>
+<p class="by"><a href="https://www.linkedin.com/in/saraabia/" target="_blank" rel="noopener noreferrer">Sara Abia</a>  ·  Data Science, University of Warwick  ·  Digital Social Media, USC  ·  Independent project</p>
+</article></main>
+<footer class="outside"><span>Independent research by Sara Abia. Unaffiliated with Apple.</span><a href="#top">Back to the atlas</a></footer>
 </body>
 </html>

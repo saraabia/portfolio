@@ -1,34 +1,27 @@
 # Parallax
 
-[Open it](https://saraabia.com/parallax/) by [Sara Abia](https://saraabia.com/)
+[Open the interactive project](https://saraabia.com/parallax/) · [Read the acquisition brief](https://saraabia.com/parallax/#brief) · [Sara Abia](https://saraabia.com/)
 
-![The names of 26 languages in red, and a circle where only English is left](preview.png)
+![Parallax game similarity map](preview.png)
 
-On the App Store, Lost in Play lists 27 languages. On Apple Arcade, its page lists one. Parallax compares both pages for the games that have two.
+Which three games would you investigate for Apple Arcade? Parallax compares 70 scouting candidates with 30 historical Arcade references. My pick is Chants of Sennaar, with Tiny Bookshop close behind. It came first once I set aside Dorfromantik (a mobile version is already announced), The Case of the Golden Idol and Slay the Spire 2, and it stayed in the top three in all 16 versions of the scoring.
 
-## What I found (December 25, 2026, US App Store)
+## Try it
 
-- 284 Arcade games. 150 have a + in their name, which means a version of the game was already on the App Store.
-- I matched 110 of those to the same studio's App Store version. 86 pairs list the same languages, 9 Arcade pages list more, 12 list fewer and 3 are mixed.
-- The 12 with fewer are missing 182 languages between them. They're in [twelve-games.csv](twelve-games.csv), with links to both pages.
-- 133 of the 284 list Arabic: 26 of the 150 with a +, and 107 of the other 134.
+1. Select a title in **Atlas**. Open its dossier to inspect the player tags, the closest comparisons and the source listings.
+2. In **Slate lab**, pin a game or change the production constraint. **Test rights & timing** removes two candidates with unresolved release questions.
+3. Run **32 scenarios** to see which games survive changes to the weights. Generate a decision memo with substitutes.
+4. In **Pitch screen**, try a sample description or paste your own. The text stays in the browser. Matching is based on literal tag phrases.
 
-A store page shows what the app declares. It doesn't prove what's inside the game, and I haven't tested these on a phone yet.
+## Implementation
 
-## Files
+- [games.js](games.js) stores a December 2026 snapshot of public Steam listings with links to Apple sources for reference titles. Each Steam ID maps to `https://store.steampowered.com/app/{id}/`. Row order matters to the editorial annotations.
+- [model.js](model.js) calculates rank-weighted tag cosine similarities and an approximate Wilson lower bound from rounded reviews. It enumerates the 54,740 possible three-title slates before constraints and penalizes redundant games using mean pairwise similarity.
+- [app.js](app.js) renders the interactive network, dossiers, pitch comparison and decision memo. The landscape artwork is procedural.
+- [test.cjs](test.cjs) checks the dataset, similarity symmetry, reference matches, constraints and robustness analysis.
 
-- `data.js`: the catalog, the 12 pairs and the countries
-- `words.js`: language names drawn as shapes
-- `app.js`: the wall, the circle and the country picker
-- `test.cjs`: checks every number on the page
-- `scout/`: the 100-game map. Dorfromantik, The Case of the Golden Idol and Slay the Spire 2 start out set aside, and each one says why
+Open `index.html` in a modern browser. For local HTTP preview run `python3 -m http.server 8000` in this directory and visit http://localhost:8000. Run `node test.cjs` for the model tests. No package installation or API credentials are required.
 
-Run the tests with `node test.cjs && node scout/test.cjs`. Nothing to install.
+## Limits
 
-## Sources
-
-Apple's public lookup service for game pages. [Apple's newsroom](https://www.apple.com/ma/newsroom/2026/09/icloud-plus-expands-to-include-apple-tv-and-apple-arcade/) and [MacRumors](https://www.macrumors.com/2026/09/15/icloud-plus-includes-apple-tv-arcade-100-countries/) for the iCloud+ countries. [Unicode CLDR](https://cldr.unicode.org/) for the languages people use in each country. Steam for reviews and tags.
-
-Typefaces, all under the SIL Open Font License: Readex Pro, Dela Gothic One, Lalezar, Rubik, Kanit, Black Han Sans, Baloo 2 and its sister families, and Noto Sans.
-
-An independent project. Not affiliated with Apple or any studio named here. Game names belong to their owners.
+This is my independent portfolio project. Apple has no involvement. The sample is curated. Some references are related editions and some may no longer be available. Review scope varies by listing. Effort estimates, categories and priorities are judgments. Scores prioritize further research and cannot verify rights, predict subscriber retention or estimate deal value.

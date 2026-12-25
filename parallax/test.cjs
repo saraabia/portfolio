@@ -1,16 +1,35 @@
-// Run with Node 18 or newer: node test.cjs && node scout/test.cjs
-const assert=require('node:assert/strict'),fs=require('fs'),{CATALOG,TWELVE,COUNTRIES}=require('./data.js');
-const has=(l,f=()=>1)=>CATALOG.filter(g=>g[2].split(' ').includes(l)&&f(g)).length;
-assert.equal(CATALOG.length,284);assert.equal(new Set(CATALOG.map(g=>g[1])).size,284);
-assert.equal(CATALOG.filter(g=>g[3]).length,150);
-assert.equal(has('AR'),133);assert.equal(has('AR',g=>g[3]),26);assert.equal(has('AR',g=>!g[3]),107);assert.equal(has('FR'),240);
-assert.equal(TWELVE.length,12);
-assert.equal(TWELVE.reduce((n,t)=>n+t.s.length-t.a.length,0),182);
-for(const t of TWELVE){assert.ok(t.a.every(l=>t.s.includes(l)),t.n);assert.equal(new Set(t.s).size,t.s.length)}
-const row=n=>TWELVE.find(t=>t.n===n);
-assert.deepEqual([row('Lost in Play').s.length,row('Lost in Play').a.length],[27,1]);
-assert.equal(row('Return to Monkey Island').a.includes('EN'),false);
-assert.ok(COUNTRIES.length>100&&COUNTRIES.every(c=>c[1].length));
-assert.equal(fs.readFileSync(__dirname+'/twelve-games.csv','utf8').trim().split('\n').length,13);
-const words=fs.readFileSync(__dirname+'/words.js','utf8');for(const t of TWELVE)for(const l of t.s)assert.ok(words.includes(`"${l}":[`),l);
-console.log('Passed: 284 games, 12 pairs, 182 missing languages, '+COUNTRIES.length+' countries.');
+// Run locally with Node 18 or newer. No packages or network connection required.
+const assert = require('node:assert/strict')
+const build = require('./model.js')
+const data = require('./games.js')
+const {G, A, C, score, solve, sweep, presets} = build(data.map(g => ({...g})))
+assert.equal(G.length,100)
+assert.equal(new Set(G.map(g => g.id)).size,100)
+assert.equal(A.length,30)
+assert.equal(C.length,70)
+assert.equal(G.flatMap(g=>g.tags).length,1972)
+for (const game of G) {
+  assert.ok(game.k>=0 && game.k<6)
+  assert.ok(game.n>0 && game.pct<=100 && game.pct>=0)
+  assert.ok(Math.abs(game.sim[game.i]-1)<1e-8)
+  assert.ok(game.parts.every(p=>Number.isFinite(p) && p>=0 && p<=1))
+  for(const other of G) assert.ok(Math.abs(game.sim[other.i]-other.sim[game.i])<1e-8)
+}
+const w=presets[0]
+const initial=solve(w,5)
+assert.equal(initial.checked,54740)
+assert.equal(initial.valid,10926)
+// The three games set aside at the start, and the pick that follows.
+const aside=[13,22,37]
+assert.deepEqual(aside.map(i=>G[i].id),[1455840,1677770,2868840])
+const first=solve(w,5,[],aside)
+assert.ok(first.best[0].team.some(g=>g.id===1931770))
+const ranked=C.filter(g=>!aside.includes(g.i)).sort((a,b)=>score(b,w)-score(a,w))
+assert.equal(ranked[0].name,'Chants of Sennaar')
+assert.equal(G[13].comp[0].name,'Mini Motorways')
+assert.equal(solve(w,5,[13,14]).valid,0)
+const test=sweep(w,5,[],aside,16,true)
+assert.equal(test.valid,16)
+assert.equal(test.freq[26],16)
+assert.equal(test.freq.reduce((a,b)=>a+b,0),48)
+console.log('Passed: 100 games, 54,740 groups of three, 16 versions of the scoring.')
