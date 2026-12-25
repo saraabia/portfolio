@@ -101,4 +101,32 @@ const parallaxGames = [
   {"id":674940,"name":"Stick Fight: The Game","dev":"Landfall West","pub":"Landfall","date":"28 Sep, 2017","tags":["Multiplayer","Funny","Fighting","Local Multiplayer","Action","2D Fighter","4 Player Local","PvP","2D","Physics","Casual","Online Co-Op","Local Co-Op","Indie","Shooter","Controller","Co-op","Split Screen","Great Soundtrack","Strategy"],"n":52723,"pct":94,"scope":"English","rn":225,"rpct":90},
   {"id":341800,"name":"Keep Talking and Nobody Explodes","dev":"Steel Crate Games","pub":"Steel Crate Games","date":"8 Oct, 2015","tags":["Co-op","Puzzle","Local Multiplayer","Party Game","Board Game","Local Co-Op","Multiplayer","Party","VR","Difficult","Casual","Team-Based","Indie","Family Friendly","Funny","Asymmetric VR","Moddable","Simulation","Procedural Generation","Strategy"],"n":8171,"pct":98,"scope":"English","rn":50,"rpct":100}
 ];
+
+// iPhone check, US App Store, 25 Dec 2026: seller, stars, number of ratings, App Store id.
+// "x" marks a game you can only play on iPhone through another subscription.
+const parallaxPhone = {
+ 1931770:{"s":"Playdigious","r":4.8,"c":2404,"a":6566195667},
+ 2133760:{"s":"Skystone Games","r":4.1,"c":522,"a":6766267906},
+ 736260:{"s":"Hempuli","r":4.6,"c":377,"a":1517281887},
+ 1574580:{"s":"Plug In Digital","r":4.9,"c":1562,"a":6450008138},
+ 1291340:{"s":"Raw Fury","r":4.5,"c":974,"a":1549531491},
+ 1046030:{"s":"Coatsink","r":4.5,"c":34,"a":6745312000},
+ 557600:{"s":"Annapurna Games","r":4.6,"c":2311,"a":1269225754},
+ 1972440:{"s":"Plug In Digital","r":4.8,"c":783,"a":6744170498},
+ 1811990:{"s":"Chucklefish","r":4.2,"c":518,"a":6462882621},
+ 3265700:{"s":"Poncle","r":3.6,"c":123,"a":6749456796},
+ 1868140:{"s":"MintRocket","r":4.2,"c":407,"a":6759962259},
+ 1942280:{"s":"QI YU","r":4.7,"c":11609,"a":6445884925},
+ 2084000:{"s":"Crunchyroll","r":2.9,"c":50,"a":6741780132,"x":"Crunchyroll Game Vault"},
+ 590380:{"s":"Netflix","r":4.8,"c":6029,"a":1616542180,"x":"Netflix"},
+ 972660:{"s":"Netflix","r":3.9,"c":412,"a":1610577424,"x":"Netflix"},
+ 1307580:{"s":"Snapbreak Games","r":4.9,"c":1985,"a":6743934969},
+ 1634860:{"s":"Yaozuo Games","r":4.7,"c":289,"a":6742404565},
+ 386940:{"s":"Noodlecake Studios","r":4.5,"c":1341,"a":6737635326},
+ 341800:{"s":"Steel Crate Games","r":4.6,"c":86,"a":1445772666},
+ 3314790:{"s":"Future Friends Games","r":4.9,"c":6671,"a":6754894237},
+ 2427700:{"s":"Yaozuo Games","r":4.5,"c":358,"a":6572290447},
+ 433340:{"s":"Playdigious","r":4.8,"c":1888,"a":6758201392}
+};
+for (const g of parallaxGames) if (parallaxPhone[g.id]) g.phone = parallaxPhone[g.id];
 if (typeof module !== "undefined") module.exports = parallaxGames;

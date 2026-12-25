@@ -3,7 +3,7 @@
 const raw=parallaxGames;
 const dataset=raw.map(g=>({...g}));
 const root=document.getElementById('plx'),$=id=>root.querySelector('#'+id),main=$('pxmain')
-const {G,A,C,score,solve,sweep,colors,buckets,vector,dot,count,skip,presets}=build(dataset)
+const {G,A,C,score,solve,sweep,guess,colors,buckets,vector,dot,count,skip,presets}=build(dataset)
 const f=x=>x.toLocaleString('en-US'),pct=x=>Math.round(100*x)+'%',str=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const tiny=g=>g.i===87?'Vampire Crawlers':g.i===22?'Golden Idol':g.i===72?'Oceanhorn 2':g.i===48?'TOEM':g.i===64?'Spiritfarer':g.name
 const glyph=g=>'<span class="dot" style="--tone:'+colors[g.k]+'"></span>'
@@ -11,13 +11,13 @@ const btn=(label,act,cls='ctl',p='')=>'<button type="button" class="'+cls+'" dat
 const href=(url,n)=>'<a target="_blank" rel="noopener noreferrer" href="'+str(url)+'">'+n+'</a>'
 const steam=g=>'https://store.steampowered.com/app/'+g.id+'/'
 const labels=['Well reviewed','Widely played','Easy on touch','New or familiar'],priorities=['Easy on touch','Like Arcade today','New to Arcade','Widely played']
-let view='atlas',sel=26,group=-1,query='',kind=0,pins=[],bans=[13,22,37],budget=5,penalty=16,distinct=true,weights=presets[0].slice(),pager=0,sort=0,expanded=false,stopMap=()=>{},version=0,scanText='A relaxing city builder with puzzle elements, turn-based strategy, resource management and a cozy sandbox.',stress=null
+let view='atlas',sel=26,group=-1,query='',kind=0,pins=[],bans=[13,22,37,33,23,64],budget=5,penalty=16,distinct=true,weights=presets[0].slice(),pager=0,sort=0,expanded=false,stopMap=()=>{},version=0,scanText='A relaxing city builder with puzzle elements, turn-based strategy, resource management and a cozy sandbox.',stress=null
 const wscore=g=>score(g,weights)
 const allBy=()=>C.slice().sort((a,b)=>wscore(b)-wscore(a))
 const mark=(g,v)=>g.ref?'On Arcade':bans.includes(g.i)?'Set aside':pins.includes(g.i)?'Must have':v||'Candidate'
 function match(g){return (group===-1||g.k===group)&&(!kind||(kind===1?!g.ref:!!g.ref))&&(!query.trim()||[g.name,g.dev,g.pub,...g.tags].join(' ').toLowerCase().includes(query.trim().toLowerCase()))}
 const active=()=>G.filter(match)
-const linkList=g=>'<div class="line mini mt">'+href(steam(g),'Steam page')+(g.ref?href(g.ref,'App Store page'):'')+(notes[g.i]?.[3]?href(notes[g.i][3],'More on this'):'')+'</div>'
+const linkList=g=>'<div class="line mini mt">'+href(steam(g),'Steam page')+(g.ref?href(g.ref,'App Store page'):g.phone?href('https://apps.apple.com/us/app/id'+g.phone.a,'iPhone listing'):'')+(notes[g.i]?.[3]?href(notes[g.i][3],'More on this'):'')+'</div>'
 function seeded(s){return ()=>{s=(Math.imul(1664525,s)+1013904223)>>>0;return s/4294967296}}
 const opacity=x=>Math.max(0,Math.min(1,x))
 function art(canvas,id){
@@ -56,12 +56,16 @@ function pinButtons(g){
 const notes={
 13:['Set aside','A mobile version is already on the way. Toukana announced it in May 2025 with Clockstone and Headup, and said in June 2026 it was still in the works. No release date yet.','Worth another look once it’s out on iPhone. It already lists Arabic on Steam.','https://www.gamespress.com/Dorfromantik-Coming-to-Mobile-and-Consoles'],
 22:['Set aside','It left Netflix and went back on sale for phones in December 2026, so it’s an odd moment to put it in a subscription.','It’s rated 13+, which makes it harder to put in front of families.','https://playstack.zendesk.com/hc/en-us/articles/36000528158877-What-happened-to-Golden-Idol-on-Netflix'],
+33:['Set aside','On phones it’s a Crunchyroll Game Vault exclusive, so you need a Crunchyroll membership to play it.','The iPhone version has 2.9 stars from 50 US ratings, far below its Steam score.','https://www.pocketgamer.com/crunchyroll-shogun-showdown/launch'],
+23:['Set aside','On iPhone it’s a Netflix game, so you need a Netflix membership to play it.','Ask Subset Games when that deal ends before going further.','https://apps.apple.com/us/app/into-the-breach/id1616542180'],
+64:['Set aside','On iPhone it’s Spiritfarer: Netflix Edition, so you need a Netflix membership to play it.','Ask Thunder Lotus when that deal ends before going further.','https://apps.apple.com/us/app/id1610577424'],
+44:['Check first','Netflix took it out of its phone library in July 2025. Before that, Netflix was the only way to play it on iPhone.','Find out who holds the phone rights now.','https://gameinformer.com/2025/06/25/netflix-is-delisting-over-20-games-from-its-mobile-library-next-month-including-hades'],
 37:['Set aside','Still in Early Access on Steam, so it’s still changing.','The first Slay the Spire is on Arcade. A finished sequel would make sense next to it.','https://store.steampowered.com/app/2868840/'],
 26:['My pick','You work out five invented languages by watching the people who speak them. It’s already on iPhone, where it’s rated 9+ and has 4.8 stars.','Play the first level on a small phone and see if the glyphs are easy to read. It lists 12 languages and Arabic isn’t one of them.','https://apps.apple.com/us/app/chants-of-sennaar/id6566195667'],
 16:['Already on iPhone','You solve each puzzle by rewriting its rules. It’s clever and very funny when it goes wrong.','It gets hard fast. Watch where new players stop.','https://apps.apple.com/us/app/baba-is-you/id1517281887'],
-84:['Already on iPhone','You run a little bookshop by the sea and recommend books to strangers. It’s warm and easy to pick up.','The fun is in the reading, so it needs good translations.','https://apps.apple.com/us/app/tiny-bookshop/id6766267906'],
+84:['Already on iPhone','You run a little bookshop by the sea and recommend books to strangers. It’s warm and easy to pick up.','Its iPhone version has 4.1 stars from 522 US ratings, lower than its Steam score. Read the reviews to see why before going further.','https://apps.apple.com/us/app/tiny-bookshop/id6766267906'],
 46:['Already on iPhone','You dive for fish all day and run a sushi place at night.','Try both halves with your thumbs. Diving asks for more than serving does.','https://apps.apple.com/us/app/dave-the-diver/id6759962259'],
-87:['Check the overlap','A card game from the Vampire Survivors studio.','Arcade already has Vampire Survivors+ and Balatro+. Would the same people play all three?'],
+87:['Check the overlap','A card game from the Vampire Survivors studio.','Arcade already has Vampire Survivors+ and Balatro+, and its iPhone version has 3.6 stars from 123 ratings. It’s the weakest of my three.'],
 57:['Wait and see','A cozy farm with a lot going on.','Stardew Valley+ is already on Arcade, so ask what this one adds.','https://www.fieldsofmistria.com/presskit'],
 34:['Try it first','A deckbuilder where you move your ships as well as play your cards.','Check that you can read an enemy’s turn on a small screen.'],
 55:['Try it first','Boxes inside boxes inside boxes.','Check that you can still see what’s going on at phone size.'],
@@ -71,13 +75,14 @@ const notes={
 const probes=['Try a busy late-game screen and see if you tap the right thing.','See how easy it is to undo a move and come back later.','Play the opening on a phone, then close it and come back.','Check that the cards are readable at phone size.','Play a hard fight with touch controls and no gamepad.','See how fast a new group can join and start.']
 const langs=g=>scoutLangs[g.id]
 const langLine=g=>{let l=langs(g);return l?'Steam lists '+l[0]+' language'+(l[0]===1?'':'s')+(l[1]?', Arabic included.':'. No Arabic yet.'):''}
+const phoneLine=g=>g.ref?'':g.phone?(g.phone.x?'On iPhone only through '+g.phone.x+'.':'On iPhone from '+g.phone.s+': '+g.phone.r+' stars from '+f(g.phone.c)+' US ratings.'):'Not checked on iPhone. The touch rating is my guess.'
 function lineFor(g,value,note=''){return btn(glyph(g)+'<span><strong>'+str(tiny(g))+'</strong>'+(note?'<div class="mini">'+str(note)+'</div>':'')+'</span><span class="last">'+value+'</span>','show:'+g.i,'result')}
 function profile(g){
  let noteset=notes[g.i],peer=g.ref?g.near.find(x=>!x.ref):g.comp[0],shared=g.tags.filter(t=>peer.vec[t]>0&&g.vec[t]>0)
  let out=drawArt(g)+'<div class="inside"><div class="spread mini"><span class="chip">'+glyph(g)+buckets[g.k]+'</span><span>'+mark(g,noteset?.[0])+'</span></div><h2 class="mt">'+str(g.name)+'</h2><div class="mini mt2">'+str(g.dev)+'</div><div class="statrow mt">'+[[g.pct+'%','liked it'],[g.n>9999?(g.n/1000).toFixed(1)+'k':f(g.n),'Reviews'],[g.ref?'On it':Math.round(wscore(g)),g.ref?'Arcade':'out of 100']].map(([v,l])=>'<div><div class="keyval">'+v+'</div><div class="mini">'+l+'</div></div>').join('')+'</div><div class="mini mt2">Steam · '+g.scope+' reviews</div>'
  out+='<div class="sep mini">'+(g.ref?'Closest candidate':'Closest game on Arcade')+'</div>'+lineFor(peer,pct(g.sim[peer.i]))+'<div class="mini">'+str(shared.slice(0,3).join(' · ')||'No tags in common')+'</div>'
  if(!g.ref)out+='<div class="mt">'+str(noteset?.[1]||probes[g.k])+'</div>'
- out+='<div class="mini mt2">'+langLine(g)+'</div>'
+ out+='<div class="mini mt2">'+langLine(g)+'</div><div class="mini mt2">'+phoneLine(g)+'</div>'
  out+=pinButtons(g)+'<div class="spread mt">'+btn('More about it','detail:'+g.i,'hl')+btn('Pick three','slate','mini')+'</div></div>'
  return out
 }
@@ -199,24 +204,24 @@ function scenarios(){
  return '<div class="line mt">'+priorities.map((s,i)=>btn(s,'preset:'+i,'ctl','aria-pressed="'+(String(weights)===String(presets[i]))+'"')).join('')+'</div>'
 }
 function slate(){
- main.innerHTML='<div class="inside"><div class="spread"><h2>Pick three</h2>'+btn('Start over','reset','mini')+'</div>'+scenarios()+'<div class="cardx inside mt"><div class="sliders">'+labels.map((l,i)=>'<label><div class="spread mini">'+(i===3?'<span>New</span><span>Familiar</span>':l)+'</div><input aria-label="'+(i===3?'New to Arcade or familiar':l)+'" type="range" min="'+(i===3?-60:0)+'" max="60" value="'+weights[i]+'" data-weight="'+i+'"></label>').join('')+'</div><div class="spread sep"><label class="line mini">Touch work, up to<select id="pxcap">'+[3,4,5,6,7,8,9].map(n=>'<option '+(n===budget?'selected':'')+' value="'+n+'">'+n+' of 9</option>').join('')+'</select></label><label class="switch mini"><input type="checkbox" id="pxunique" '+(distinct?'checked':'')+'>Three different kinds</label><label class="line mini">Avoid games that are alike<select id="pxpen">'+[[0,'no'],[16,'a little'],[50,'a lot']].map(([n,t])=>'<option value="'+n+'" '+(penalty===n?'selected':'')+'>'+t+'</option>').join('')+'</select></label></div><div class="line mt"><select style="flex:1;min-width:140px" id="pxpin" aria-label="Choose a game that must be in" '+(pins.length===3?'disabled':'')+'><option value="">Must include…</option>'+C.filter(g=>!pins.includes(g.i)).sort((a,b)=>a.name.localeCompare(b.name)).map(g=>'<option value="'+g.i+'">'+str(g.name)+'</option>').join('')+'</select>'+'</div><div class="mini mt2">Golden Idol, Slay the Spire 2 and Dorfromantik start out set aside. Open each one to see why.</div>'+((pins.length||bans.length)?'<div class="line mt">'+pins.map(i=>btn('In: '+str(tiny(G[i]))+' ×','pin:'+i,'flag yes')).join('')+bans.map(i=>btn('Set aside: '+str(tiny(G[i]))+' ×','ban:'+i,'flag')).join('')+'</div>':'')+'</div><div aria-live="polite" id="pxslate"></div></div>'
+ main.innerHTML='<div class="inside"><div class="spread"><h2>Pick three</h2>'+btn('Start over','reset','mini')+'</div>'+scenarios()+'<div class="cardx inside mt"><div class="sliders">'+labels.map((l,i)=>'<label><div class="spread mini">'+(i===3?'<span>New</span><span>Familiar</span>':l)+'</div><input aria-label="'+(i===3?'New to Arcade or familiar':l)+'" type="range" min="'+(i===3?-60:0)+'" max="60" value="'+weights[i]+'" data-weight="'+i+'"></label>').join('')+'</div><div class="spread sep"><label class="line mini">Touch work, up to<select id="pxcap">'+[3,4,5,6,7,8,9].map(n=>'<option '+(n===budget?'selected':'')+' value="'+n+'">'+n+' of 9</option>').join('')+'</select></label><label class="switch mini"><input type="checkbox" id="pxunique" '+(distinct?'checked':'')+'>Three different kinds</label><label class="line mini">Avoid games that are alike<select id="pxpen">'+[[0,'no'],[16,'a little'],[50,'a lot']].map(([n,t])=>'<option value="'+n+'" '+(penalty===n?'selected':'')+'>'+t+'</option>').join('')+'</select></label></div><div class="line mt"><select style="flex:1;min-width:140px" id="pxpin" aria-label="Choose a game that must be in" '+(pins.length===3?'disabled':'')+'><option value="">Must include…</option>'+C.filter(g=>!pins.includes(g.i)).sort((a,b)=>a.name.localeCompare(b.name)).map(g=>'<option value="'+g.i+'">'+str(g.name)+'</option>').join('')+'</select>'+'</div><div class="mini mt2">Six games start out set aside: three with bad timing and three you can only play on iPhone through Netflix or Crunchyroll. Open each one to see why.</div>'+((pins.length||bans.length)?'<div class="line mt">'+pins.map(i=>btn('In: '+str(tiny(G[i]))+' ×','pin:'+i,'flag yes')).join('')+bans.map(i=>btn('Set aside: '+str(tiny(G[i]))+' ×','ban:'+i,'flag')).join('')+'</div>':'')+'</div><div aria-live="polite" id="pxslate"></div></div>'
  results()
 }
 function results(){
  let {checked,valid,best}=solve(weights,budget,pins,bans,penalty,distinct),top=best[0]
  let s='<div class="spread mt"><h3>My top three with these settings</h3><span class="mini">out of '+f(valid)+' that fit</span></div>'
  if(!top){$('pxslate').innerHTML=s+'<div class="call mt">Nothing fits. Allow more touch work, or drop one of your must-haves.</div>';return}
- s+='<div class="third mt">'+top.team.map(g=>'<div class="cardx">'+drawArt(g)+'<div class="inside"><div class="mini chip">'+glyph(g)+buckets[g.k]+'</div><h3 class="mt2">'+btn(str(tiny(g)),'detail:'+g.i,'')+'</h3><div class="mini mt2">'+str(g.dev)+'</div><div class="mt spread"><div class="keyval">'+Math.round(wscore(g))+'</div><span class="mini">'+['','easy on touch','some touch work','hard on touch'][g.t]+'</span></div><div class="mini mt2">'+(notes[g.i]?.[0]||'Not checked yet')+'</div><div class="spread mt">'+btn(pins.includes(g.i)?'Remove':'Must have','pin:'+g.i,'sidebtn')+btn('Set aside','ban:'+g.i,'mini')+'</div></div></div>').join('')+'</div>'
- s+='<div class="sep spread"><h3>Would the picks change?</h3>'+btn('Try 16 versions','sweep','ctl','id="pxrun"')+'</div><div class="mini mt2">Turns each of the four sliders up and down by a third, in every combination.</div><div id="pxstress"></div>'
+ s+='<div class="third mt">'+top.team.map(g=>'<div class="cardx">'+drawArt(g)+'<div class="inside"><div class="mini chip">'+glyph(g)+buckets[g.k]+'</div><h3 class="mt2">'+btn(str(tiny(g)),'detail:'+g.i,'')+'</h3><div class="mini mt2">'+str(g.dev)+'</div><div class="mt spread"><div class="keyval">'+Math.round(wscore(g))+'</div><span class="mini">'+(g.phone?'already on iPhone':['','easy on touch','some touch work','hard on touch'][g.t])+'</span></div><div class="mini mt2">'+(notes[g.i]?.[0]||'Not checked yet')+'</div><div class="spread mt">'+btn(pins.includes(g.i)?'Remove':'Must have','pin:'+g.i,'sidebtn')+btn('Set aside','ban:'+g.i,'mini')+'</div></div></div>').join('')+'</div>'
+ s+='<div class="sep spread"><h3>Would the picks change?</h3>'+btn('Try 16 versions','sweep','ctl','id="pxrun"')+'</div><div class="mini mt2">Turns each of the four sliders up and down by a third, in every combination.</div><div id="pxstress"></div><div class="sep spread"><h3>What if my touch guesses are wrong?</h3>'+btn('Test my guesses','guess','ctl','id="pxrun2"')+'</div><div class="mini mt2">Moves each touch rating I guessed one step easier and one step harder, one game at a time. Games already on iPhone keep theirs.</div><div id="pxguess"></div>'
  s+='<div class="sep"><h3>Just as good, more or less</h3>'+best.slice(1).map(b=>'<div class="mt2">'+b.team.map(g=>btn(str(tiny(g)),'detail:'+g.i,'hl')).join(', ')+'</div>').join('')+(best.length===1?'<div class="mini mt2">Nothing else fits.</div>':'')+'</div><div class="mini mt">The score is a way to start a conversation. It can’t tell you if a game is fun on a phone. Playing it can.</div>'
  $('pxslate').innerHTML=s;showArts()
 }
-function test(){
- let v=version,run=$('pxrun');run.disabled=true;run.textContent='Trying…'
+function test(mode){
+ let two=mode==='guess',v=version,run=$(two?'pxrun2':'pxrun');run.disabled=true;run.textContent='Trying…'
  setTimeout(()=>{
  if(v!==version||view!=='slate')return
- let {freq,valid}=sweep(weights,budget,pins,bans,penalty,distinct)
- $('pxstress').innerHTML=C.filter(g=>freq[g.i]).sort((a,b)=>freq[b.i]-freq[a.i]).map(g=>'<div class="spread mt2">'+btn(str(tiny(g))+(pins.includes(g.i)?' (must have)':''),'detail:'+g.i,'mini')+'<span class="mini">'+freq[g.i]+' / '+valid+'</span></div><div class="bar"><i style="width:'+pct(freq[g.i]/valid)+'"></i></div>').join('')+'<div class="mini mt2">How often each game made the top three.</div>'
+ let out=two?guess(weights,budget,pins,bans,penalty,distinct):sweep(weights,budget,pins,bans,penalty,distinct),freq=out.freq,valid=two?out.tests:out.valid
+ $(two?'pxguess':'pxstress').innerHTML=C.filter(g=>freq[g.i]).sort((a,b)=>freq[b.i]-freq[a.i]).map(g=>'<div class="spread mt2">'+btn(str(tiny(g))+(pins.includes(g.i)?' (must have)':''),'detail:'+g.i,'mini')+'<span class="mini">'+freq[g.i]+' / '+valid+'</span></div><div class="bar"><i style="width:'+pct(freq[g.i]/valid)+'"></i></div>').join('')+'<div class="mini mt2">How often each game made the top three.</div>'
  run.textContent='Done'
  },30)
 }
@@ -242,10 +247,11 @@ function method(){
  ['What makes two games alike','Players tag games on Steam with words like “cozy” or “deckbuilding”. Games that share unusual tags count as more alike than games that share common ones. On the map, closer means more alike, roughly.'],
  ['Well reviewed','The share of positive Steam reviews, marked down a little when there are only a few of them.'],
  ['Widely played','How many Steam reviews a game has. It hints at how many people played it on a computer. It says nothing about phones.'],
- ['Easy on touch','My own guess. Placing and tapping is easy, mixed controls are some work, and fast or precise games are hard. Change your mind about one game and its score can move a lot.'],
+ ['Easy on touch','For 22 candidates already on iPhone, the touch version exists, and each one shows its App Store rating. For the rest it’s my guess: placing and tapping is easy, mixed controls are some work, and fast or precise games are hard. Change your mind about one game and its score can move a lot, so Pick three can test every guess one step either way.'],
+ ['Set aside at the start','Six games start out set aside. Three have timing problems: a phone version on the way, a game that just left Netflix, and one still in Early Access. Three can only be played on iPhone through Netflix or Crunchyroll. You can bring any of them back.'],
  ['New or familiar','How close a game is to its nearest neighbor on Arcade. One slider covers both, because more of one is less of the other.'],
  ['Pick three','The tool tries every group of three that fits your settings and keeps the best ones. Groups within a point or two of each other are a tie.'],
- ['When','Reviews and tags are from December 22, 2026. Languages are from December 25. Little landscapes are drawn by code.']]
+ ['When','Reviews and tags are from December 22, 2026. Languages and the iPhone check are from December 25. Little landscapes are drawn by code.']]
  main.innerHTML='<div class="inside"><h2>How it works</h2>'+rows.map(([h,t])=>'<div class="sep"><h4>'+h+'</h4><p class="mt2 summary">'+str(t)+'</p></div>').join('')+'<div class="line mt">'+href('https://developer.apple.com/videos/play/meet-with-apple/244/','Apple’s talk on how Arcade works')+'</div><div class="line mt">'+btn('See all 100','board','ctl')+btn('Show the data','raw','ctl')+'</div><div id="pxraw"></div></div>'
 }
 function render(){
@@ -264,7 +270,7 @@ function handle(action){
  else if(cmd==='detail'||cmd==='show'){sel=i;view=cmd==='detail'?'detail':'atlas';if(!match(G[i]))clear();center()}
  else if(cmd==='pin'){if(pins.includes(i))pins=pins.filter(j=>j!==i);else if(pins.length<3){pins.push(i);bans=bans.filter(j=>j!==i)}}
  else if(cmd==='ban'){if(bans.includes(i))bans=bans.filter(j=>j!==i);else{bans.push(i);pins=pins.filter(j=>j!==i)}}
- else if(cmd==='reset'){pins=[];bans=[13,22,37];budget=5;distinct=true;weights=presets[0].slice();penalty=16}
+ else if(cmd==='reset'){pins=[];bans=[13,22,37,33,23,64];budget=5;distinct=true;weights=presets[0].slice();penalty=16}
  else if(cmd==='preset')weights=presets[i].slice()
  else if(cmd==='prev')pager=Math.max(0,pager-1)
  else if(cmd==='next')pager++
@@ -274,6 +280,7 @@ function handle(action){
  }
  else if(cmd==='sample')scanText=['A relaxing city builder with puzzle elements, turn-based strategy, resource management and a cozy sandbox.','Local co-op, party game, family friendly, physics, funny, local multiplayer, casual.','Roguelike deckbuilder, sci-fi, turn-based tactics, card battler and space.'][i]
  else if(cmd==='sweep'){test();return}
+ else if(cmd==='guess'){test('guess');return}
  else if(cmd==='raw'){$('pxraw').innerHTML='<textarea aria-label="Source dataset" readonly class="mt"></textarea>';$('pxraw').firstChild.value=JSON.stringify(raw,null,2);$('pxraw').firstChild.select();return}
  render()
 }

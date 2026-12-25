@@ -64,7 +64,23 @@ function sweep(w,lim,pins,bans,pen,unique){
  }
  return {freq,valid}
 }
-return {G,A,C,presets,score,solve,sweep,buckets,colors,vector,dot,count,skip}
+// Moves each touch rating I guessed one step easier and one step harder, one game at a time.
+// Games already on iPhone keep theirs, since their touch version already exists.
+function guess(w,lim,pins=[],bans=[],pen=16,unique=true){
+ let freq=G.map(()=>0),tests=0
+ for(let g of C){
+  if(bans.includes(g.i)||g.phone)continue
+  for(let d of [-1,1]){
+   let t=g.t+d;if(t<1||t>3)continue
+   let keep=[g.t,g.parts[2]];g.t=t;g.parts[2]=[0,1,.58,.18][t]
+   let top=solve(w,lim,pins,bans,pen,unique).best[0]
+   g.t=keep[0];g.parts[2]=keep[1];tests++
+   if(top)for(let x of top.team)freq[x.i]++
+  }
+ }
+ return {freq,tests}
+}
+return {G,A,C,presets,score,solve,sweep,guess,buckets,colors,vector,dot,count,skip}
 }
 
 if (typeof module !== "undefined") module.exports = build;
