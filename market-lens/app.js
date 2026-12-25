@@ -79,5 +79,6 @@ $("filing-form").onsubmit=ev=>{ev.preventDefault();const value=k=>$("filing-"+k)
 };
 $("filing-table").onclick=ev=>{const b=ev.target.closest("[data-remove]");if(!b)return;filings.splice(+b.dataset.remove,1);saveFilings();renderFilings();$("filing-message").textContent="Entry removed.";};
 $("filing-export").onclick=()=>{const keys=["state","year","issuer","id","status","date","change","source","note"];download("market-lens-filing-log.csv",L.csv([keys,...filings.map(r=>keys.map(k=>r[k]))]));};
+$("alabama-focus").onclick=()=>{$("universe").value="all";renderMarket();$("focus").value="AL";$("peer").value="GA";renderMarket();$("focus").focus();};
 renderFilings();renderMarket();
 })();
