@@ -48,7 +48,7 @@ function normalizePlans(text,states){
  for(let i=0;i<parsed.length;i++){const fields=parsed[i];const rowNo=i+2;const err=m=>{throw Error("Record "+rowNo+": "+m);};
  if(fields.length!==header.length)err("column count mismatch");
  const r=Object.fromEntries(keys.map(k=>[k,fields[header.indexOf(k)]]));
- r.state=r.state.toUpperCase();r.market=r.market.toLowerCase();r.metal=r.metal.toLowerCase();r.tobacco=r.tobacco.toLowerCase();r.plan_id=r.plan_id.toUpperCase();r.plan_type=r.plan_type.toUpperCase();
+ r.state=r.state.toUpperCase();r.rating_area=r.rating_area.toUpperCase();r.market=r.market.toLowerCase();r.metal=r.metal.toLowerCase();r.tobacco=r.tobacco.toLowerCase();r.plan_id=r.plan_id.toUpperCase();r.plan_type=r.plan_type.toUpperCase();
  for(const k of keys)if(!["deductible","oop_max"].includes(k)&&!r[k])err(k+" is required");
  if(!/^\d{4}$/.test(r.year)||+r.year<2014||+r.year>2030)err("invalid plan year");
  if(r.market!=="individual")err("market must be individual");
