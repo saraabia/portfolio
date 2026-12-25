@@ -1,0 +1,18 @@
+"use strict";
+const assert=require("node:assert/strict");
+global.window={};
+require("./data.js");
+const L=require("./core.js");
+const d=L.marketData(window.MARKET_SNAPSHOT),states=d.data.map(r=>r.state),tx=d.data.find(r=>r.state==="TX");
+assert.equal(d.total,23130860);assert(d.checks.every(x=>x[1]));assert.equal(d.data.length,51);
+assert(Math.abs(tx.growth-35.17382413087935)<1e-10);
+assert.equal(L.scenario(tx,0,0,100).net,tx.net);
+assert(Math.abs(L.scenario(tx,5,-25,10000).annual-7254000)<0.001);
+assert.equal(L.scenario(tx,-20,100000,1).net,0);
+assert.equal(L.scenario(tx,0,-100000,1).net,tx.gross);
+assert.equal(L.median([10,5,15,20]),12.5);assert.equal(L.median([]),null);
+const row=[2027,"Individual","TX","RA01","Silver",40,"Non-tobacco","Issuer A","DEMO001","Sample, plan","HMO",510,3400,8000,"https://example.com/"];
+const r=L.normalizePlans(L.csv([L.keys,row,row]),states);assert.equal(r.rows.length,1);assert.equal(r.duplicates,1);assert.equal(r.rows[0].plan_name,"Sample, plan");
+for(const [col,value] of [[11,520],[11,""],[14,"javascript:alert(1)"],[12,9000],[1,"SHOP"]])assert.throws(()=>L.normalizePlans(L.csv([L.keys,row,row.map((x,i)=>i===col?value:x)]),states));
+assert(L.csv([["=1+1"]]).includes("'=1+1"));
+console.log("Market Lens core assertions passed.");
