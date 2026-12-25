@@ -28,10 +28,11 @@ for(let g of G){
  g.near=G.filter(o=>o!==g).sort((a,b)=>g.sim[b.i]-g.sim[a.i])
  g.comp=g.near.filter(o=>o.ref)
  g.match=g.sim[g.comp[0].i]
- g.parts=[clamp((g.lo-.75)/.25),clamp((Math.log10(g.n)-2)/3),[0,1,.58,.18][g.t],clamp(g.match/.60),1-clamp(g.match/.60)]
+ g.parts=[clamp((g.lo-.75)/.25),clamp((Math.log10(g.n)-2)/3),[0,1,.58,.18][g.t],clamp(g.match/.60)]
 }
-const presets=[[32,13,32,9,14],[30,15,12,42,1],[24,10,18,0,48],[25,50,12,8,5]]
-function score(g,w){return g.parts.reduce((a,p,i)=>a+p*w[i],0)*100/Math.max(1,w.reduce((a,b)=>a+b,0))}
+// The fourth weight runs from -60 (prefer games unlike today's Arcade) to 60 (prefer games like it).
+const presets=[[32,13,32,-5],[30,15,12,41],[24,10,18,-48],[25,50,12,3]]
+function score(g,w){return g.parts.reduce((a,p,i)=>a+(w[i]<0?1-p:p)*Math.abs(w[i]),0)*100/Math.max(1,w.reduce((a,b)=>a+Math.abs(b),0))}
 function solve(w,lim,pins=[],bans=[],pen=16,unique=true){
  let rows=C.filter(g=>!bans.includes(g.i)),pool=rows.filter(g=>!pins.includes(g.i)),base=pins.map(i=>G[i]),s=G.map(g=>score(g,w)),best=[],checked=0,valid=0
  function visit(idx,slate,cost,total,overlap){
@@ -57,7 +58,7 @@ function solve(w,lim,pins=[],bans=[],pen=16,unique=true){
 }
 function sweep(w,lim,pins,bans,pen,unique){
  let freq=G.map(()=>0),valid=0
- for(let bit=0;bit<32;bit++){
+ for(let bit=0;bit<16;bit++){
  let next=w.map((x,j)=>x*(bit&(1<<j)?1.35:.65)),team=solve(next,lim,pins,bans,pen,unique).best[0]
  if(team){valid++;for(let g of team.team)freq[g.i]++}
  }
