@@ -296,6 +296,20 @@ footer a{color:inherit}
 .mmenu{display:none;min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid rgba(245,239,230,.6);background:none;color:var(--cream);font:500 13px 'IBM Plex Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
 .mnav{display:none}
 @media (max-width:760px){.brand{white-space:nowrap;font-size:21px}.nav .aa{display:none}.mmenu{display:inline-flex;align-items:center}.mnav.open{display:flex;flex-direction:column;position:absolute;left:0;right:0;top:84px;z-index:20;background:#0D0B24;padding:6px 24px 16px}.mnav a{color:var(--cream);text-decoration:none;padding:14px 0;border-bottom:1px solid rgba(245,239,230,.12);font:500 14px 'IBM Plex Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase}}
+/* Parallax is a standalone study. Keep existing story numbers intact. */
+.rb-tile.px-orbit{background:#101729 url("parallax/preview.png") 87% center/auto 73% no-repeat;color:#fff;text-decoration:none}
+.px-orbit .in{background:linear-gradient(#0c1021 2%,rgba(12,16,33,.06) 38%,rgba(12,16,33,.45) 52%,#0c1021 78%);justify-content:flex-start}
+.px-orbit .k{font-size:12px;color:#abf9e7}
+.px-orbit .t{margin-top:auto;font-size:clamp(26px,2.4vw,36px)}
+.px-orbit .ph{margin-top:8px}
+.px-orbit .ph small{color:#abf9e7}
+.px-feature{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:20px;margin:0 0 24px;align-items:center;gap:24px;border:1px solid #dedbd5;border-radius:8px;color:inherit;font-size:15px;line-height:1.5;text-decoration:none}
+.px-feature img{width:100%;height:auto;display:block;border-radius:5px}
+.px-feature .px-kind{font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+.px-feature .px-name{display:block;font-size:clamp(25px,3vw,35px);line-height:1.1;margin:8px 0}
+.px-feature .px-go{display:block;margin-top:10px;font-weight:600}
+.px-feature:hover .px-go,.px-feature:focus-visible .px-go{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:670px){.px-feature{grid-template-columns:1fr;gap:15px;padding:14px}.px-orbit .in{padding:13px}.px-orbit .k{font-size:11px}}
 </style>
 </head>
 <body>
@@ -354,7 +368,11 @@ footer a{color:inherit}
       <p class="k mono">Selected work</p>
       <h2 id="work-h" class="serif">Pick a <em>story.</em></h2>
     </div>
-    <div class="rb-wrap"><div id="rb-ring" class="rb-ring"></div></div>
+    <div class="rb-wrap"><div id="rb-ring" class="rb-ring">
+      <a href="parallax/" class="rb-tile px-orbit" aria-label="Explore Parallax, an independent Apple Arcade study">
+        <span class="in"><span class="k">Game strategy</span><span class="t">Parallax</span><span class="ph">100 games<small>Open atlas</small></span></span>
+      </a>
+    </div></div>
     <p id="rb-hint" class="rb-cap mono">Scroll to turn · click to open</p>
   </div>
 </section>
@@ -364,6 +382,13 @@ footer a{color:inherit}
   <div class="idx-in">
     <p class="idx-k mono">All work at a glance</p>
     <h2 id="idx-h" class="serif">Selected work, with role, result and skills.</h2>
+    <a class="px-feature" href="parallax/">
+      <img src="parallax/preview.png" width="1200" height="630" alt="Parallax game map with Dorfromantik selected" loading="lazy">
+      <span><span class="mono px-kind">Independent project · Games</span>
+      <span class="serif px-name">Parallax</span>
+      <span>Which games should Apple Arcade pursue? I mapped 100 titles and built a tool to compare 54,740 possible three-game lineups.</span>
+      <span class="px-go">Explore the atlas</span></span>
+    </a>
     <a href="bside/" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;border:1px solid #dedbd5;margin:0 0 24px;padding:20px;text-decoration:none;color:inherit;border-radius:8px"><img src="bside/preview.svg" alt="B-SIDE editorial concept artwork" loading="lazy" width="800" height="500" style="width:100%;height:auto;display:block;border-radius:5px"><span><span class="mono" style="font-size:12px;text-transform:uppercase;letter-spacing:.1em">Independent project · Music editorial</span><span class="serif" style="display:block;font-size:clamp(21px,3vw,35px);line-height:1.1;margin:8px 0">B-SIDE: Artist Stories</span><span style="display:block;font-size:14px">An interactive studio for artist research, creative proposals and promotional planning.</span><span style="display:block;margin-top:10px;font-weight:600">Explore the project →</span></span></a>
     <ol class="idx-list" id="idx-list"></ol>
   </div>
