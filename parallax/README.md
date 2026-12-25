@@ -6,6 +6,10 @@
 
 Which three games would you look into for Apple Arcade? Parallax compares 70 candidates with 30 games that have been on Arcade. My pick is Chants of Sennaar, with Tiny Bookshop close behind. It came first once I set aside six games: Dorfromantik (a phone version is already announced), The Case of the Golden Idol (just left Netflix), Slay the Spire 2 (Early Access), and Shogun Showdown, Into the Breach and Spiritfarer (on iPhone only through Crunchyroll or Netflix). It stayed in the top three in all 16 versions of the scoring and in all 58 touch-guess tests.
 
+## Acquisition desk
+
+[Open the decision desk](https://saraabia.com/parallax/diligence.html). This adds an evidence-first candidate screen, 64 joint weight/effort stress scenarios (including recorded iPhone ports), a complete evidence register, illustrative unit economics and exportable acquisition memo. It distinguishes a scouting recommendation from rights, production and financial approval. No gameplay, proprietary data, contract terms or outreach are claimed.
+
 ## Try it
 
 1. Pick a game in **Atlas** to see its tags, its closest games, its iPhone rating where it has one, and its sources.
