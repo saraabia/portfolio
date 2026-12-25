@@ -1,0 +1,52 @@
+state,name,bench25,bench26,insurers25,insurers26
+AL,Alabama,545,645,3,4
+AK,Alaska,1045,1032,2,2
+AZ,Arizona,410,532,8,7
+AR,Arkansas,458,774,2,2
+CA,California,512,570,12,11
+CO,Colorado,463,557,6,6
+CT,Connecticut,693,870,2,2
+DE,Delaware,534,691,4,3
+DC,District of Columbia,578,610,2,2
+FL,Florida,515,683,11,11
+GA,Georgia,493,615,9,8
+HI,Hawaii,493,541,2,2
+ID,Idaho,436,490,8,8
+IL,Illinois,474,646,10,7
+IN,Indiana,382,474,6,5
+IA,Iowa,429,501,5,6
+KS,Kansas,513,670,7,6
+KY,Kentucky,442,590,4,3
+LA,Louisiana,524,646,4,5
+ME,Maine,546,709,4,4
+MD,Maryland,365,414,5,4
+MA,Massachusetts,447,494,7,7
+MI,Michigan,394,523,9,6
+MN,Minnesota,363,448,5,5
+MS,Mississippi,485,662,5,5
+MO,Missouri,488,605,8,7
+MT,Montana,554,692,3,3
+NE,Nebraska,600,710,5,5
+NV,Nevada,414,497,8,8
+NH,New Hampshire,325,401,4,4
+NJ,New Jersey,492,545,6,5
+NM,New Mexico,462,623,4,4
+NY,New York,790,817,12,12
+NC,North Carolina,540,638,8,6
+ND,North Dakota,493,570,3,3
+OH,Ohio,441,513,11,9
+OK,Oklahoma,495,604,7,7
+OR,Oregon,510,543,5,5
+PA,Pennsylvania,461,572,8,8
+RI,Rhode Island,425,506,2,2
+SC,South Carolina,478,564,5,5
+SD,South Dakota,616,655,3,3
+TN,Tennessee,516,711,6,6
+TX,Texas,489,661,15,15
+UT,Utah,547,640,6,5
+VT,Vermont,1277,1299,2,2
+VA,Virginia,434,455,8,7
+WA,Washington,510,612,7,8
+WV,West Virginia,919,1073,2,2
+WI,Wisconsin,495,611,13,11
+WY,Wyoming,871,1090,3,2
