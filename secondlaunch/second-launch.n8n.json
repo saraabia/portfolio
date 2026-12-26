@@ -1,0 +1,490 @@
+{
+  "name": "Second Launch",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 3
+            }
+          ]
+        }
+      },
+      "id": "eff6d984-287e-5409-b2b0-aedf0d874f2f",
+      "name": "Every 3 hours",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        100
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "5c3705f9-e9e2-5ef3-9090-2f65e0a6ef54",
+      "name": "Run it now",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0",
+              "name": "product",
+              "value": "tester-army/e2e",
+              "type": "string"
+            },
+            {
+              "id": "1",
+              "name": "github_repo",
+              "value": "tester-army/e2e",
+              "type": "string"
+            },
+            {
+              "id": "2",
+              "name": "webhook_url",
+              "value": "https://hooks.slack.com/services/PUT/YOURS/HERE",
+              "type": "string"
+            },
+            {
+              "id": "3",
+              "name": "hn_api",
+              "value": "https://hn.algolia.com/api/v1",
+              "type": "string"
+            },
+            {
+              "id": "4",
+              "name": "github_api",
+              "value": "https://api.github.com",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "9176dd73-9dfe-5d01-84d7-2a5c3a34adc6",
+      "name": "Your product",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.hn_api }}/search_by_date",
+        "options": {
+          "timeout": 20000
+        },
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "query",
+              "value": "={{ $json.product }}"
+            },
+            {
+              "name": "tags",
+              "value": "show_hn"
+            },
+            {
+              "name": "restrictSearchableAttributes",
+              "value": "url"
+            },
+            {
+              "name": "typoTolerance",
+              "value": "false"
+            },
+            {
+              "name": "hitsPerPage",
+              "value": "50"
+            }
+          ]
+        }
+      },
+      "id": "4b6c67bc-1e5c-58e5-9839-5494df75ec95",
+      "name": "Find your launches",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        200
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "jsCode": "// Reads your most recent Show HN and decides what to do next.\n// Thresholds come from 513 real second launches (see README).\nconst cfg = $('Your product').first().json;\nconst want = cfg.product.toLowerCase();\nconst hits = ($json.hits || [])\n  .filter(h => (h.url || '').toLowerCase().includes(want))\n  .sort((a, b) => b.created_at_i - a.created_at_i);\nconst now = cfg.now ? Date.parse(cfg.now) : Date.now();\nif (!hits.length) return [{ json: { state: 'not_launched', cfg } }];\nconst h = hits[0];\nconst days = (now - h.created_at_i * 1000) / 864e5;\nconst p = h.points || 0;\nlet state;\nif (days < 2) state = 'live';                          // answer comments now\nelse if (hits.some(x => (x.points || 0) >= 10)) state = 'seen';   // HN: no reposts after real attention\nelse if (hits.length >= 3) state = 'stop';             // HN allows \"a small number\" of reposts\nelse if (p <= 2) state = 'fix_first';                  // 5% of these did better the second time\nelse if (days < 7) state = 'wait';                     // courtesy gap, not from the data\nelse state = 'relaunch';                               // 15% of these reached 10+ points\nreturn [{ json: { state, id: h.objectID, title: h.title, points: p, comments: h.num_comments || 0,\n  launched: h.created_at, days: Math.floor(days), launches: hits.length, author: h.author, now, cfg } }];"
+      },
+      "id": "9a2919d8-3173-524b-a197-63151d6e919e",
+      "name": "Read the last launch",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "live",
+                    "leftValue": "={{ $json.state }}",
+                    "rightValue": "live",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "live"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "relaunch",
+                    "leftValue": "={{ $json.state }}",
+                    "rightValue": "relaunch",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "relaunch"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "id": "1de24506-e9ce-5510-a8af-f9b9ac827026",
+      "name": "What next?",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        880,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.cfg.hn_api }}/items/{{ $json.id }}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "ad2878b7-656f-580c-a062-bb66e9bd47dc",
+      "name": "Get the live thread",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1120,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "jsCode": "// Lists top-level comments the maker has not answered yet.\nconst s = $('Read the last launch').first().json;\nconst text = t => (t || '').replace(/<p>/g, ' ').replace(/<[^>]+>/g, '').replace(/&#x27;/g, \"'\").replace(/&quot;/g, '\"').replace(/&#x2F;/g, '/').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();\nconst open = ($json.children || []).filter(c => c.text && c.author !== s.author && !(c.children || []).some(r => r.author === s.author));\nconst seen = $getWorkflowStaticData('global');\nseen.alerted = seen.alerted || [];\nconst fresh = open.filter(c => !seen.alerted.includes(c.id));\nseen.alerted.push(...fresh.map(c => c.id));\nif (!fresh.length) return [];\nreturn [{ json: { text: `Your launch is live (${s.points} points). ${fresh.length} ${fresh.length === 1 ? 'comment needs' : 'comments need'} a reply from you:\\n\\n` +\n  fresh.map(c => `- \"${text(c.text).slice(0, 280)}\"\\n  https://news.ycombinator.com/item?id=${c.id}`).join('\\n') +\n  `\\n\\nAnswer them yourself. HN does not allow generated comments.` } }];"
+      },
+      "id": "20281dc5-47db-5736-80bc-7604efce5603",
+      "name": "Comments waiting for you",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1340,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.cfg.hn_api }}/items/{{ $json.id }}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "0e599f27-a351-5337-809a-340bef9e7d36",
+      "name": "Get the old thread",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1120,
+        200
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Your product').first().json.github_api }}/repos/{{ $('Your product').first().json.github_repo }}/releases",
+        "options": {
+          "timeout": 20000
+        },
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "per_page",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      "id": "569332a7-610a-5f82-8a84-6dabac34378c",
+      "name": "Get releases",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1340,
+        200
+      ],
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "jsCode": "// Builds a fact sheet for the person who will write the post. It never writes the post.\nconst s = $('Read the last launch').first().json;\nconst item = $('Get the old thread').first().json;\nconst rel = $input.all().map(i => i.json).filter(r => r.published_at && !r.draft);\nconst text = t => (t || '').replace(/<p>/g, ' ').replace(/<[^>]+>/g, '').replace(/&#x27;/g, \"'\").replace(/&quot;/g, '\"').replace(/&#x2F;/g, '/').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();\n\n// 1. What is new since the last launch. New things first, fixes and breaking changes left out.\nconst since = rel.filter(r => Date.parse(r.published_at) > Date.parse(s.launched));\nconst tier = c => /^(first (public |stable )?release|new package|new:|introduc)/i.test(c) ? 0 : /^(add|new|support)\\b/i.test(c) ? 1 : 2;\nconst seen = new Set();\nconst news = [];\nfor (const r of since) for (const raw of (r.body || '').split(/\\r?\\n/)) {\n  const m = raw.match(/^\\s*[-*]\\s+(.{25,})/);\n  if (!m || /breaking/i.test(m[1].slice(0, 40))) continue;\n  const c = m[1].replace(/\\[`?[^\\]]*`?\\]\\([^)]*\\)/g, '').replace(/Thanks .*?!\\s*-?\\s*/i, '').replace(/\\*\\*[^*]*:\\*\\*/g, '').replace(/\\*\\*/g, '').replace(/^[\\s\\-:]+/, '').trim();\n  const k = c.slice(0, 40), t = tier(c);\n  if (c.length < 25 || t === 2 || seen.has(k)) continue;\n  seen.add(k);\n  news.push({ t, c: c.split(/(?<=[.!?])\\s|:\\s(?=[a-z])/)[0].replace(/[.,;]$/, '').slice(0, 160), tag: r.tag_name });\n}\nnews.sort((x, y) => x.t - y.t);\n\n// 2. Questions from last time that nobody answered\nconst open = (item.children || []).filter(c => c.text && c.author !== s.author && !(c.children || []).some(r => r.author === s.author));\nconst asked = open.filter(c => c.text.includes('?'));\n\n// 3. Next good slot: 15:00 to 18:00 UTC on a weekday\nconst d = new Date(s.now); d.setUTCHours(15, 0, 0, 0);\nwhile (d <= new Date(s.now) || [0, 6].includes(d.getUTCDay())) d.setUTCDate(d.getUTCDate() + 1);\n\nconst out = [\n  `Launch ${s.cfg.product} again.`,\n  `Last launch: ${s.points} points, ${s.comments} comments, ${s.days} days ago.`,\n  `Products that got 3 to 9 points reached 10+ on 15% of second tries. First-time launches manage 8%.`,\n  ``,\n  since.length ? `New since then, from ${since.length} releases:` : `No releases found since the last launch. Relaunch only if something real has changed.`,\n  ...news.slice(0, 5).map(l => `- ${l.c} (${l.tag})`),\n  ...(since.length && !news.length ? ['- Only fixes. HN expects something people can try, so wait for a real change.'] : []),\n  ``,\n  asked.length ? `Asked last time and never answered:` : `No unanswered questions in the old thread.`,\n  ...asked.slice(0, 4).map(c => `- \"${text(c.text).slice(0, 220)}\"`),\n  ``,\n  `Next good slot: ${d.toISOString().slice(0, 10)}, 15:00 to 18:00 UTC.`,\n  `Write the post yourself. HN does not allow generated posts, automated posting or asking for votes.`,\n  `Old thread: https://news.ycombinator.com/item?id=${s.id}`\n];\nconst memo = $getWorkflowStaticData('global');\nconst key = `${s.id}:${since[0] ? since[0].tag_name : 'none'}`;\nif (memo.lastBrief === key) return [];\nmemo.lastBrief = key;\nreturn [{ json: { text: out.join('\\n'), slot: d.toISOString(), releases: since.length, unanswered: asked.length } }];"
+      },
+      "id": "36716ab9-5ef2-56ad-b42a-386edec216e6",
+      "name": "Write the fact sheet",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1560,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Every other state gets one plain sentence, sent once.\nconst s = $json;\nconst say = {\n  not_launched: `${s.cfg.product} has no Show HN yet.`,\n  seen: `${s.cfg.product} already got real attention on HN. HN buries reposts for about a year after that, so put the effort somewhere else.`,\n  stop: `${s.cfg.product} has been posted ${s.launches} times without taking off. Stop reposting it on HN.`,\n  fix_first: `Do not relaunch yet. The last launch got ${s.points} ${s.points === 1 ? 'point' : 'points'}, so almost nobody engaged, and only 5% of launches like that did better on the second try. Change what it does or who it is for first.`,\n  wait: `The last launch was ${s.days} days ago with ${s.points} points. Give it a week, then launch again.`\n};\nconst memo = $getWorkflowStaticData('global');\nconst key = `${s.state}:${s.id || ''}`;\nif (memo.lastState === key) return [];\nmemo.lastState = key;\nreturn [{ json: { text: say[s.state] } }];"
+      },
+      "id": "671f47cd-1257-51ec-a4cc-866601e56a49",
+      "name": "Say why not",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Your product').first().json.webhook_url }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.text }) }}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "e284ccc7-bd00-51f4-89ae-83608f0b2a5d",
+      "name": "Send to Slack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1800,
+        200
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    }
+  ],
+  "connections": {
+    "Every 3 hours": {
+      "main": [
+        [
+          {
+            "node": "Your product",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run it now": {
+      "main": [
+        [
+          {
+            "node": "Your product",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Your product": {
+      "main": [
+        [
+          {
+            "node": "Find your launches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find your launches": {
+      "main": [
+        [
+          {
+            "node": "Read the last launch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read the last launch": {
+      "main": [
+        [
+          {
+            "node": "What next?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "What next?": {
+      "main": [
+        [
+          {
+            "node": "Get the live thread",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get the old thread",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Say why not",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get the live thread": {
+      "main": [
+        [
+          {
+            "node": "Comments waiting for you",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Comments waiting for you": {
+      "main": [
+        [
+          {
+            "node": "Send to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get the old thread": {
+      "main": [
+        [
+          {
+            "node": "Get releases",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get releases": {
+      "main": [
+        [
+          {
+            "node": "Write the fact sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write the fact sheet": {
+      "main": [
+        [
+          {
+            "node": "Send to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Say why not": {
+      "main": [
+        [
+          {
+            "node": "Send to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {}
+}
