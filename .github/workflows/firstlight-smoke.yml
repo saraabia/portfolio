@@ -32,6 +32,15 @@ jobs:
                       assert response.status == 200
                       assert 'Firstlight — Sales Development Field Study' in body
                       print('PASS: public HTML page returns 200 with the correct title')
+                      with urllib.request.urlopen('https://saraabia.com/', timeout=15) as home:
+                          homepage = home.read().decode('utf-8')
+                          assert home.status == 200
+                          assert 'Firstlight / Field Lab' in homepage
+                      with urllib.request.urlopen('https://saraabia.com/firstlight/preview.svg', timeout=15) as img:
+                          image = img.read().decode('utf-8')
+                          assert img.status == 200
+                          assert image.lstrip().startswith('<svg')
+                      print('PASS: public portfolio lists Firstlight and preview asset loads')
                       break
               except Exception as e:
                   if attempt == 5: raise
