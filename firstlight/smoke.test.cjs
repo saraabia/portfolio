@@ -17,6 +17,11 @@ const dom=new JSDOM(html,{
     win.scrollTo=()=>{};
     win.URL.createObjectURL=()=> 'blob:fake';
     win.URL.revokeObjectURL=()=>{};
+    const originalAnchorClick=win.HTMLAnchorElement.prototype.click;
+    win.HTMLAnchorElement.prototype.click=function(){
+      if(this.hasAttribute('download')){win.__lastDownload=this.download;return;}
+      return originalAnchorClick.call(this);
+    };
   }
 });
 const {window}=dom;
@@ -63,6 +68,11 @@ assert.match(doc.querySelector('#log-list').textContent,/Replaced the assertion/
 click('[data-go="readout"]');
 assert.match(doc.querySelector('#main').textContent,/one-minute readout/i);
 assert.ok(doc.querySelector('[data-action="export"]'));
+click('[data-action="export"]');
+assert.equal(window.__lastDownload,'Firstlight_Sara_Abia_Manager_Brief.md');
+click('[data-go="coach"]');
+click('[data-action="export-log"]');
+assert.equal(window.__lastDownload,'Firstlight_Coaching_Log.json');
 assert.equal(errors.length,0,'JavaScript errors: '+errors.join('; '));
-console.log('PASS: navigation, account queue, weighting, search, source details, editing, reset, coaching log, portfolio link, readout, and JavaScript runtime');
+console.log('PASS: navigation, account queue, weighting, search, source details, editing, reset, coaching log, portfolio link, readout, Markdown/JSON export, and JavaScript runtime');
 dom.window.close();
