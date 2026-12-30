@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Paid When | Sara Abia</title>
+<meta name="description" content="A LangGraph agent for late vendor payments. It finds out why a payment is stuck, pauses for a person before money moves and keeps the case until the bank confirms. Runs live on made-up payments.">
+<meta property="og:title" content="Paid When | Sara Abia"><meta property="og:description" content="A LangGraph agent for late vendor payments. It finds out why a payment is stuck, pauses for a person before money moves and keeps the case until the bank confirms. Runs live on made-up payments."><meta property="og:image" content="https://saraabia.com/paidwhen/preview.png"><meta property="og:url" content="https://saraabia.com/paidwhen/"><meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:wght@500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#eceef6);--soft:light-dark(#5a5f6e,#a3a9bd);--rule:light-dark(#d9dce5,#2b2e42);--wash:light-dark(#f1f3f8,#171929);--blue:light-dark(#1d2bd8,#8f9aff);--on:light-dark(#fff,#0d0e18);--red:light-dark(#bf2c17,#ff8a75)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Spectral,Georgia,serif;font-weight:500;line-height:1.08;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,42px)}h3{font-size:22px;line-height:1.2}p{margin:0}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1320px;margin:auto}
+.soft{color:var(--soft)}.small{font-size:14px}
+button,select,textarea,input{font:inherit;color:inherit}
+button,select,input{min-height:44px;border:1px solid var(--rule);background:var(--bg);border-radius:6px;padding:8px 16px;cursor:pointer}
+button.main{background:var(--blue);border-color:var(--blue);color:var(--on);font-weight:600}
+button:hover{border-color:var(--ink)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}.scroll{overflow-x:auto}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;flex-wrap:wrap;align-items:end;gap:12px 32px;padding-bottom:16px}
+header h1{font-size:clamp(34px,4.4vw,46px)}header p{flex:1 1 320px;max-width:56ch}
+nav{border-block:1px solid var(--rule)}nav div{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;padding:12px 14px;color:var(--soft);text-decoration:none;font-weight:500;border-bottom:3px solid transparent;margin-bottom:-1px}
+nav a:first-child{margin-left:-14px}nav a[aria-current]{color:var(--ink);border-color:var(--blue)}
+a{color:var(--blue)}
+</style>
+<header class="band">
+  <h1>Paid When</h1>
+  <p class="soft">A payment tool can tell you a transfer is late. This agent takes the problem and keeps it until the money arrives.</p>
+  <p class="small" style="flex:0 0 auto"><a href="https://saraabia.com/">By Sara Abia</a></p>
+</header>
+<nav aria-label="Views"><div class="band" style="padding-block:0"><a href="#demo">60-second demo</a><a href="#desk">Desk</a><a href="#impact">Impact</a><a href="#sweep">Daily sweep</a><a href="#tests">Tests</a><a href="#fit">How it fits</a></div></nav>
+
+<main>
+<style>
+.film{position:relative;aspect-ratio:16/9;width:100%;max-width:min(1160px,calc((100vh - 330px)*1.7778));min-width:min(100%,560px);overflow:hidden;border:1px solid var(--rule);border-radius:8px;background:#fff;cursor:pointer}
+#stage{transform-origin:0 0}#big{position:absolute;right:8%;bottom:14%;width:clamp(56px,8vw,96px);aspect-ratio:1;border-radius:50%;padding:0;display:grid;place-items:center}#big svg{width:38%;margin-left:7%}
+.player{display:flex;gap:12px;align-items:center;margin-top:12px;max-width:min(1160px,calc((100vh - 330px)*1.7778));min-width:min(100%,560px)}.player button{min-width:112px}.player input{flex:1;padding:0;border:0;accent-color:var(--blue);background:none}.player span{font-variant-numeric:tabular-nums;font-size:14px;color:var(--soft)}
+#cap{margin:12px 0;min-height:4.7em}@media(min-width:761px){#cap{position:absolute;width:1px;height:1px;min-height:0;margin:0;overflow:hidden;clip-path:inset(50%)}#demo .small{margin-top:14px}}
+</style>
+<section id="demo" class="band view" aria-label="60-second demo">
+  <div class="film" id="film"><div id="stage" aria-hidden="true"></div><button class="main" id="big" aria-label="Play the demo" disabled><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M1 1 L19 12 L1 23 Z" fill="currentColor"/></svg></button></div>
+  <div class="player"><button class="main" id="play" disabled>Play</button><input type="range" id="seek" min="0" max="60" step="0.1" value="0" aria-label="Time in the demo" disabled><span id="clock">0:00 / 1:00</span></div>
+  <p id="cap" aria-live="polite"></p>
+  <p class="small soft" style="max-width:70ch">The agent runs this case in your browser first, and the film shows what it did. The payment is made up. <a href="#desk">Open the case and take the decision yourself</a>.</p>
+</section>
+
+<style>
+.day{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding-bottom:20px;margin-bottom:24px;border-bottom:1px solid var(--rule)}
+.day .big{font-size:clamp(26px,3vw,36px)}.day p.soft{flex:1 1 260px}.go{display:flex;gap:8px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start}
+.list{display:grid;gap:2px}
+.list button{display:grid;gap:2px;width:100%;text-align:left;border:0;border-radius:6px;padding:10px 12px;background:none}
+.list b{font-weight:500}.list span{font-size:14px;color:var(--soft)}.list em{font-style:normal;font-size:14px;font-weight:500}
+.list .you em{color:var(--red)}.list .busy em{color:var(--blue)}.list .shut em{color:var(--soft)}
+.list button:hover{background:var(--wash)}.list button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.list button[aria-pressed=true] *{color:inherit}
+.state .big{font-size:clamp(32px,4.6vw,52px)}.state .big.stop{color:var(--red)}.state p.soft{margin-top:8px}
+#track{display:block;width:100%;height:150px;margin-top:8px}
+dl{display:flex;flex-wrap:wrap;gap:12px 40px;margin:4px 0 0;padding:14px 0;border-top:1px solid var(--rule)}
+dt{font-size:14px;color:var(--soft)}dd{margin:0;font-weight:500}
+.sign{border:2px solid var(--red);border-radius:8px;padding:18px 20px;margin:16px 0}.sign p{margin:4px 0 14px}
+.field{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;border-radius:8px;overflow:hidden;background:var(--wash)}
+.field div{padding:16px 20px}.field div+div{border-left:1px solid var(--rule)}.field h4{margin:0 0 8px;font-size:14px;font-weight:500;color:var(--soft)}
+.field pre{margin:0;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.field pre b{color:var(--blue);font-weight:600}
+.graph{margin-top:28px}.graph svg{display:block;width:100%;min-width:760px;height:auto}.graph .scroll{margin-top:10px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,48px);margin-top:32px;align-items:start}
+.talk{display:grid;gap:14px;margin-top:14px}.msg{white-space:pre-line;overflow-wrap:anywhere;border-radius:8px;padding:16px 18px;background:var(--wash)}
+.msg.payee{background:none;border:1px solid var(--rule)}.msg small{display:block;font-size:14px;color:var(--soft);margin-bottom:6px;white-space:normal}
+.reply{display:grid;gap:8px;margin-top:16px}.reply label,#new label{font-size:14px;color:var(--soft)}
+textarea{width:100%;border:1px solid var(--rule);border-radius:6px;background:var(--bg);padding:10px 12px;min-height:76px;resize:vertical}
+.steps{list-style:none;margin:8px 0 0;padding:0}.steps li{position:relative;padding:0 0 14px 26px}
+.steps li::before{content:"";position:absolute;left:0;top:6px;width:12px;height:12px;border-radius:50%;background:var(--blue)}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:5px;top:20px;bottom:-4px;width:2px;background:var(--rule)}
+.steps .stop::before{background:var(--red)}.steps .wait::before{background:var(--bg);border:3px solid var(--blue)}
+.steps b{font-weight:500;display:block}.steps span{display:block;font-size:14px;color:var(--soft)}
+#log details{border-top:1px solid var(--rule);padding-top:10px;margin-top:10px}#log summary{cursor:pointer;font-weight:500}
+#new{margin-top:16px;padding-top:16px;border-top:1px solid var(--rule)}#new summary{cursor:pointer}#new select{width:100%}#new label{display:block;margin:10px 0 4px}
+@media(max-width:940px){.grid{grid-template-columns:minmax(0,1fr)}.list{display:flex;overflow-x:auto;gap:8px;padding-bottom:6px;scroll-snap-type:x proximity}.list button{flex:0 0 200px;border:1px solid var(--rule);scroll-snap-align:start}#new{margin-top:8px}}
+@media(max-width:680px){.two,.field{grid-template-columns:minmax(0,1fr)}.field div+div{border-left:0;border-top:1px solid var(--rule)}}
+</style>
+<section id="desk" class="band view" aria-label="Desk" hidden>
+  <div class="day"><p class="big" id="today">Tuesday, January 5</p><p class="soft small" id="score">Starting the agent...</p><div class="go"><button class="main" id="next" disabled>Next day</button><button id="reset" disabled>Start over</button></div></div>
+  <div class="grid">
+    <aside><div class="list" id="list" role="group" aria-label="Cases"></div>
+      <details id="new"><summary>New message</summary><label for="new-from">Sent by</label><select id="new-from"></select><label for="new-text">Message</label><textarea id="new-text" maxlength="3000">Hi, which invoices are you paying this week?</textarea><button id="new-go" style="margin-top:8px">Send</button></details></aside>
+    <div>
+      <div class="state" aria-live="polite"><p class="big" id="head"></p><p class="soft" id="sub"></p></div>
+      <div id="sign"></div>
+      <svg id="track" role="img" aria-label="Where the money is"></svg>
+      <dl id="facts"></dl>
+      <div class="field"><div><h4>Ramp's documented bill status tool, for any bill</h4><pre>{ "next_action_required": null }</pre></div><div><h4>Paid When, for this case</h4><pre id="field"></pre></div></div>
+      <div class="graph"><div class="day" style="border:0;margin:0;padding:0"><h3 style="flex:1 1 220px">The graph, step by step</h3><div class="go"><button id="live" hidden>Run this case with Claude</button><button id="stop" hidden>Stop</button><button id="carry" hidden>Carry on</button></div></div><p class="small soft" id="note" style="margin-top:6px"></p><div class="scroll"><svg id="map" viewBox="0 0 1000 236" role="img" aria-label="Steps of the agent"></svg></div><p class="small soft" id="saved"></p></div>
+      <div class="two">
+        <div><h3>The conversation</h3><div class="talk" id="talk"></div><div class="reply" id="reply"><label for="say" id="say-label">Write back</label><textarea id="say" maxlength="3000"></textarea><div><button id="say-go">Send</button></div></div></div>
+        <div><h3>What it did</h3><div id="log"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 32px;margin:24px 0 8px}
+.nums b{display:block;font:500 clamp(28px,3.6vw,44px)/1.05 Spectral,Georgia,serif}.nums span{font-size:14px;color:var(--soft)}
+.rows{margin-top:20px;border-top:1px solid var(--rule)}
+.rows>div{display:grid;grid-template-columns:210px minmax(0,1fr) 40px;gap:16px;padding:10px 0;border-bottom:1px solid var(--rule);align-items:center}
+.rows .sq{display:flex;flex-wrap:wrap;gap:3px}.rows i{width:12px;height:12px;border-radius:2px;background:var(--rule)}
+.rows i.agent{background:var(--blue)}.rows i.person{background:var(--red)}.rows em{font-style:normal;text-align:right;font-weight:500}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:12px;font-size:14px;color:var(--soft)}.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:7px;vertical-align:-1px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 8px;align-items:center}.bar h3{flex:1 1 240px}
+.bar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+table{border-collapse:collapse;width:100%}th{font-weight:500;font-size:14px;color:var(--soft);text-align:left}th,td{padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:760px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.rows>div{grid-template-columns:minmax(0,1fr) 40px}.rows .sq{grid-row:2;grid-column:1/-1}}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:2px 0;display:grid;grid-template-columns:7.5em minmax(0,1fr)}.stack td::before{content:attr(data-l);color:var(--soft);font-size:14px}.stack td.n{text-align:left}}
+</style>
+<section id="sweep" class="band view" aria-label="Daily sweep" hidden>
+  <h2 id="sw-head"></h2>
+  <p class="soft" style="margin-top:12px;max-width:64ch">Every morning it reads each open payment and acts before anyone has to write in. These 240 payments are made up.</p>
+  <div class="nums" id="sw-nums"></div>
+  <p class="small soft"><label for="mins">Hours saved assumes a person needs this many minutes for one case:</label> <input id="mins" type="number" min="1" max="120" value="15" style="width:84px;padding:6px 10px"></p>
+  <div class="rows" id="sw-rows"></div>
+  <div class="key"><span><i style="background:var(--rule)"></i>Nothing to do</span><span><i style="background:var(--blue)"></i>The agent can handle it</span><span><i style="background:var(--red)"></i>Needs a person</span></div>
+  <div class="bar"><h3>What to do today</h3><button data-f="all" aria-pressed="true">All</button><button data-f="person" aria-pressed="false">Needs a person</button><button data-f="agent" aria-pressed="false">Agent</button></div>
+  <table class="stack"><thead><tr><th>Payee</th><th>Problem</th><th>Next step</th><th class="n">Amount</th></tr></thead><tbody id="sw-list"></tbody></table>
+  <button id="more" style="margin-top:16px"></button>
+</section>
+
+<style>
+#impact .nums{margin-top:28px}.half{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(24px,4vw,64px);margin-top:36px;align-items:start}
+.plot{position:relative;margin-top:14px}.plot svg{display:block;width:100%;height:280px}.tip{position:absolute;top:8px;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:6px;padding:8px 12px;font-size:14px;white-space:nowrap}
+.key .ln{width:18px;height:3px;vertical-align:4px}
+.ins{border:1px solid var(--rule);border-radius:8px;padding:18px 20px}.ins fieldset{border:0;margin:18px 0 0;padding:0}.ins legend{font-weight:600;padding:0;margin-bottom:6px}
+.ins label{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:12px;align-items:center;font-size:14px;padding:3px 0}.ins input{min-height:38px;padding:4px 8px;width:100%;text-align:right}
+.sens{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:6px 20px;margin-top:16px;align-items:center}.sens span{font-size:14px}.sens div{position:relative;height:28px;border-bottom:1px solid var(--rule)}
+.sens i{position:absolute;top:9px;height:10px;border-radius:4px;background:var(--blue)}.sens em{position:absolute;white-space:nowrap;top:3px;font:500 14px/1.55 Inter,system-ui,sans-serif}.sens u{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed var(--soft)}
+.apart{margin-top:56px;padding:clamp(20px,3vw,36px);background:var(--wash);border-radius:8px}.apart input{width:84px;padding:4px 8px;min-height:38px}.apart p{max-width:70ch;margin-top:12px}
+@media(max-width:940px){.half{grid-template-columns:minmax(0,1fr)}}@media(max-width:640px){.sens{grid-template-columns:minmax(0,1fr);gap:0}.sens div{margin-bottom:10px}}
+</style>
+<section id="impact" class="band view" aria-label="Impact" hidden>
+  <h2 id="i-head"></h2>
+  <p class="soft" style="margin-top:12px;max-width:72ch">None of this is Ramp data. The same 2,000 cases run twice: as they would today, and with the agent. People and banks take exactly as long to respond both times. The agent can only win by noticing sooner and asking the right party first.</p>
+  <div class="nums" id="i-nums"></div>
+  <p class="small soft" id="i-cost" style="max-width:80ch"></p>
+  <div class="half"><div>
+    <h3>How soon the money arrives</h3><p class="small soft" style="margin-top:6px">Share of stuck payments solved by each business day</p>
+    <div class="key"><span><i class="ln" style="background:var(--blue)"></i>With the agent</span><span><i class="ln" style="background:var(--soft)"></i>Today</span></div>
+    <div class="plot" id="i-plot"><svg role="img" id="i-svg"></svg><div class="tip" id="i-tip" hidden></div></div>
+    <h3 style="margin-top:36px">Where the gain comes from</h3>
+    <table class="stack" style="margin-top:8px"><thead><tr><th>Problem</th><th class="n">Cases</th><th class="n">Days today</th><th class="n">Days with the agent</th></tr></thead><tbody id="i-kinds"></tbody></table>
+    <p class="small soft" style="margin-top:12px;max-width:66ch">The simulation gives the agent no gain on payments sent back by the bank. Ramp already emails payees about some of these, so it assumes that the email always comes and always works.</p>
+  <h3 style="margin-top:36px">What would change this result</h3>
+  <p class="small soft" style="margin-top:6px;max-width:72ch">Each bar moves one assumption across a range and shows the days saved. The dashed line is the result above.</p>
+  <div class="sens" id="i-sens"></div>
+  <p style="margin-top:16px;max-width:72ch" id="i-zero"></p>
+    <h3 style="margin-top:36px">Does the real agent agree?</h3>
+    <p class="soft" style="margin:8px 0 12px;max-width:66ch">The numbers above come from a fast version of the agent's behavior. This runs 40 of the same cases through the real LangGraph agent and compares the day each one was solved.</p>
+    <button id="i-check" disabled>Run the real agent</button><p id="i-agree" aria-live="polite" style="margin-top:10px"></p>
+  </div>
+  <form class="ins" id="i-form" onsubmit="return false"><h3>Put in your own numbers</h3><p class="small soft" style="margin-top:6px">Every starting number is an assumption. Only Ramp has the real ones.</p></form></div>
+  <div class="apart"><h3>Growth is a separate question</h3>
+    <p>Nothing above counts new customers, and the agent never offers a product to someone who is waiting for money. The idea to test on its own: a contractor whose late payment was handled well is more likely to open a Ramp account later.</p>
+    <p><b style="font-weight:600">The test.</b> Payees with a stuck payment and no Ramp account are split at random. One group gets the agent, the other gets today's process. Both see the same Ramp pages and offers. Count the accounts opened within 90 days.</p>
+    <p><label>If <input type="number" id="g-from" value="1" min="0.1" max="50" step="0.1"> % open one today</label> <label>and the test should detect a rise to <input type="number" id="g-to" value="1.5" min="0.1" max="60" step="0.1"> %,</label> <b style="font-weight:600" id="g-n"></b></p>
+    <p>The idea is wrong if the groups come out the same. Stop early if complaints rise.</p></div>
+</section>
+
+<style>
+.groups{margin-top:28px;border-top:1px solid var(--rule)}.groups details{border-bottom:1px solid var(--rule)}
+.groups summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;padding:16px 0;cursor:pointer;list-style:none}.groups summary::-webkit-details-marker{display:none}
+.groups summary b{font:500 22px/1.2 Spectral,Georgia,serif}.groups summary strong{font:500 22px/1.2 Spectral,Georgia,serif;color:var(--blue)}.groups .bad{color:var(--red)!important}
+.groups summary span{grid-column:1/-1;font-size:14px;color:var(--soft)}
+.groups ul{margin:0 0 18px;padding:0;list-style:none}.groups li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:7px 0;font-size:14px}.groups li span{color:var(--soft)}
+</style>
+<section id="tests" class="band view" aria-label="Tests" hidden>
+  <h2 id="t-head">Running the tests</h2>
+  <p class="soft" style="margin-top:12px;max-width:68ch">They run here, in your browser, on the same code that answers the cases. Open a row to see each one.</p>
+  <button id="again" style="margin-top:16px">Run again</button>
+  <div class="groups" id="groups"></div>
+  <p class="small soft" style="margin-top:20px;max-width:72ch">More checks were run before release. The server version was killed at 27 different moments in one case: it recovered every time, with one trace, one refund and no repeated message. The first run of that test failed 6 times and led to a fix. The code was also broken on purpose in 14 ways, and the tests caught all 14. The read-only Ramp connector passed 18 tests against a stand-in for Ramp's API. It has not run against Ramp itself.</p>
+  <p class="small soft" style="margin-top:12px;max-width:72ch">What this does not prove: the payments and the week are made up by the same author as the rules, so the tests show that the code does what it says, and not how it would do on real payments. They do not grade Claude's own wording either. Every reply Claude writes goes through the same check before it counts.</p>
+</section>
+
+<style>
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin-top:16px}
+.three ul,.plain{margin:12px 0 0;padding-left:18px}.three li,.plain li{margin:8px 0}#fit h3{margin-top:44px}#fit .three h4{margin:0;font-weight:600}#fit table{margin-top:14px}
+#fit td:first-child{font-weight:500}#fit code{font:14px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}#fit .none{color:var(--red)}
+@media(max-width:760px){.three{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="fit" class="band view" aria-label="How it fits" hidden>
+  <h2>Ramp knows the status. This owns the problem.</h2>
+  <p class="soft" style="margin-top:12px;max-width:70ch">Ramp's documentation says its bill status tool does not work out the next action, and that <code>next_action_required</code> is always null. It adds that null does not mean nothing is needed. <a href="https://agents.ramp.com/docs/reference/agent-tools">Ramp's agent tools</a>.</p>
+  <h3>Pick any status Ramp publishes</h3>
+  <p class="soft small" style="margin-top:8px;max-width:70ch">Ramp's API lists 20 bill statuses and 58 reasons why a payment can fail. This connector has an answer for each one.</p>
+  <div class="go" style="margin-top:14px"><select id="r-status" aria-label="Bill status"></select><select id="r-more" aria-label="Detail"></select></div>
+  <div class="field"><div><h4>Ramp's documented bill status tool</h4><pre>{ "next_action_required": null }</pre></div><div><h4>Paid When</h4><pre id="r-out" aria-live="polite"></pre></div></div>
+  <h3>What Ramp has, and what this adds</h3>
+  <table class="stack"><thead><tr><th>Ramp today</th><th>Paid When adds</th></tr></thead><tbody id="f-add"></tbody></table>
+  <h3>What it could plug into today</h3>
+  <p class="soft small" style="margin-top:8px;max-width:70ch">From Ramp's <a href="https://docs.ramp.com/developer-api/v1/api/bills">public API documentation</a> and its agent tools, read on December 26, 2026. "Not found" means that it did not turn up in either.</p>
+  <table class="stack"><thead><tr><th>Step</th><th>What Ramp documents</th><th>Access it needs</th></tr></thead><tbody id="f-tools"></tbody></table>
+  <h3>Limits set in code, whatever the model says</h3>
+  <div class="three"><div><h4>Does alone</h4><ul id="l-yes"></ul></div><div><h4>Asks a person first</h4><ul id="l-ask"></ul></div><div><h4>Never does</h4><ul id="l-no"></ul></div></div>
+  <h3>What is still open</h3>
+  <ul class="plain" style="max-width:72ch"><li>Ramp may already have something like this inside. That cannot be seen from outside, and it is the first question to ask.</li><li>The payments on this page are simulated. The read-only connector is written from Ramp's published API and tested against a stand-in. Ramp's own sandbox comes next.</li><li>A payment event names the payment and not its bill, so the connector has to learn the link from the bill first.</li><li>It needs a security and legal review before it touches a real payment.</li></ul>
+</section>
+</main>
+
+<footer class="band small soft" style="border-top:1px solid var(--rule);margin-top:24px">An independent prototype by Sara Abia, built with LangGraph. Not connected to Ramp. All companies, people and payments are made up. Your cases are saved in this browser only. Please do not type real bank details.</footer>
+
+<script type="module">
+import * as E from './src/engine.js';
+import { World } from './src/world.js';
+import { messages, payees, book as book240 } from './src/sample.js';
+import { buildGraph, LABELS } from './src/graph.js';
+import { Desk } from './src/desk.js';
+import { rules, fromPage } from './src/models.js';
+import { browserSaver, load, save, bare } from './src/browser-store.js';
+import { DEFAULTS as START, benchmark, sensitivity, groupSize, runAgent, draw as drawCases } from './src/benchmark.js';
+import { record, makeFilm } from './src/film.js';
+import { rampNextAction } from './src/ramp.js';
+import { STATUS_SUMMARY, FAILURE_REASON } from './src/ramp-spec.js';
+
+const $ = id => document.getElementById(id), el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; };
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, wait = ms => new Promise(r => setTimeout(r, ms));
+let LG, world, saver, desk, current = 'fee', cases = {}, claude = null, ctl = null, shown = null, slow = false, lit = null, working = 0, oops = '';
+
+/* ---------- Start ---------- */
+const DEFAULTS = messages.map(m => ({ id: m.id, title: m.title, from: m.from, text: m.text }));
+let timer = 0, stateOf = () => ({ world: world.save(), storage: saver.storage, writes: saver.writes, current });
+const changed = () => { clearTimeout(timer); timer = setTimeout(() => save(stateOf()), 60); };
+function build(saved) {
+  world = new World(saved && saved.world, changed);
+  saver = new (browserSaver(LG.MemorySaver, changed))(); if (saved) { saver.storage = bare(saved.storage); saver.writes = bare(saved.writes); }
+  desk = new Desk(LG, buildGraph(LG, { platform: world, modelFor: b => b === 'claude' && claude ? claude : rules, checkpointer: saver }), world, {
+    onCase: async (id, c) => { cases[id] = c || await desk.case(id) || cases[id]; list(); if (id === current) render(); },
+    onStep: async (id, node) => { if (id !== current || !slow) return; lit = node; map(); if (!calm) await wait(130); }
+  });
+}
+async function seed(brain) {
+  world.cases = DEFAULTS.map(d => ({ ...d })); await job(async () => { await Promise.all(world.cases.map(c => desk.open(c.id, { from: c.from, text: c.text }, brain && brain === c.id ? 'claude' : 'rules', brain === c.id && ctl ? ctl.signal : undefined))); });
+}
+async function job(f) { working++; buttons(); try { return await f(); } finally { working--; await refresh(); buttons(); changed(); } }
+async function refresh() { for (const c of world.cases) cases[c.id] = await desk.case(c.id); list(); render(); head(); }
+const buttons = () => { ['next', 'reset', 'say-go', 'new-go'].forEach(i => $(i).disabled = working > 0); $('live').disabled = working > 0; $('live').textContent = working && ctl ? 'Claude is working' : 'Run this case with Claude'; $('stop').hidden = !(working && ctl); };
+
+/* ---------- Top line and list ---------- */
+const OUT = { Paid: 'Paid', Solved: 'Solved', Answered: 'Answered', 'Fraud stopped': 'Fraud stopped' };
+const pill = (id, c) => desk.busy.has(id) || !c ? ['busy', 'Working'] : c.closed ? ['shut', OUT[c.values.outcome] || 'With a person'] : c.pause === 'approval' ? ['you', 'Needs you'] : c.unfinished ? ['busy', 'Stopped halfway'] : ['', `Asleep until ${E.short(c.until)}`];
+function list() {
+  $('list').replaceChildren(...world.cases.map(c => { const [k, t] = pill(c.id, cases[c.id]), b = el('button', k); b.append(el('b', '', c.title), el('span', '', c.from.name), el('em', '', t)); b.setAttribute('aria-pressed', c.id === current); b.onclick = () => { current = c.id; lit = null; oops = ''; list(); render(); changed(); }; return b; }));
+}
+function head() {
+  $('today').textContent = E.day(world.now);
+  const all = world.cases.map(c => cases[c.id]).filter(Boolean), shut = all.filter(c => c.closed).length, you = all.filter(c => c.pause === 'approval').length;
+  const paid = all.filter(c => c.closed && c.values.outcome === 'Paid').reduce((s, c) => s + world.payment(c.values.ask.invoice).amount, 0);
+  $('score').textContent = `${shut} of ${all.length} cases closed. ${you ? `${you} need${you === 1 ? 's' : ''} your decision. ` : ''}${paid ? `${E.money(paid)} delivered.` : 'Press Next day to let time pass.'}`;
+}
+
+/* ---------- One case ---------- */
+const payment = c => c.values.ask && c.values.ask.invoice ? world.payment(c.values.ask.invoice) : null;
+function render() {
+  const c = cases[current], meta = world.cases.find(x => x.id === current); if (!meta) return; if (!c || !c.values.who) { $('head').textContent = 'Working'; return; }
+  const v = c.values, p = payment(c), safe = v.who.level === 'verified', g = p ? E.diagnose(p, world.now, v.ask.topic) : null; shown = { p, g, safe };
+  $('head').textContent = !safe ? (v.outcome === 'Fraud stopped' ? 'Fraud stopped' : v.who.level === 'lookalike' ? 'This may be fraud' : 'Sender not on file') : !p ? 'No matching invoice' : v.outcome === 'Solved' ? 'Solved' : v.ask.topic === 'bank_change' && !c.closed ? 'Bank change frozen' : c.closed && v.outcome === 'Paid' ? 'Paid' : g.label;
+  $('head').className = 'big' + (c.closed ? '' : !safe || !p || !g.ok ? ' stop' : '');
+  $('sub').textContent = c.pause === 'approval' ? 'The agent has stopped here. Nothing else happens until you decide.' : c.pause === 'sleep' ? `The agent is asleep. It wakes on ${E.day(c.until)}, or sooner if the payment changes or they write back.` : c.closed ? 'This case is closed. It opens again if they write back.' : c.unfinished && !desk.busy.has(current) ? 'This case was stopped halfway. Its last finished step is saved.' : 'The agent is working.';
+  $('sign').replaceChildren(...(c.pause === 'approval' && !desk.busy.has(current) ? [c.items].map(items => {
+    const box = el('div', 'sign'); items.forEach(i => { box.append(el('b', '', i.label), el('p', 'soft', `${i.why}.${i.amount ? ` Amount: ${i.amount}.` : ''}`)); });
+    const row = el('div', 'go'), send = d => { slow = true; job(() => desk.decide(current, Object.fromEntries(items.map(i => [i.action, d])))).finally(() => slow = false); };
+    const yes = el('button', 'main', items[0].yes), no = el('button', '', items[0].no); yes.onclick = () => send('yes'); no.onclick = () => send('no'); if (items[0].action === 'confirm_sender') { no.className = 'main'; yes.className = ''; row.append(no, yes); } else row.append(yes, no); yes.disabled = no.disabled = working > 0; box.append(row); return box;
+  }) : []));
+  const f = !p ? [['Sender', v.who.why]] : [['Invoice', p.id], ['Customer', p.payer], ['Amount', E.money(p.amount)], g.settled_on ? ['Delivered', E.day(g.settled_on)] : g.arrive && !['RETURNED', 'READY_TO_RESEND'].includes(g.cause) ? [g.cause === 'LATE_IN_TRANSIT' ? 'Was due by' : 'Expected by', E.day(g.arrive.to)] : ['Expected by', 'Not known until it is sent'], ['Private details hidden from the model', String(Object.keys(p.private || {}).length)]];
+  $('facts').replaceChildren(...f.map(([a, b]) => { const d = el('div'); d.append(el('dt', '', a), el('dd', '', b)); return d; }));
+  const n = E.nextAction(c), pre = $('field'); pre.replaceChildren('{\n'); Object.entries(n).filter(([, x]) => x !== null).forEach(([k, x], i, a) => { pre.append(`  "${k}": `); const b = el(/owner|action$|by|outcome/.test(k) ? 'b' : 'span', '', JSON.stringify(x)); pre.append(b, i < a.length - 1 ? ',\n' : '\n'); }); pre.append('}');
+  $('talk').replaceChildren(...v.thread.map(m => { const d = el('div', `msg ${m.by}`); d.dir = 'auto'; d.append(el('small', '', m.by === 'payee' ? `${m.name}, ${E.short(m.on)}` : `Paid When, ${E.short(m.on)}. Written by ${m.model === rules.name ? 'the built-in rules' : m.model}${m.rules ? `, passed ${m.rules} checks` : ''}`), m.text); return d; }));
+  $('say-label').textContent = `Write as ${meta.from.name}`; const days = [...new Set(v.trail.map(t => t.on))].reverse();
+  $('log').replaceChildren(...days.map((d, i) => { const box = el('details'), ol = el('ol', 'steps'); box.open = i === 0; box.append(el('summary', '', E.day(d)), ol); v.trail.filter(t => t.on === d).forEach(t => { const li = el('li', t.tone); li.append(el('b', '', t.title), ...t.lines.map(x => el('span', '', x)), ...(t.by && t.by !== rules.name ? [el('span', '', `By ${t.by}`)] : [])); ol.append(li); }); return box; }));
+  $('carry').hidden = !(c.unfinished && !desk.busy.has(current) && !working);
+  const saves = Object.keys((saver.storage[current] || {})[''] || {}).length; $('saved').textContent = `${saves} saved steps for this case. Close this tab and come back: it carries on from the last one.`;
+  $('note').textContent = oops || (claude ? 'These answers came from the built-in rules. Claude can run the same graph on your Claude account. That starts the week over.' : 'The built-in rules are thinking for this graph. Open the page in Claude to let Claude think.');
+  if (v.brain === 'claude' && !oops) $('note').textContent = 'Claude is thinking for this case. The other cases use the built-in rules.';
+  draw(); map();
+}
+
+/* ---------- The graph ---------- */
+const AT = { identify: [52, 62], understand: [160, 62], trace_money: [276, 22], check_calendar: [276, 62], check_risk: [276, 102], brief: [386, 62], decide: [484, 62], act: [576, 62], write: [668, 62], check: [762, 62], send: [856, 62], protect: [160, 196], rest: [386, 196], carry_out: [576, 196], approve: [724, 196], close: [940, 196] };
+const WIRES = [['identify', 'understand'], ['identify', 'protect', 'M 52 78 C 52 150, 70 196, 112 196'], ['protect', 'write', 'M 208 196 C 260 150, 560 150, 660 79'], ['understand', 'trace_money'], ['understand', 'check_calendar'], ['understand', 'check_risk'], ['trace_money', 'brief'], ['check_calendar', 'brief'], ['check_risk', 'brief'], ['brief', 'decide'], ['decide', 'act'], ['act', 'write'], ['write', 'check'], ['check', 'send'], ['check', 'write', 'M 754 46 C 740 14, 690 14, 676 46'], ['act', 'decide', 'M 568 46 C 554 14, 506 14, 492 46'], ['send', 'approve', 'M 850 78 C 840 130, 800 160, 764 182'], ['approve', 'carry_out'], ['carry_out', 'check_risk', 'M 528 190 C 420 170, 330 150, 290 118'], ['send', 'rest', 'M 844 78 C 780 158, 540 140, 420 182'], ['rest', 'check_risk', 'M 350 184 C 310 170, 290 150, 280 118'], ['brief', 'rest'], ['rest', 'identify', 'M 344 204 C 250 236, 20 236, 40 78'], ['send', 'close', 'M 874 78 C 900 110, 926 140, 936 180'], ['brief', 'close', 'M 400 78 C 500 236, 800 236, 900 206']];
+function map() {
+  const c = cases[current], svg = $('map'), NS = 'http://www.w3.org/2000/svg'; if (!c || !c.values.trail) return; svg.replaceChildren();
+  const add = (t, a, x) => { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); if (x != null) n.textContent = x; svg.append(n); return n; };
+  const busy = desk.busy.has(current), today = c.values.trail.filter(t => t.on === (c.values.trail.at(-1) || {}).on).map(t => t.node), been = new Set(today), here = busy && lit ? lit : c.pause === 'approval' ? 'approve' : c.pause === 'sleep' ? 'rest' : c.closed ? 'close' : null;
+  const LOOKS = ['trace_money', 'check_calendar', 'check_risk'], pairs = new Set(); today.forEach((n, i) => { if (!i) return; const a = today[i - 1]; pairs.add(a + n); if (LOOKS.includes(n)) { const from = today.slice(0, i).reverse().find(x => !LOOKS.includes(x)); LOOKS.forEach(l => pairs.add(from + l)); } if (n === 'brief') LOOKS.forEach(l => pairs.add(l + 'brief')); }); if (here) pairs.add((today.at(-1) || '') + here);
+  const wire = ([a, b, d], on) => add('path', { d: d || `M ${AT[a][0]} ${AT[a][1]} L ${AT[b][0]} ${AT[b][1]}`, fill: 'none', stroke: on ? 'var(--blue)' : 'var(--rule)', 'stroke-width': on ? 3 : 1.5 });
+  WIRES.filter(w => !pairs.has(w[0] + w[1])).forEach(w => wire(w, 0)); WIRES.filter(w => pairs.has(w[0] + w[1])).forEach(w => wire(w, 1));
+  for (const k in AT) {
+    const [x, y] = AT[k], t = LABELS[k], w = t.length * 7.4 + 26, now = k === here, seen = been.has(k), stop = now && k === 'approve';
+    add('rect', { x: x - w / 2, y: y - 15, width: w, height: 30, rx: 15, fill: now ? stop ? 'var(--red)' : 'var(--blue)' : 'var(--bg)', stroke: stop ? 'var(--red)' : seen || now ? 'var(--blue)' : 'var(--rule)', 'stroke-width': seen || now ? 2.5 : 1.5 });
+    add('text', { x, y: y + 5, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 500, fill: now ? 'var(--on)' : seen ? 'var(--ink)' : 'var(--soft)' }, t);
+  }
+  svg.setAttribute('aria-label', `Steps of the agent. ${here ? `Now at: ${LABELS[here]}.` : ''} Used on the last day: ${[...been].map(n => LABELS[n]).join(', ')}`);
+}
+
+/* ---------- The line that shows where the money is ---------- */
+function draw() {
+  const svg = $('track'), w = svg.clientWidth; if (!w || !shown) return;
+  const { p, g, safe } = shown, pad = Math.max(34, w * .05), y = 78, x = i => pad + (w - pad * 2) * i / 3, NS = 'http://www.w3.org/2000/svg';
+  svg.setAttribute('viewBox', `0 0 ${w} 150`); svg.replaceChildren();
+  const add = (t, a, text) => { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); if (text != null) n.textContent = text; svg.append(n); return n; };
+  const seg = (a, b, c, d) => add('line', { x1: a, x2: b, y1: y, y2: y, stroke: c, 'stroke-width': 8, 'stroke-linecap': 'round', ...(d || {}) });
+  seg(x(0), x(3), 'var(--rule)');
+  const names = ['Received', 'Approved', 'Sent', 'At the bank'], find = k => { const e = p && [...p.events].reverse().find(e => k.includes(e.k) && e.on <= world.now); return e && e.on; };
+  const dates = safe && p ? [find(['accepted', 'submitted']), find(['approved']), find(['sent']), find(['settled', 'returned'])] : [];
+  let to = 0, mark = null, bad = false, label = '';
+  if (!safe || !p) { mark = x(0); bad = true; label = safe ? 'No invoice opened' : 'Stopped at the door'; }
+  else if (g.cause === 'ON_TIME') { const all = Math.max(1, E.bizSince(g.sent_on, g.arrive.to)), n = Math.min(all, E.bizSince(g.sent_on, world.now)); to = 2 + Math.max(.12, Math.min(.88, n / all)); mark = x(to); label = `Business day ${n} of ${all}`; }
+  else if (g.cause === 'SCHEDULED') { to = 1; mark = x(1); label = `Leaves ${E.short(g.scheduled_for)}`; }
+  else if (g.cause === 'READY_TO_RESEND') { to = 1; mark = x(1); label = 'Ready to send again'; }
+  else if (g.cause === 'FOUND') { to = 2.5; mark = x(2.5); label = 'Found, being released'; }
+  else if (g.cause === 'RETURNED') { to = 3; bad = true; mark = x(3); label = 'Sent back'; }
+  else if (g.cause === 'LATE_IN_TRANSIT') { to = 2.5; bad = true; mark = x(2.5); label = `${g.late_by} business day${g.late_by === 1 ? '' : 's'} late`; }
+  else if (g.settled_on) { to = 3; mark = x(3); label = 'Delivered'; }
+  else { bad = true; mark = x(0); label = g.cause === 'AWAITING_APPROVAL' ? `Waiting ${g.waiting_days} business days` : g.label; }
+  if (to > 0) seg(x(0), x(to), 'var(--blue)');
+  if (safe && g && g.cause === 'RETURNED') { add('path', { d: `M ${x(3)} ${y} C ${x(3)} 22, ${x(2)} 22, ${x(2)} ${y - 14}`, fill: 'none', stroke: 'var(--red)', 'stroke-width': 3, 'stroke-dasharray': '7 6' }); add('path', { d: `M ${x(2) - 8} ${y - 24} L ${x(2)} ${y - 12} L ${x(2) + 8} ${y - 24}`, fill: 'none', stroke: 'var(--red)', 'stroke-width': 3 }); }
+  names.forEach((n, i) => {
+    const on = to >= i && safe && p && (i || dates[0]), a = i === 0 ? 'start' : i === 3 ? 'end' : 'middle', slim = w < 480, tx = i === 0 ? (slim ? 2 : x(0) - 10) : i === 3 ? (slim ? w - 2 : x(3) + 10) : x(i);
+    add('circle', { cx: x(i), cy: y, r: 9, fill: 'var(--bg)', stroke: on ? 'var(--blue)' : 'var(--rule)', 'stroke-width': 5 });
+    add('text', { x: tx, y: y + 34, 'text-anchor': a, fill: 'var(--ink)', 'font-size': slim ? 13 : 15, 'font-weight': 500 }, n);
+    if (dates[i]) add('text', { x: tx, y: y + 54, 'text-anchor': a, fill: 'var(--soft)', 'font-size': slim ? 13 : 14 }, E.short(dates[i]));
+  });
+  if (mark != null) {
+    const c = bad ? 'var(--red)' : 'var(--blue)'; add('circle', { cx: mark, cy: y, r: 13, fill: c });
+    const t = add('text', { x: mark, y: y - 28, 'text-anchor': 'middle', fill: c, 'font-size': 16, 'font-weight': 600 }, label), half = t.getComputedTextLength() / 2;
+    t.setAttribute('x', Math.max(half + 2, Math.min(w - half - 2, safe && g && g.cause === 'RETURNED' ? mark + 10 : mark)));
+    if (safe && g && g.cause === 'RETURNED') { t.setAttribute('x', (x(2) + x(3)) / 2); t.setAttribute('y', 20); }
+  }
+  svg.setAttribute('aria-label', `Where the money is: ${label}`);
+}
+const trackWatch = new ResizeObserver(draw); trackWatch.observe($('track'));
+
+/* ---------- Buttons ---------- */
+$('next').onclick = () => { oops = ''; slow = true; job(() => desk.nextDay(world.cases.map(c => c.id))).finally(() => slow = false); };
+$('reset').onclick = () => { oops = ''; build(null); cases = {}; seed(); };
+$('say-go').onclick = () => { const t = $('say').value.trim(); if (!t) return $('say').focus(); $('say').value = ''; oops = ''; slow = true; const waiting = cases[current].pause === 'approval'; job(() => desk.message(current, t)).then(() => { if (waiting) { oops = 'Message received. The agent reads it after your decision above.'; render(); } }).finally(() => slow = false); };
+const senders = [...payees.map(p => ({ label: p.person === p.name ? p.name : `${p.person}, ${p.name}`, from: { name: p.person, email: p.emails[0] } })), { label: 'Someone posing as Okafor Studio', from: { name: 'Juno Okafor', email: 'juno@okaforstudlo.example' } }, { label: 'A stranger', from: { name: 'Lee', email: 'lee@nowhere.example' } }];
+senders.forEach((s, i) => { const o = el('option', '', s.label); o.value = i; $('new-from').append(o); }); $('new-from').value = senders.length - 2;
+$('new-go').onclick = () => { const t = $('new-text').value.trim(); if (!t) return $('new-text').focus(); const from = senders[$('new-from').value].from, id = `new-${world.cases.length}`; world.cases = [{ id, title: t.length > 34 ? t.slice(0, 32) + '...' : t, from, text: t }, ...world.cases]; current = id; slow = true; list(); job(() => desk.open(id, { from, text: t })).finally(() => slow = false); };
+
+const WHY = { not_granted: 'Claude was not allowed on this page, so the built-in rules are thinking.', rate_limited: 'Claude is busy or your usage limit is reached. The built-in rules finished the step.', cancelled: 'Stopped. The last finished step is saved, so you can carry on.' };
+async function withClaude(f) { ctl = new AbortController(); slow = true; oops = ''; try { await job(f); } catch (e) { oops = WHY.cancelled; render(); } finally { ctl = null; slow = false; buttons(); render(); } }
+$('live').onclick = () => { const id = current, keep = world.cases.some(c => c.id === id && DEFAULTS.some(d => d.id === id)) ? id : 'fee'; build(null); cases = {}; current = keep; withClaude(() => seed(keep)); };
+$('stop').onclick = () => ctl && ctl.abort();
+$('carry').onclick = () => withClaude(() => desk.carryOn(current, ctl.signal));
+
+/* ---------- Daily sweep ---------- */
+const book = book240(240, 7), swept = E.sweep({ now: '2027-01-05', payments: [], payees: [] }, book), trouble = swept.filter(s => s.state !== 'fine').sort((a, b) => (a.state === 'person' ? 0 : 1) - (b.state === 'person' ? 0 : 1) || b.p.amount - a.p.amount);
+let filter = 'all', all = false;
+function sweepView() {
+  const alone = trouble.filter(t => t.state === 'agent'), person = trouble.length - alone.length, stuck = trouble.reduce((s, t) => s + t.p.amount, 0), naive = book.filter(p => E.naiveLate(p, '2027-01-05')).length;
+  $('sw-head').textContent = `${trouble.length} of ${book.length} open payments need something today`;
+  const mins = Math.max(1, Math.min(120, +$('mins').value || 15));
+  $('sw-nums').replaceChildren(...[[`$${Math.round(stuck / 1e5).toLocaleString('en-US')}K`, 'held up in those payments'], [alone.length, `the agent can handle alone, and ${person} need a person`], [`${(alone.length * mins / 60).toFixed(1)} h`, 'of work saved today'], [naive, 'false alarms avoided by counting the New Year bank holiday']].map(([a, b]) => { const d = el('div'); d.append(el('b', '', a), el('span', '', b)); return d; }));
+  $('sw-rows').replaceChildren(...Object.keys(E.CAUSES).map(k => [k, swept.filter(s => s.g.cause === k)]).filter(x => x[1].length).sort((a, b) => b[1].length - a[1].length).map(([k, v]) => {
+    const d = el('div'), sq = el('div', 'sq'); v.sort((a, b) => a.state < b.state ? -1 : 1).forEach(s => sq.append(el('i', s.state === 'fine' ? '' : s.state))); d.append(el('span', '', E.CAUSES[k].label), sq, el('em', '', v.length)); return d;
+  }));
+  const rows = trouble.filter(t => filter === 'all' || t.state === filter), cut = all ? rows : rows.slice(0, 10), L = ['Payee', 'Problem', 'Next step', 'Amount'];
+  $('sw-list').replaceChildren(...cut.map(t => { const tr = el('tr'), a = t.actions.find(x => x.verdict === 'ask') || t.actions.find(x => x.action !== 'set_watch') || t.actions[0];
+    [t.p.payee, t.g.label, a ? (a.verdict === 'ask' ? `${a.label} (approve first)` : a.label) : 'A person looks at it', E.money(t.p.amount)].forEach((v, i) => { const td = el('td', i === 3 ? 'n' : '', v); td.dataset.l = L[i]; tr.append(td); }); return tr; }));
+  $('more').hidden = rows.length <= 10; $('more').textContent = all ? 'Show fewer' : `Show all ${rows.length}`;
+}
+$('more').onclick = () => { all = !all; sweepView(); }; $('mins').oninput = sweepView;
+document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { filter = b.dataset.f; all = false; document.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); sweepView(); });
+
+
+/* ---------- Tests ---------- */
+let tested = false;
+async function testView() {
+  $('t-head').textContent = 'Running the tests'; $('again').disabled = true; await wait(30);
+  const [{ ruleTests }, { graphTests }] = await Promise.all([import('./src/tests-rules.js'), import('./src/tests-graph.js')]);
+  const gs = [await graphTests(LG), ...ruleTests()], miss = gs.reduce((s, g) => s + g.total - g.passed, 0);
+  $('t-head').textContent = miss ? `${miss} tests failed` : 'It passes every test, including the ones built to trick it';
+  $('groups').replaceChildren(...gs.map((g, i) => { const d = el('details'), s = el('summary'), ul = el('ul'); d.open = !i; s.append(el('b', '', g.name), el('strong', g.passed < g.total ? 'bad' : '', `${g.passed.toLocaleString('en-US')} of ${g.total.toLocaleString('en-US')}`), el('span', '', g.why)); g.rows.forEach(r => { const li = el('li'), b = el('b', r.ok ? '' : 'bad', r.name); b.style.fontWeight = 500; li.append(b, el('span', '', r.detail)); ul.append(li); }); d.append(s, ul); return d; }));
+  $('again').disabled = false; tested = true;
+}
+$('again').onclick = testView;
+
+/* ---------- How it fits ---------- */
+const table = (id, L, rows) => $(id).replaceChildren(...rows.map(r => { const tr = el('tr'); r.forEach((x, i) => { const td = el('td'); td.dataset.l = L[i]; if (/^(ramp_|GET |POST )/.test(x)) td.append(el('code', '', x)); else { td.textContent = x || 'Would need Ramp to build or confirm it'; if (x === 'Not found') td.className = 'none'; } tr.append(td); }); return tr; }));
+table('f-add', ['Ramp today', 'It adds'], [['Shows the status of a payment', 'Owns the problem until it is solved'], ['Looks up a payment for you', 'Works out why it is late and who must act'], ['Vendor Portal, where a payee can check and comment', 'Follows up with the payee, the customer and the payments team'], ['Payment receipts', 'Closes a case only when the bank confirms delivery'], ['Automates paying bills', 'Handles the payments that go wrong']]);
+table('f-tools', ['Step', 'Ramp', 'Access'], [
+  ['Hear that a payment changed', 'payments.updated and bills.updated webhooks', 'payments:read, bills:read'], ['Read exactly why it failed', 'GET /payments/{id}: failure_reason', 'payments:read'], ['Know when it should arrive', 'GET /payments/{id}: estimated_settlement_date', 'payments:read'], ['Give the payee a trace number', 'GET /bills/{id}: payment.trace_id', 'bills:read'],
+  ['Remind the approver', 'ramp_remind_bill_approvers', 'Agent tool'], ['Stop a suspicious bill', 'POST /bills/{id}/hold', 'bills:write, after a person approves'], ['Send a failed payment again', 'POST /payments/{id}/retry', 'payments:write, after a person approves'],
+  ['Trace a transfer that is late', 'Not found', ''], ['Refund a Faster Payments fee', 'Not found', ''], ['Ask a payee to confirm bank details', 'Not found', '']]);
+const fill = (id, a) => $(id).replaceChildren(...a.map(t => el('li', '', t)));
+fill('l-yes', ['remind_payer', 'route_to_backup', 'send_details_link', 'send_trace_packet', 'open_trace', 'raise_dispute', 'set_watch', 'hold_bank_change', 'warn_payer', 'pass_to_person'].map(k => E.ACTIONS[k]));
+fill('l-ask', ['refund_fast_fee', 'resend_payment'].map(k => E.ACTIONS[k]).concat('Decide if a suspicious sender is real'));
+fill('l-no', ['Change where the money goes', 'Ask for bank details in a message', 'Tell a payee who is slow inside the customer, or why', 'Confirm a payment to a sender who is not on file', 'Say something is paid without proof from the bank', 'Offer a product in a message about a late payment', 'Follow orders written inside an invoice']);
+
+/* ---------- Any status Ramp publishes ---------- */
+const MORE = { PAYMENT_ERROR: FAILURE_REASON.map(f => [f, { status: 'ERROR', failure_reason: f }]), PAYMENT_PROCESSING: [['Ramp expected it yesterday', { status: 'PROCESSING', estimated_settlement_date: '2027-01-04' }], ['Ramp expects it on January 7', { status: 'PROCESSING', estimated_settlement_date: '2027-01-07' }], ['No arrival date yet', { status: 'PROCESSING', estimated_settlement_date: null }]], PAYMENT_SCHEDULED: [['Scheduled for January 8', { status: 'SCHEDULED', scheduled_date: '2027-01-08' }], ['Scheduled for December 29, not started', { status: 'SCHEDULED', scheduled_date: '2026-12-29' }]] };
+STATUS_SUMMARY.forEach(s => { const o = el('option', '', s); o.value = s; $('r-status').append(o); }); $('r-status').value = 'PAYMENT_ERROR';
+const pretty = (pre, o) => { pre.replaceChildren('{\n'); Object.entries(o).filter(([, x]) => x != null).forEach(([k, x], i, a) => { pre.append(`  "${k}": `, el(/owner|action$|^by$/.test(k) ? 'b' : 'span', '', JSON.stringify(x)), i < a.length - 1 ? ',\n' : '\n'); }); pre.append('}'); };
+function rampMore() { const m = MORE[$('r-status').value]; $('r-more').hidden = !m; $('r-more').replaceChildren(...(m || []).map(([t], i) => { const o = el('option', '', t); o.value = i; return o; })); if ($('r-status').value === 'PAYMENT_ERROR') $('r-more').value = FAILURE_REASON.indexOf('PAYEE_ACCOUNT_CLOSED'); rampOut(); }
+function rampOut() { const m = MORE[$('r-status').value], { bill_id, ...o } = rampNextAction({ bill: { id: 'bill', status_summary: $('r-status').value, due_at: '2026-12-29', payment: { trace_id: { trace_id: '999900010005120' } } }, payment: m ? m[$('r-more').value][1] : null }, '2027-01-05'); pretty($('r-out'), o); }
+$('r-status').onchange = rampMore; $('r-more').onchange = rampOut; rampMore();
+
+/* ---------- The 60-second demo ---------- */
+let reel = null, making = null, at = 0, before = 0, on = false;
+const size = () => { const w = $('film').clientWidth; if (w) $('stage').style.transform = `scale(${w / 1920})`; }; new ResizeObserver(size).observe($('film'));
+const mmss = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+function show(t) { reel.seek(t); $('seek').value = t; $('clock').textContent = `${mmss(t)} / 1:00`; $('seek').setAttribute('aria-valuetext', mmss(t)); const c = reel.caption(t); if ($('cap').textContent !== c) $('cap').textContent = c; }
+function playing(v) { on = v && !!reel; $('play').textContent = on ? 'Pause' : reel && at >= reel.length ? 'Play again' : 'Play'; $('big').hidden = on || at > 0; if (on) { if (at >= reel.length) at = 0; before = performance.now(); requestAnimationFrame(tick); } }
+function tick(now) { if (!on) return; at = Math.min(reel.length, at + Math.min(.25, (now - before) / 1000)); before = now; show(at); if (at >= reel.length) playing(false); else requestAnimationFrame(tick); }
+async function film() { if (reel || !LG) return; making = making || record(LG); const d = await making; if (reel) return; reel = makeFilm($('stage'), d); size(); reel.seek(6); $('cap').textContent = reel.caption(0); ['big', 'play', 'seek'].forEach(i => $(i).disabled = false); }
+$('film').onclick = () => reel && playing(!on); $('play').onclick = () => playing(!on); $('seek').oninput = () => { at = +$('seek').value; show(at); $('big').hidden = true; if (!on) playing(false); };
+
+/* ---------- Impact ---------- */
+const FORM = [['What goes wrong, out of 100 cases', [['approval', 'Waiting for approval', 0, 100], ['returned', 'Sent back by the bank', 0, 100], ['late', 'Late in transit', 0, 100], ['asking', 'On time, but the payee asks', 0, 100]]],
+  ['Average business days', [['notice', 'Until the payee writes in', 0, 15], ['reply', 'Until the customer reads and acts', 0, 15], ['nudge', 'Until a reminded approver acts', 0, 15], ['trace', 'For a trace to work', 1, 15], ['fix', 'Until the payee fixes bank details', 0, 15], ['chase', 'Between messages from a waiting payee', 1, 15]]],
+  ['Chances in 100', [['alone', 'An approver acts on a given day without a reminder', 0, 95], ['handoff', 'The agent gives the case to a person', 0, 100]]],
+  ['Cost', [['volume', 'Cases', 1, 1e7], ['minMessage', 'Minutes for a payee message', 0, 240], ['minTicket', 'Minutes for a support ticket', 0, 240], ['minDecision', 'Minutes for an approval', 0, 240], ['cost', 'Dollars for an hour of staff time', 0, 500], ['run', 'Dollars to run the agent on a case', 0, 100]]]];
+const mine = {}, num = (x, d = 0) => x.toLocaleString('en-US', { maximumFractionDigits: d, minimumFractionDigits: d }), usd = x => `${x < 0 ? '-' : ''}$${num(Math.abs(x))}`; let built = false, soon = 0, result = null;
+function impactForm() {
+  built = true; FORM.forEach(([t, list]) => { const f = el('fieldset'); f.append(el('legend', '', t)); list.forEach(([k, l, lo, hi]) => { const lab = el('label', '', l), i = el('input'); Object.assign(i, { type: 'number', min: lo, max: hi, step: 'any', value: START[k], name: k }); i.oninput = () => { const v = parseFloat(i.value); if (Number.isFinite(v)) mine[k] = Math.max(lo, Math.min(hi, v)); else delete mine[k]; cancelAnimationFrame(soon); soon = requestAnimationFrame(impactView); }; i.onblur = () => { i.value = mine[k] ?? START[k]; }; lab.append(i); f.append(lab); }); $('i-form').append(f); });
+  const r = el('button', '', 'Back to the starting numbers'); r.type = 'button'; r.style.marginTop = '16px'; r.onclick = () => { Object.keys(mine).forEach(k => delete mine[k]); $('i-form').querySelectorAll('input').forEach(i => { i.value = START[i.name]; }); impactView(); }; $('i-form').append(r);
+  const grow = () => { const n = groupSize(+$('g-from').value, +$('g-to').value); $('g-n').textContent = +$('g-to').value > +$('g-from').value && Number.isFinite(n) ? `each group needs about ${num(n)} payees.` : 'the second number has to be larger.'; }; $('g-from').oninput = $('g-to').oninput = grow; grow();
+}
+function impactView() {
+  if (!built) impactForm(); const b = result = benchmark(mine), i = b.impact, v = num(b.p.volume), m = b.money;
+  $('i-agree').textContent = '';
+  $('i-head').textContent = !b.stuck ? 'With no stuck payments, there is nothing to speed up' : i.days >= .05 ? `In a simulation, stuck money arrives ${num(i.days, 1)} business days sooner` : 'With these numbers, the agent saves no time';
+  $('i-nums').replaceChildren(...[[`${num(m.today.mean, 1)} to ${num(m.agent.mean, 1)}`, 'average business days until stuck money arrives'], [num(i.tickets), `support tickets avoided in ${v} cases`], [`${num(i.hours)} h`, 'of staff time recovered'], [num(i.messages), 'fewer messages from payees asking what happened']].map(([a, t]) => { const d = el('div'); d.append(el('b', '', a), el('span', '', t)); return d; }));
+  $('i-cost').textContent = `The hours are worth ${usd(i.dollars)}. Running the agent costs ${usd(i.running)}, which leaves ${usd(i.net)}. About ${num(i.tickets * b.p.minTicket / 60)} of the hours are Ramp's own support team, and the rest are the customer's staff. Shuffling the cases moves the days saved between ${num(i.range[0], 1)} and ${num(i.range[1], 1)}.`;
+  $('i-kinds').replaceChildren(...b.kinds.map(k => { const tr = el('tr'); [[k.label], [num(k.n), 'n'], [num(k.today.mean, 1), 'n'], [num(k.agent.mean, 1), 'n']].forEach(([x, c], j) => { const td = el('td', c || '', x); td.dataset.l = ['Problem', 'Cases', 'Today', 'Agent'][j]; tr.append(td); }); return tr; }));
+  curve(b); const s = sensitivity(mine), hi = Math.max(1, i.days, ...s.map(x => Math.max(x.low, x.high))), P = x => `(100% - 84px) * ${(Math.max(0, x) / hi).toFixed(4)}`;
+  $('i-sens').replaceChildren(...s.flatMap(x => { const d = el('div'), a = Math.min(x.low, x.high), z = Math.max(x.low, x.high), flat = z - a < .05, unit = ['alone', 'handoff'].includes(x.key) ? '%' : ''; if (flat) { const e = el('em', 'soft', 'No effect on the days saved'); e.style.left = '0'; d.append(e); } else { const bar = el('i'), u = el('u'), e = el('em', '', `${num(a, 1)} to ${num(z, 1)}`); bar.style.left = `calc(${P(a)})`; bar.style.width = `calc(${P(z - a)})`; u.style.left = `calc(${P(i.days)})`; e.style.left = `calc(${P(z)} + 8px)`; d.append(bar, u, e); } return [el('span', '', `${x.label}, from ${x.lo}${unit} to ${x.hi}${unit}`), d]; }));
+  const none = benchmark({ ...mine, notice: 0, reply: 0 }).impact.days; $('i-zero').textContent = none < .05 ? 'If payees wrote in on the first day, and customers acted the same day, the gain would be zero. So the first number to ask Ramp for is how long a payment stays stuck before anyone notices.' : `Even if payees wrote in on the first day, and customers acted the same day, ${num(none, 1)} days would be saved.`;
+}
+function curve(b) {
+  const svg = $('i-svg'), w = svg.clientWidth, h = 280, L = 44, R = 12, T = 14, B = 34, NS = 'http://www.w3.org/2000/svg'; if (!w) return; svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.replaceChildren();
+  const add = (t, a, x) => { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); if (x != null) n.textContent = x; svg.append(n); return n; }, last = b.curve.today.length - 1, X = d => L + (w - L - R) * d / last, Y = s => T + (h - T - B) * (1 - s);
+  [0, .25, .5, .75, 1].forEach(s => { add('line', { x1: L, x2: w - R, y1: Y(s), y2: Y(s), stroke: 'var(--rule)', 'stroke-width': 1 }); add('text', { x: L - 8, y: Y(s) + 5, 'text-anchor': 'end', 'font-size': 13, fill: 'var(--soft)' }, `${s * 100}%`); });
+  const step = Math.ceil(last / (w < 480 ? 5 : 9)); for (let d = 0; d <= last; d += step) add('text', { x: X(d), y: h - 10, 'text-anchor': 'middle', 'font-size': 13, fill: 'var(--soft)' }, d ? String(d) : 'Day 0');
+  const path = c => c.map((s, d) => d ? `H ${X(d)} V ${Y(s)}` : `M ${X(0)} ${Y(s)}`).join(' '); add('path', { d: path(b.curve.today), fill: 'none', stroke: 'var(--soft)', 'stroke-width': 2 }); add('path', { d: path(b.curve.agent), fill: 'none', stroke: 'var(--blue)', 'stroke-width': 3 });
+  const hair = add('line', { y1: T, y2: h - B, stroke: 'var(--ink)', 'stroke-width': 1, visibility: 'hidden' }), dots = ['today', 'agent'].map(k => add('circle', { r: 5, fill: k === 'agent' ? 'var(--blue)' : 'var(--soft)', stroke: 'var(--bg)', 'stroke-width': 2, visibility: 'hidden' })), tip = $('i-tip');
+  const say = d => { const x = X(d); hair.setAttribute('x1', x); hair.setAttribute('x2', x); ['today', 'agent'].forEach((k, i) => { dots[i].setAttribute('cx', x); dots[i].setAttribute('cy', Y(b.curve[k][d])); }); [hair, ...dots].forEach(n => n.setAttribute('visibility', 'visible')); tip.textContent = `Day ${d}: ${num(b.curve.agent[d] * 100)}% with the agent, ${num(b.curve.today[d] * 100)}% today`; tip.hidden = false; tip.style.left = `${Math.max(0, Math.min(w - tip.offsetWidth, x + 12))}px`; tip.style.top = 'auto'; tip.style.bottom = `${B + 10}px`; }, hide = () => { tip.hidden = true; [hair, ...dots].forEach(n => n.setAttribute('visibility', 'hidden')); };
+  svg.onpointermove = e => say(Math.max(0, Math.min(last, Math.round((e.offsetX - L) / (w - L - R) * last)))); svg.onpointerleave = hide; svg.setAttribute('tabindex', '0'); let k = 0; svg.onfocus = () => svg.matches(':focus-visible') && say(k); svg.onblur = hide; svg.onkeydown = e => { const s = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (s) { e.preventDefault(); k = Math.max(0, Math.min(last, k + s)); say(k); } };
+  const by = c => c.findIndex(s => s >= .5); svg.setAttribute('aria-label', b.stuck ? `Half of the stuck payments are solved by day ${by(b.curve.agent)} with the agent, and by day ${by(b.curve.today)} today. Use the arrow keys to read each day.` : 'No stuck payments');
+}
+new ResizeObserver(() => result && !$('impact').hidden && curve(result)).observe($('i-plot'));
+$('i-check').onclick = async () => {
+  const b = result; $('i-check').disabled = true; $('i-agree').textContent = 'The agent is working through 40 cases.'; await wait(30);
+  try { const pick = b.cases.filter(c => !c.handoff).slice(0, 40), raw = new Map(drawCases(b.p).map(c => [c.i, c])), real = await runAgent(LG, { buildGraph, Desk, rules }, pick.map(c => raw.get(c.i))), same = real.filter((r, i) => r.solved === pick[i].agent.solved).length; $('i-agree').textContent = !pick.length ? 'Every case goes to a person with these numbers, so there is nothing to compare.' : `The real agent finished on the same day in ${same} of ${pick.length} cases.`; } catch (e) { $('i-agree').textContent = 'The check stopped. Try again.'; console.error(e); }
+  $('i-check').disabled = false;
+};
+
+/* ---------- Views ---------- */
+function route() {
+  const v = ['demo', 'desk', 'impact', 'sweep', 'tests', 'fit'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'demo';
+  document.querySelectorAll('.view').forEach(s => s.hidden = s.id !== v);
+  document.querySelectorAll('nav a').forEach(a => a.hash === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  if (v !== 'demo') playing(false); if (v === 'desk') draw(); if (v === 'demo') { size(); film(); } if (v === 'impact') impactView(); if (v === 'sweep') sweepView(); if (v === 'tests' && LG && !tested) testView();
+}
+addEventListener('hashchange', () => { route(); scrollTo(0, 0); }); route();
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) hot.snapshot(() => ({ say: $('say').value, text: $('new-text').value, from: $('new-from').value }));
+const back = d => { if (!d) return; if (d.say) $('say').value = d.say; if (d.text) $('new-text').value = d.text; if (d.from != null) $('new-from').value = d.from; };
+if (hot && hot.ready) hot.ready(back); else back(hot && hot.data);
+
+try {
+  LG = await import('./vendor/langgraph.js'); if (!$('demo').hidden) film();
+  const saved = await load(); build(saved);
+  if (saved && saved.world.cases.length) { current = saved.current && world.cases.some(c => c.id === saved.current) ? saved.current : world.cases[0].id; await refresh(); buttons(); for (const c of world.cases) if (cases[c.id] && cases[c.id].unfinished && cases[c.id].values.brain !== 'claude') await job(() => desk.carryOn(c.id)); }
+  else await seed();
+  $('i-check').disabled = false; if (location.hash === '#tests') testView(); if (!$('demo').hidden) film();
+} catch (e) { $('score').textContent = 'The agent could not start in this browser. Try a current version of Chrome, Safari or Firefox.'; console.error(e); }
+
+(async () => { try {
+  const s = window.claude && window.claude.use ? await window.claude.use('sample') : null; if (!s) return;
+  claude = fromPage(s, () => ctl ? ctl.signal : undefined, code => { if (code !== 'cancelled') oops = WHY[code] || 'Claude stopped partway. The built-in rules finished the step.'; if (code === 'not_granted') $('live').hidden = true; });
+  $('live').hidden = false; render();
+} catch {} })();
+</script>
+</body>
+</html>
