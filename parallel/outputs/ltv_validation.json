@@ -1,0 +1,22 @@
+{
+  "population_total": 24000,
+  "sampled_paid_members": 1005,
+  "matured_paid_members": 714,
+  "train": 556,
+  "holdout": 158,
+  "holdout_start": "2025-05-24",
+  "train_end": "2025-05-12",
+  "asof": "2026-12-31",
+  "features_cutoff_days": 30,
+  "label_horizon_days": 400,
+  "model": "HistGradientBoostingRegressor (synthetic behavior)",
+  "mae_usd": 46.92,
+  "naive_mae_usd": 62.43,
+  "mae_improvement_pct": 24.8,
+  "rmse_usd": 60.76,
+  "holdout_mean_contribution_usd": 169.68,
+  "predicted_mean_usd": 164.15,
+  "data_integrity": "100% synthetic; no actual Superpower member records or behavioral data",
+  "post_day30_features_used": false,
+  "warning": "Evaluation holds only on this simulated data-generating process; do not use to set live CAC."
+}

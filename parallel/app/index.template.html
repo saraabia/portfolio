@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#07101a"/><title>PARALLEL — A City of Consequences | Superpower Growth Research</title>
+<meta name="description" content="A cinematic, interactive 3D digital twin of two possible acquisition futures. Independent research exercise using synthetic data, not actual Superpower performance."/>
+<style>/*INLINE_CSS*/</style></head><body>
+<div id="app" class="app" data-mode="world">
+ <div class="sky-grain"></div><div class="scene-bg"></div>
+ <canvas id="worldCanvas" aria-label="Interactive 3D synthetic digital twin of the same consumer population under two marketing policies"></canvas>
+ <div id="worldLabels" class="world-labels" aria-live="off"></div>
+ <header class="masthead">
+  <div class="brand"><div class="brand-emblem"><span></span><span></span></div><div class="brand-name">PARALLEL<span class="brand-point">.</span></div><span class="brand-sep"></span><div class="brand-meta">A CITY OF CONSEQUENCES<br>INDEPENDENT GROWTH RESEARCH</div></div>
+  <nav class="mode-tabs" aria-label="Explore four research dimensions"><button type="button" class="tab active" data-mode="world"><span>01</span> THE WORLD</button><button type="button" class="tab" data-mode="attribution"><span>02</span> INVISIBLE SALES</button><button type="button" class="tab" data-mode="capacity"><span>03</span> THE BOTTLENECK</button><button type="button" class="tab" data-mode="geo"><span>04</span> CAUSAL LAB</button><button type="button" class="tab" id="ltvNavBtn"><span>05</span> PREDICTIVE LTV</button></nav>
+  <div class="head-status"><i></i><span>LIVE SIMULATION</span><button id="aboutBtn" class="tiny-arrow" type="button" title="What is this?" aria-label="About the simulation">↗</button></div>
+ </header>
+ <div class="headline"><div class="micro-line"><span class="tiny-mark">✳</span> <span>24,000 HYPOTHETICAL LIVES · TWO PARALLEL ECONOMIES</span> <div class="line-cap"></div><span class="micro-no">EXPERIMENT 001 / 2026</span></div>
+  <h1>What if the next dollar <i>changed everything?</i></h1><p>Move money between channels. Watch the same population travel through two possible futures—right down to the lab draw.</p>
+ </div>
+ <aside class="control-panel" aria-label="Budget allocation controls">
+  <div class="module-eyebrow"><span class="lit-dot"></span> THE CONTROL ROOM <span class="module-code">A / 04</span></div>
+  <div class="control-title">One budget.<br><em>Infinite decisions.</em></div>
+  <div class="budget-head"><div><span>MONTHLY PAID MEDIA</span><div class="budget-amount">$43,000<span> / mo</span></div></div><div class="lock-icon">↳ FIXED</div></div>
+  <div id="channels" class="channels"></div>
+  <div class="control-separator"></div>
+  <div class="module-eyebrow">RESEARCH SCENARIOS <span class="module-code">CHOOSE A FUTURE</span></div>
+  <div class="preset-grid"><button data-preset="baseline" type="button">↶ <span>Original policy</span></button><button data-preset="intent" type="button">↗ <span>Favor intent</span></button><button data-preset="clicks" type="button">↗ <span>Chase attribution</span></button><button data-preset="creator" type="button">↗ <span>Creator surge</span></button></div>
+  <button id="optimizeBtn" class="optimize" type="button"><span class="button-spark">✳</span> FIND A BETTER FUTURE <span>↗</span></button>
+  <div class="panel-fineprint">Model seeks the highest estimated incremental contribution, subject to budget and service-capacity constraints. <b>No live spend or real customers.</b></div>
+ </aside>
+ <aside class="insights-panel" aria-label="Analysis and outcomes">
+  <div class="module-eyebrow"><span class="lit-dot"></span> THE CONSEQUENCES <span class="module-code">B / 04</span></div>
+  <div class="delta-pre">INCREMENTAL CONTRIBUTION</div>
+  <div class="hero-delta" id="delta">+$0</div>
+  <div class="delta-sub" id="deltaSub">Different allocation. Same budget. Same simulated population.</div>
+  <div class="outcome-pair"><div><small>WORLD A · CONTROL</small><strong id="baseProfit">—</strong></div><div><small>WORLD B · YOUR POLICY</small><strong id="testProfit">—</strong></div></div>
+  <div class="control-separator"></div>
+  <div class="insight-heading"><div>THE ATTRIBUTION ILLUSION</div><button type="button" id="explainAttrib">DETAILS ↗</button></div>
+  <div class="signal-label"><span>Platform-reported conversions</span><b id="claimed">—</b></div><div class="signal-meter"><i id="claimedBar" class="claim"></i></div>
+  <div class="signal-label"><span>Deduplicated touched purchasers</span><b id="dedup">—</b></div><div class="signal-meter"><i id="dedupBar" class="touched"></i></div>
+  <div class="signal-label"><span>Modeled incremental purchases</span><b id="incremental">—</b></div><div class="signal-meter"><i id="incrementalBar" class="causal"></i></div>
+  <div class="foot-explain">These are three different estimands. A touch is not proof that advertising caused a purchase.</div>
+  <div class="control-separator"></div>
+  <div class="insight-heading">FULFILLMENT THROUGHPUT <span id="capPct">—</span></div>
+  <div class="capacity-meter"><i id="capacityFill"></i><span id="capMarker"></span></div>
+  <div class="capacity-control"><label for="capacitySlider">MONTHLY DRAW CAPACITY</label><b id="capacityVal">820 draws</b></div><input aria-label="Hypothetical monthly draw capacity" type="range" id="capacitySlider" min="400" max="1250" value="820" step="10"/>
+  <div class="capacity-note" id="capNote">The lab must keep up with the advertising.</div>
+  <div class="control-separator"></div>
+  <button type="button" id="ltvBtn" class="detail-action">◇ INSPECT THE PREDICTIVE LTV LAB <span>⟶</span></button>
+  <button type="button" id="stressBtn" class="detail-action">↗ RUN THE 27-WORLD STRESS TEST <span>⟶</span></button>
+  <button type="button" id="geoBtn" class="detail-action muted">◈ INSPECT THE SYNTHETIC GEO HOLDOUT <span>⟶</span></button>
+ </aside>
+ <div class="cinema-overlay"><div class="cinema-kicker">PARALLEL / THE RESEARCH FILM · SCENE 01</div><h2>Two worlds.<br><em>One decision.</em></h2><p>The same hypothetical people in both worlds. The only thing that changed was where the marketing budget went.</p><div class="cinema-delta">THE FINANCIAL CONSEQUENCE <strong id="cinemaDelta">+$7,651</strong></div><div class="cinema-help">DRAG TO ORBIT · SCROLL TO FLY THROUGH · ESC TO EXIT</div></div><button type="button" id="exitImmersiveBtn" class="cinema-exit" aria-label="Exit cinematic view">EXIT THE WORLD ↗</button>
+ <div class="world-captions"><div class="world-caption control"><div class="caption-no">01 <span class="caption-line"></span> THE COUNTERFACTUAL CONTROL</div><strong>WORLD A</strong><span>Original media allocation</span></div><div class="world-caption future"><div class="caption-no">02 <span class="caption-line"></span> THE POSSIBLE FUTURE</div><strong>WORLD B</strong><span>Same people. A different allocation.</span></div></div>
+ <div class="bottom-dock"><div class="dock-leading"><div class="dock-label"><span class="dock-lime">◉</span> THE YEAR IN MOTION</div><div class="day-read"><b>DAY <span id="dayNumber">280</span></b><small>/ 365</small></div></div>
+  <div class="time-block"><input type="range" min="0" max="365" value="280" id="daySlider" aria-label="Scrub the customer lifecycle from day zero to day 365"/><div class="time-labels"><span>ACQUIRED</span><span>BASELINE TEST</span><span>ACTIVATION</span><span>RENEWAL</span></div></div>
+  <div class="dock-actions"><button type="button" id="playBtn" aria-label="Pause timeline" title="Pause / play" class="square-btn">Ⅱ</button><button type="button" id="tourBtn" title="Start guided cinematic tour" class="tour-btn">✳ CINEMATIC TOUR</button><button type="button" id="immersiveBtn" title="Enter fullscreen cinematic view" class="square-btn immersive-trigger" aria-label="Enter immersive world">⛶</button><button type="button" id="photoBtn" title="Capture current 3D view" class="square-btn">▣</button></div>
+ </div>
+ <div class="bottom-info"><div>◈ <span>SYNTHETIC COHORT · NO INDIVIDUAL HEALTH DATA</span></div><div class="view-links"><button data-camera="overview">AERIAL</button><span>/</span><button data-camera="street">STREET</button><span>/</span><button data-camera="lab">ENTER THE LAB</button><span>/</span><button data-camera="birds">TOP DOWN</button></div><div><span>ORBIT ↔</span> · SCROLL TO ZOOM · <button id="auditBtn" type="button">EXPORT DECISION LOG ↗</button></div></div>
+ <div class="mobile-world-switch"><button type="button" id="mobileControlWorld" data-mobile-focus="control">A · CONTROL</button><button type="button" id="mobileFutureWorld" data-mobile-focus="future" class="active">B · FUTURE</button></div>
+ <div class="mobile-actions"><button id="mobileBudgetBtn" type="button">BUDGET CONTROLS</button><button id="mobileResultsBtn" type="button">RESULTS</button></div>
+ <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+<div id="modalOverlay" class="modal-overlay" aria-hidden="true"><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-top"><div><span class="module-eyebrow">THE RESEARCH NOTEBOOK / PARALLEL</span><h2 id="modalTitle">The world beneath the world.</h2></div><button type="button" id="modalClose" class="modal-close" aria-label="Close dialog">✕</button></div><div class="modal-scroll" id="modalContent"></div><div class="modal-bottom"><span>INDEPENDENT WORK SAMPLE · NOT AFFILIATED WITH SUPERPOWER</span><button type="button" id="modalDone">RETURN TO THE CITY ↗</button></div></div></div>
+<script type="application/json" id="ltvDiagnostics">/*INLINE_LTV_JSON*/</script><script>/*INLINE_ENGINE*/</script><script>/*INLINE_RENDERER*/</script><script>/*INLINE_APP*/</script>
+</body></html>

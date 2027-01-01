@@ -1,0 +1,43 @@
+{
+  "generated": "deterministic simulator - no timestamp dependency",
+  "assumption": "entirely synthetic, not Superpower internal data",
+  "population": 24000,
+  "monthly_spend": 43000,
+  "base_budgets": [
+    11000,
+    19500,
+    9000,
+    3500
+  ],
+  "optimized_budgets": [
+    13450,
+    10400,
+    9875,
+    9275
+  ],
+  "baseline": {
+    "purchases": 997.6915593961404,
+    "incremental": 769.2688374667009,
+    "netContribution": 60111.87834469741,
+    "attributed": 1101.5564133467992,
+    "drawn": 750.5270493988925,
+    "capacityUtil": 0.9152768895108445
+  },
+  "proposed": {
+    "purchases": 1053.492019675847,
+    "incremental": 825.06929774641,
+    "netContribution": 67763.13805366633,
+    "attributed": 1232.664544893165,
+    "drawn": 792.497519620687,
+    "capacityUtil": 0.9664603897813255
+  },
+  "geoHoldout": {
+    "estimate": 112.65763864278364,
+    "ci95": [
+      8.903616185855952,
+      207.6730248841614
+    ],
+    "simulatedTruth": 55.8004602797065,
+    "conclusive": true
+  }
+}

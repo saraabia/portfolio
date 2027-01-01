@@ -1,0 +1,20 @@
+'use strict';
+const assert=require('node:assert/strict');
+const E=require('../src/engine.js');
+const B=E.simulate(E.DEFAULT_BUDGETS);
+function close(a,b,tol=1e-7){assert.ok(Math.abs(a-b)<=tol,`${a} ~= ${b}`);}
+const suite=[];const test=(name,fn)=>{try{fn();suite.push(`PASS ${name}`);}catch(e){console.error('FAIL',name);throw e;}};
+test('shared cohort size is fixed and nonzero',()=>assert.equal(E.N,24000));
+test('campaign budget total is exactly conserved',()=>assert.equal(E.TOTAL,43000));
+test('baseline generated deterministically',()=>close(E.simulate(E.DEFAULT_BUDGETS).netContribution,B.netContribution));
+test('reported channel totals double-count platform claims in the simulated overlap',()=>{assert.ok(B.attributed>B.dedupAttributed);assert.ok(B.crossChannelDuplicates>0)});
+test('causal incremental buyers do not include organic purchasers',()=>close(B.purchases-B.organic,B.incremental));
+test('no-spend world shows zero causal media effect',()=>{let zero=E.simulate([0,0,0,0]);close(zero.incremental,0);close(zero.netContribution,0);});
+test('higher spend cannot exceed fixed N in projected membership',()=>{assert.ok(B.purchases<E.N);});
+test('all stages follow plausible funnel order',()=>{assert.ok(B.stages[0]>B.stages[1]);assert.ok(B.stages[1]>B.stages[2]);assert.ok(B.stages[2]>B.stages[3]);assert.ok(B.stages[3]>B.stages[4]);assert.ok(B.stages[4]>B.stages[5]);});
+test('optimized scenario improves or retains contribution within capacity',()=>{let o=E.optimize();assert.ok(o.report.netContribution>=B.netContribution-1e-4);assert.ok(o.report.capacityUtil<=1);close(o.budgets.reduce((a,b)=>a+b,0),E.TOTAL);});
+test('incremental economics respond to the selected policy',()=>{let c=E.simulate([7900,23100,7000,5000]);assert.ok(c.netContribution<B.netContribution);});
+test('each slider reallocation conserves every cent',()=>{for(let j=0;j<4;j++){for(let v of [1720,4000,18000,23650]){let x=E.normalizeBudgets(j,v,E.DEFAULT_BUDGETS);close(x.reduce((a,b)=>a+b,0),E.TOTAL);assert.ok(x.every(k=>k>=1720-1e-5&&k<=23650+1e-5));}}});
+test('matched geo bootstrap is repeatable and returns ordered bounds',()=>{let g=E.geoHoldout(B,E.simulate([13500,10400,9900,9200]));assert.equal(g.pairs.length,8);assert.ok(g.ci95[0]<g.ci95[1]);close(g.estimate,E.geoHoldout(B,E.simulate([13500,10400,9900,9200])).estimate);});
+test('CSV export includes fixed-spend and intervention difference',()=>{let csv=E.csv(B,E.simulate([13500,10400,9900,9200]));assert.ok(csv.includes('metric,control,proposed,difference'));assert.ok(csv.includes('budget_search'));});
+console.log(suite.join('\n'));console.log(`ALL ${suite.length} TESTS PASSED`);

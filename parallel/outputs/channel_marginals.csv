@@ -1,0 +1,9 @@
+scenario,month,channel_id,channel_name,spend_usd,platform_attributed,incremental_members,incremental_contribution_usd
+control,2026-12,search,"Google Search",11000.00,250.528725,216.986280,29828.698555
+control,2026-12,meta,"Meta Broad",19500.00,468.907617,256.479489,33951.900590
+control,2026-12,creator,"Creator / Partners",9000.00,235.330729,208.562920,27660.302246
+control,2026-12,video,"YouTube Context",3500.00,146.789342,87.240148,11670.976953
+intervention,2026-12,search,"Google Search",13500.00,300.969919,245.286131,33718.160938
+intervention,2026-12,meta,"Meta Broad",10400.00,361.114229,187.071261,24762.952520
+intervention,2026-12,creator,"Creator / Partners",9900.00,260.674611,218.713650,29005.418913
+intervention,2026-12,video,"YouTube Context",9200.00,309.905786,173.998256,23276.605682

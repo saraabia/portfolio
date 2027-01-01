@@ -1,0 +1,15 @@
+metric,control,proposed,difference
+spend,43000.00,43000.00,0.00
+purchases,997.69,1053.49,55.80
+incremental,769.27,825.07,55.80
+attributed,1101.56,1232.66,131.11
+drawn,750.53,792.50,41.97
+renewed,316.13,334.94,18.81
+incrementalContribution,103111.88,110763.14,7651.26
+netContribution,60111.88,67763.14,7651.26
+blendedCAC,55.90,52.12,-3.78
+capacityUtil,0.92,0.97,0.05
+budget_search,11000,13500,2500
+budget_meta,19500,10400,-9100
+budget_creator,9000,9900,900
+budget_video,3500,9200,5700
