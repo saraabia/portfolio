@@ -1,0 +1,26 @@
+{
+  "as_of": "2027-01-02",
+  "subject": "Public licensing transaction evidence + wholly separate fictional BD operations sandbox",
+  "metrics": {
+    "public_assets": 4,
+    "sandbox_cases": 6,
+    "field_source_links": 24,
+    "undisclosed_ceiling": 1
+  },
+  "economics": {
+    "disclosed_upfront_musd": 30,
+    "sum_disclosed_ceilings_musd": 1502.5,
+    "upfront_disclosure_count": 1,
+    "ceiling_disclosure_count": 3,
+    "transactions_with_no_ceiling": 1,
+    "warning": "Ceilings are contingent, partial and are NOT committed cash, forecasts or aggregate deal valuation."
+  },
+  "evidence_errors": [],
+  "changes_tested": 6,
+  "source_urls": [
+    "https://www.formation.bio/press/formation-bio-in-licenses-exclusive-worldwide-rights-to-medivir-miv-711",
+    "https://www.formation.bio/press/formation-bio-licenses-mir-124-activator-for-autoimmune-diseases-from-ctfh",
+    "https://www.formation.bio/press/formation-bio-licenses-phase-1-ready-cns-penetrant-tyk2-inhibitor-from-lynk-pharmaceuticals",
+    "https://www.formation.bio/press/formation-bio-licenses-first-in-class-anti-cd226-autoimmune-program-from-imidomics"
+  ]
+}

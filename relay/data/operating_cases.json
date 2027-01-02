@@ -1,0 +1,8 @@
+[
+ {"id":"DEMO-101","name":"Program Cedar","partner":"Fictional biotech A","stage":"sourcing","owner":"BD","opened":"2026-12-03","next_due":"2027-01-06","next_action":"Confirm asset dossier and rightsholder contact","risks":["asset_identity"],"history":[],"source":"synthetic"},
+ {"id":"DEMO-102","name":"Program Harbor","partner":"Fictional pharma B","stage":"diligence","owner":"BD + R&D","opened":"2026-11-12","next_due":"2027-01-08","next_action":"Review trial design assumptions with R&D","risks":["regulatory","data_completeness"],"history":[],"source":"synthetic"},
+ {"id":"DEMO-103","name":"Program Juniper","partner":"Fictional biotech C","stage":"negotiation","owner":"BD + Legal","opened":"2026-10-15","next_due":"2027-01-11","next_action":"Resolve scope of rights and contingent economics","risks":["terms"],"history":[],"source":"synthetic"},
+ {"id":"DEMO-104","name":"Program Ember","partner":"Fictional pharma D","stage":"contracting","owner":"Legal","opened":"2026-09-23","next_due":"2027-01-13","next_action":"Confirm signing authority and final exhibit list","risks":["signature"],"history":[],"source":"synthetic"},
+ {"id":"DEMO-105","name":"Program Moss","partner":"Fictional academic E","stage":"sourcing","owner":"BD","opened":"2026-12-19","next_due":"2027-01-05","next_action":"Assign owner and triage meeting","risks":["owner"],"history":[],"source":"synthetic"},
+ {"id":"DEMO-106","name":"Program Reed","partner":"Fictional biotech F","stage":"diligence","owner":"BD + Clinical","opened":"2026-10-29","next_due":"2027-01-12","next_action":"Complete key decision record and clinical safety review","risks":["safety","data_completeness"],"history":[],"source":"synthetic"}
+]
