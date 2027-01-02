@@ -5,14 +5,14 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 const E=require('./engine.js');
 const ROOT=path.resolve(__dirname,'..');
 const PORT=Number(process.env.PORT||8088),HOST=process.env.HOST||'127.0.0.1';
-const allowed=new Set(['/','/index.html','/PARALLEL_Interactive_3D.html','/api/health']);
+const allowed=new Set(['/','/index.html','/api/health']);
 const send=(res,status,data,type='application/json')=>{res.writeHead(status,{'Content-Type':type,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'self' 'unsafe-inline' data:; connect-src 'self'"});res.end(type.includes('json')?JSON.stringify(data):data);};
 function validateBudgets(v){if(!Array.isArray(v)||v.length!==4||v.some(x=>!Number.isFinite(x)||x<0||x>100000))throw new Error('budgets must be an array of 4 nonnegative finite numbers');const sum=v.reduce((a,b)=>a+b,0);if(Math.abs(sum-E.TOTAL)>.1)throw new Error('Budget must remain $43,000 per month');return v;}
 function clean(r){const {purchaseByGeo,organicByGeo,attributedChannel,...other}=r;return other;}
 const server=http.createServer((req,res)=>{
  const url=(req.url||'/').split('?')[0];
- if(req.method==='GET'&&(url==='/'||url==='/index.html'||url==='/PARALLEL_Interactive_3D.html')){
-  return send(res,200,fs.readFileSync(path.join(ROOT,'app/index.html'),'utf8'),'text/html; charset=utf-8');
+ if(req.method==='GET'&&(url==='/'||url==='/index.html')){
+  return send(res,200,fs.readFileSync(path.join(ROOT,'index.html'),'utf8'),'text/html; charset=utf-8');
  }
  if(req.method==='GET'&&url==='/api/health')return send(res,200,{status:'ok',model:'synthetic',persons:E.N,channels:E.CHANNELS.map(c=>c.id)});
  if(req.method==='POST'&&['/api/simulate','/api/optimize','/api/geo-test'].includes(url)){

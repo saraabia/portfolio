@@ -1,7 +1,8 @@
 {
-  "source": "PARALLEL synthetic model v1",
+  "source": "PARALLEL synthetic model v2",
   "budget_locked_usd": 43000,
-  "modeled_net_change_usd": 7651.26,
+  "proposed_total_usd": 43000,
+  "modeled_net_change_usd": 2447.51,
   "risks": {
     "simulationOnly": true,
     "realGeoHoldoutAvailable": false,
@@ -11,52 +12,40 @@
   "suggested": [
     {
       "channel": "Google Search",
-      "observed": false,
-      "budget_usd": 13500,
-      "modeled_incremental_customers": 245.29,
-      "modeled_contribution_per_customer_usd": 137.46,
-      "modeled_incremental_cac_usd": 55.04,
-      "dry_run_cac_ceiling_usd": 89.35,
-      "suggested_bounded_budget_usd": 14400,
-      "status": "EXPERIMENT_ONLY",
-      "reason": "No independently verified per-channel incrementality or ad account consent; simulation-only economic ceiling."
+      "budget_usd": 11000,
+      "next_budget_usd": 12300,
+      "average_cac_usd": 50.69,
+      "next_member_cac_usd": 81.72,
+      "return_on_next_dollar": 0.68,
+      "status": "EXPERIMENT_ONLY"
     },
     {
       "channel": "Meta Broad",
-      "observed": false,
-      "budget_usd": 10400,
-      "modeled_incremental_customers": 187.07,
-      "modeled_contribution_per_customer_usd": 132.37,
-      "modeled_incremental_cac_usd": 55.59,
-      "dry_run_cac_ceiling_usd": 86.04,
-      "suggested_bounded_budget_usd": 11300,
-      "status": "EXPERIMENT_ONLY",
-      "reason": "No independently verified per-channel incrementality or ad account consent; simulation-only economic ceiling."
+      "budget_usd": 19500,
+      "next_budget_usd": 17200,
+      "average_cac_usd": 76.03,
+      "next_member_cac_usd": 208.43,
+      "return_on_next_dollar": -0.37,
+      "status": "EXPERIMENT_ONLY"
     },
     {
       "channel": "Creator / Partners",
-      "observed": false,
-      "budget_usd": 9900,
-      "modeled_incremental_customers": 218.71,
-      "modeled_contribution_per_customer_usd": 132.62,
-      "modeled_incremental_cac_usd": 45.26,
-      "dry_run_cac_ceiling_usd": 86.2,
-      "suggested_bounded_budget_usd": 10800,
-      "status": "EXPERIMENT_ONLY",
-      "reason": "No independently verified per-channel incrementality or ad account consent; simulation-only economic ceiling."
+      "budget_usd": 9000,
+      "next_budget_usd": 9600,
+      "average_cac_usd": 43.15,
+      "next_member_cac_usd": 85.05,
+      "return_on_next_dollar": 0.56,
+      "status": "EXPERIMENT_ONLY"
     },
     {
       "channel": "YouTube Context",
-      "observed": false,
-      "budget_usd": 9200,
-      "modeled_incremental_customers": 174,
-      "modeled_contribution_per_customer_usd": 133.77,
-      "modeled_incremental_cac_usd": 52.87,
-      "dry_run_cac_ceiling_usd": 86.95,
-      "suggested_bounded_budget_usd": 10100,
-      "status": "EXPERIMENT_ONLY",
-      "reason": "No independently verified per-channel incrementality or ad account consent; simulation-only economic ceiling."
+      "budget_usd": 3500,
+      "next_budget_usd": 3900,
+      "average_cac_usd": 40.12,
+      "next_member_cac_usd": 51.25,
+      "return_on_next_dollar": 1.61,
+      "status": "EXPERIMENT_ONLY"
     }
   ],
-  "disclaimer": "This is a sensitivity-based decision illustration. No live bid recommendations can be validated without observed conversion rates, incrementality experiments and finance costs."
+  "disclaimer": "Invented response curves. Use measured lift before moving real money."
 }

@@ -1,10 +1,10 @@
 /* PARALLEL / independent, offline, hand-built WebGL scene engine.
    Procedural architecture; custom lit materials & GPU window shader;
-   spatial animation driven ONLY by ForkEngine's computed aggregate outcomes.
+   spatial animation driven ONLY by ParallelEngine's computed aggregate outcomes.
    No third-party JavaScript, tracking, external resources, or patient information. */
 (function(root){
 'use strict';
-const E=root.ForkEngine;
+const E=root.ParallelEngine;
 const P={void:[.018,.030,.055],asphalt:[.045,.081,.105],concrete:[.075,.112,.142],ink:[.036,.068,.093],cyan:[.19,.87,.93],lime:[.76,1,.39],white:[.83,.97,.96],gold:[1,.66,.31],magenta:[1,.39,.58],purple:[.55,.43,1]};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const mix=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t);

@@ -17,6 +17,6 @@ Supermetrics and Windsor.ai are available ChatGPT plugins for some marketing-dat
 ## Static deployment
 
 1. Build `python build.py` (optional; the bundle is included).
-2. Upload `PARALLEL_Interactive_3D.html` to any static host as `index.html`.
+2. Upload `index.html` to any static host.
 3. It needs no network API, npm install, credentials or backend. Browser-local downloads (capture PNG and decision CSV) work without a server.
 4. For an actual API, run `node src/server.js` on localhost. Never expose this toy service to the internet without authentication, input hardening and rate limits.

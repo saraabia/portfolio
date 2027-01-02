@@ -22,13 +22,13 @@ Where Superpower's promotional copy conflicts with an FAQ, the model does not as
 
 ### Falsifiable economic hypotheses
 
-**H1 — Marginal customers beat cheap customers.** Moving media money from a lower-intent, high-attribution channel to a high-incremental-margin channel improves net contribution even when reported last-touch CAC becomes less attractive.
+**H1: Marginal customers beat cheap customers.** Moving media money from a lower-intent, high-attribution channel to a high-incremental-margin channel improves net contribution even when reported last-touch CAC becomes less attractive.
 
-**H2 — Service capacity changes the optimal mix.** A nominally high-return campaign can create economically or operationally infeasible draw demand. The optimizer must respect fulfillment capacity and never award a fictitious profit windfall for a member who cannot receive the included service.
+**H2: Service capacity changes the optimal mix.** A nominally high-return campaign can create economically or operationally infeasible draw demand. The optimizer must respect fulfillment capacity and never award a fictitious profit windfall for a member who cannot receive the included service.
 
-**H3 — Early service completion predicts longer-run contribution.** At day 30, customers' onboarding and service milestones (where lawful to process) may improve out-of-time prediction of 400-day contribution over a constant-value rule. Actual magnitude must be measured on mature Superpower cohorts; the generated evaluation is an engineering test, not evidence of a business effect.
+**H3: Early service completion predicts longer-run contribution.** At day 30, customers' onboarding and service milestones (where lawful to process) may improve out-of-time prediction of 400-day contribution over a constant-value rule. Actual magnitude must be measured on mature Superpower cohorts; the generated evaluation is an engineering test, not evidence of a business effect.
 
-**H4 — Media-platform credit can exceed true incremental memberships.** Overlap and organic intent mean the same member can receive multiple attributed touches. The causal quantity is the outcome under paid media minus a plausible no-media counterfactual, estimated empirically through credible experiments.
+**H4: Media-platform credit can exceed true incremental memberships.** Overlap and organic intent mean the same member can receive multiple attributed touches. The causal quantity is the outcome under paid media minus a plausible no-media counterfactual, estimated empirically through credible experiments.
 
 ### Practical production study design (not executed)
 
@@ -41,7 +41,7 @@ Where Superpower's promotional copy conflicts with an FAQ, the model does not as
 
 ### The original insight
 
-**Growth at a preventive-care company is also a service network optimization problem.** Media can acquire more customers than a team can deliver for. The most useful growth analyst is not merely one who finds cheap demand, but one who can reconcile media measurement, unit economics and the actual customer promise. That is why PARALLEL's central architectural object is the fulfillment tower—not an ROAS leaderboard.
+**Growth at a preventive-care company is also a service network optimization problem.** Media can acquire more customers than a team can deliver for. The most useful growth analyst is not merely one who finds cheap demand, but one who can reconcile media measurement, unit economics and the actual customer promise. That is why PARALLEL's central architectural object is the fulfillment tower, not an ROAS leaderboard.
 
 ### Measured outcomes of this project (all synthetic)
 

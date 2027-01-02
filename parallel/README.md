@@ -1,6 +1,8 @@
 # Live: https://saraabia.com/parallel/
 
-# PARALLEL — A City of Consequences
+**Start with the [bid desk](desk/): cost targets, keyword bids and test planning on one page. Live at https://saraabia.com/parallel/desk/**
+
+# PARALLEL: A City of Consequences
 ### A cinematic 3D digital twin of acquisition economics, built as an independent Superpower Performance Marketing Analyst work sample
 
 ![Actual screenshot of the interactive 3D application](preview.jpg)
@@ -24,7 +26,7 @@ This is not a 3D video or a Figma mockup. It is a working application with sourc
 | **The World** | Shift $43k between Google Search, Meta Broad, creators and contextual video. Try experimental presets or find a better feasible allocation. | Reruns fixed-population acquisition probabilities, cost-of-service margins, channel contributions and the exact-budget local optimizer. |
 | **Invisible Sales** | Reveal claimed vs true incrementality; open attribution explanation. | Separates overlapping platform claims, deduplicated touched purchasers and synthetic incremental purchase lift. |
 | **The Bottleneck** | Reduce hypothetical lab capacity; enter the 3D fulfillment core. | Flags demand above capacity and attaches service penalties. |
-| **Causal Lab** | Activate 16 floating geo cells, run eight synthetic matched-pair tests. | DID point estimate, paired bootstrap range and known simulated ground truth. |
+| **Causal Lab** | Activate 16 floating geo cells, run eight synthetic matched-pair tests. | How often this test finds the change (about 13% of runs) and how much it overstates it when it does (about 2.7 times). |
 | **The LTV Lab** | Open the real trained-model validation report. | A scikit-learn 30-to-400-day contribution forecast, matured chronological holdout and leakage assertions based on the **same synthetic profile population**. |
 | **The Research Film** | Start cinematic camera tour, enter immersive fullscreen scene, scrub the entire membership year and export a scene PNG. | Animated WebGL geometry and perspective projection, not pre-rendered visuals. |
 
@@ -37,7 +39,8 @@ This is not a 3D video or a Figma mockup. It is a working application with sourc
 - 27 hypothetical economic stress scenarios and 8 matched fictional geo pairs.
 - **Real fitted gradient-boosted ML model:** 30-day inputs predict 400-day contribution. Actual out-of-time synthetic evaluation in `outputs/ltv_validation.json`. The achieved improvement is fictional-data performance and is **not a Superpower outcome**.
 - SQL aggregate contribution view, reproducible finance reconciliation checks, localhost JSON API, strict schema/PII restrictions, and deterministic audits.
-- Experiment-only dry-run bid policy; it cannot upload to Google Ads, Meta or any buying platform.
+- Cost of the next member in each channel, beside the average. On the original allocation Meta averages $76 a member and the next one costs $208.
+- Dry-run budget moves that always spend exactly $43,000. Keyword and ad set bids live in the [bid desk](desk/).
 
 ## Run every check
 
@@ -112,4 +115,4 @@ tests/                     ← engine / API / ML / bid policy and browser intera
 build.py                   ← reproducible HTML one-file packager
 ```
 
-**Decision statement:** the project is a serious, functional *research environment* with wholly simulated commercial inputs. It is meant to demonstrate engineering, causal judgment and creative systems thinking—not to imply access to Superpower's actual customers or produce deployable budgets from fictional numbers.
+**Decision statement:** the project is a serious, functional *research environment* with wholly simulated commercial inputs. It is meant to demonstrate engineering, causal judgment and creative systems thinking, not to imply access to Superpower's actual customers or produce deployable budgets from fictional numbers.

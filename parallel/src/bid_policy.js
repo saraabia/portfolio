@@ -1,21 +1,31 @@
-/* Conservative dry-run bid & budget suggestions on synthetic model economics.
-   Not an Ads API request; no ability to spend money. Role-specific decision logic. */
+/* Dry-run budget moves on the synthetic model. Cannot reach an ad account.
+   Moves money from the channel whose next dollar earns least to the one whose next dollar earns most,
+   and always spends exactly the monthly budget. Keyword and ad set bids live in ../desk. */
 'use strict';
 const E=require('./engine');
-const FMT=n=>Math.round(n*100)/100;
-function proposal(budgets=E.DEFAULT_BUDGETS,{capacity=820,riskReserve=.35,changeCap=.12}={}){
+const round=n=>Math.round(n*100)/100;
+function proposal(budgets=E.DEFAULT_BUDGETS,{capacity=820,changeCap=.12,step=100}={}){
   if(!Array.isArray(budgets)||budgets.length!==4||Math.abs(budgets.reduce((a,b)=>a+b,0)-E.TOTAL)>.01)throw Error('fixed budget integrity');
-  const control=E.simulate(E.DEFAULT_BUDGETS,{capacity});const result=E.simulate(budgets,{capacity});
-  const risks={simulationOnly:true,realGeoHoldoutAvailable:false,liveBidsAuthorized:false,sensitiveDataUploadsEnabled:false};
-  const suggested=E.CHANNELS.map((c,j)=>{
-    const causal=result.channelLift[j],avgValue=causal>0?result.channelContribution[j]/causal:0;
-    const currentIncrementalCAC=causal>0?budgets[j]/causal:0;
-    const hypotheticalAllowableCAC=Math.max(0,avgValue*(1-riskReserve));
-    const margin=hypotheticalAllowableCAC-currentIncrementalCAC;
-    const nextBudget=causal>0&&margin>0?Math.min(budgets[j]*(1+changeCap),budgets[j]+900):Math.max(budgets[j]*(1-changeCap),budgets[j]-900);
-    return {channel:c.name,observed:false,budget_usd:FMT(budgets[j]),modeled_incremental_customers:FMT(causal),modeled_contribution_per_customer_usd:FMT(avgValue),modeled_incremental_cac_usd:FMT(currentIncrementalCAC),dry_run_cac_ceiling_usd:FMT(hypotheticalAllowableCAC),suggested_bounded_budget_usd:FMT(nextBudget),status:'EXPERIMENT_ONLY',reason:'No independently verified per-channel incrementality or ad account consent; simulation-only economic ceiling.'};
-  });
-  return {source:'PARALLEL synthetic model v1',budget_locked_usd:E.TOTAL,modeled_net_change_usd:FMT(result.netContribution-control.netContribution),risks,suggested,disclaimer:'This is a sensitivity-based decision illustration. No live bid recommendations can be validated without observed conversion rates, incrementality experiments and finance costs.'};
+  const now=E.simulate(budgets,{capacity}),start=E.marginals(budgets,{capacity});
+  const next=budgets.slice();
+  for(let guard=0;guard<400;guard++){
+    const m=E.marginals(next,{capacity});
+    const canGive=j=>next[j]-step>=budgets[j]*(1-changeCap)-1e-9,canTake=j=>next[j]+step<=budgets[j]*(1+changeCap)+1e-9;
+    let from=-1,to=-1;
+    for(let j=0;j<4;j++){if(canGive(j)&&(from<0||m[j].returnPerDollar<m[from].returnPerDollar))from=j;if(canTake(j)&&(to<0||m[j].returnPerDollar>m[to].returnPerDollar))to=j;}
+    if(from<0||to<0||from===to)break;
+    const trial=next.slice();trial[from]-=step;trial[to]+=step;
+    const before=E.simulate(next,{capacity}),after=E.simulate(trial,{capacity});
+    if(after.netContribution<=before.netContribution+.5||after.capacityUtil>1)break;
+    next[from]-=step;next[to]+=step;
+  }
+  const end=E.simulate(next,{capacity});
+  return {source:'PARALLEL synthetic model v2',budget_locked_usd:E.TOTAL,proposed_total_usd:round(next.reduce((a,b)=>a+b,0)),
+    modeled_net_change_usd:round(end.netContribution-now.netContribution),
+    risks:{simulationOnly:true,realGeoHoldoutAvailable:false,liveBidsAuthorized:false,sensitiveDataUploadsEnabled:false},
+    suggested:E.CHANNELS.map((c,j)=>({channel:c.name,budget_usd:round(budgets[j]),next_budget_usd:round(next[j]),average_cac_usd:round(start[j].averageCAC),next_member_cac_usd:round(start[j].nextCAC),return_on_next_dollar:round(start[j].returnPerDollar),status:'EXPERIMENT_ONLY'})),
+    disclaimer:'Invented response curves. Use measured lift before moving real money.'};
 }
 module.exports={proposal};
-if(require.main===module){const fs=require('node:fs'),path=require('node:path');let out=proposal([13500,10400,9900,9200]);let dir=path.join(__dirname,'../outputs');fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'bid_policy_DRY_RUN.json'),JSON.stringify(out,null,2));console.log('Wrote synthetic, experiment-only policy audit');}
+if(require.main===module){const fs=require('node:fs'),path=require('node:path'),dir=path.join(__dirname,'../outputs');fs.mkdirSync(dir,{recursive:true});
+  fs.writeFileSync(path.join(dir,'bid_policy_DRY_RUN.json'),JSON.stringify(proposal(),null,2));console.log('Wrote dry-run budget moves');}

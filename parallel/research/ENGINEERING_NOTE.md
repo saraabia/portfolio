@@ -33,13 +33,13 @@ Two worlds have the **same synthetic profiles and assumptions**. Only `b_j` chan
 
 Monthly total is exactly $43,000. `normalizeBudgets` repairs a channel-slider change by proportionately redistributing other channels subject to 4% minimum / 55% maximum limits. `optimize` implements sequential feasible local transfers in step sizes 2800, 1400, 700, 350, 175 dollars. It is a **local search**, not a globally optimal allocation proof. Candidate moves that breach the service-throughput ceiling are rejected.
 
-`src/bid_policy.js` also computes a **DRY RUN** ceiling based on generated channel-specific contribution, a 35% economic safety reserve, and 12% per-action budget change cap. No channel has verified real incrementality, so each action is labeled `EXPERIMENT_ONLY` and cannot be uploaded automatically.
+`src/bid_policy.js` moves money from the channel whose next dollar earns least to the one whose next dollar earns most, in $100 steps, at most 12% per channel, and always spends exactly $43,000. Each line is labeled `EXPERIMENT_ONLY` because no channel has verified real incrementality.
 
 ## 4. Attribution and geo study
 
 Model platform claims are estimated with overlapping channel expected exposures; unique touched purchasers include incremental conversions (by construction) plus exposed organic buyers. The observed touch count can differ from the modeled causal effect. No individual user identity or click ID is created or transmitted.
 
-The eight matched fictitious geo-pairs use a simple pre-post DID with a deterministic shock and a bootstrap over **eight** pairs. This is explicitly educational. A live geo test would require appropriately powered, pre-registered regions and specialized design software such as [GeoLift](https://facebookincubator.github.io/GeoLift/).
+The eight matched fictitious geo-pairs use a simple pre-post DID with a deterministic shock and a bootstrap over **eight** pairs. Over 3,000 repeats it finds the modeled change about 13% of the time and overstates it about 2.7 times when it does, which the page now says. A live geo test would require appropriately powered, pre-registered regions and specialized design software such as [GeoLift](https://facebookincubator.github.io/GeoLift/).
 
 ## 5. Leak-safe ML validation
 

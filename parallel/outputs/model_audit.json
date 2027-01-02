@@ -38,6 +38,66 @@
       207.6730248841614
     ],
     "simulatedTruth": 55.8004602797065,
-    "conclusive": true
+    "intervalExcludesZero": true,
+    "reliability": {
+      "truth": 55.8004602797065,
+      "chance": 0.128,
+      "sizeWhenFound": 150.25483496758912,
+      "runs": 3000
+    }
+  },
+  "nextMemberCost": {
+    "baseline": [
+      {
+        "id": "search",
+        "averageCAC": 50.69444950764476,
+        "nextCAC": 81.72167373396118,
+        "returnPerDollar": 0.6821420433166204
+      },
+      {
+        "id": "meta",
+        "averageCAC": 76.0294713693675,
+        "nextCAC": 208.42653727765745,
+        "returnPerDollar": -0.36514372823032315
+      },
+      {
+        "id": "creator",
+        "averageCAC": 43.15244527636552,
+        "nextCAC": 85.04533863803303,
+        "returnPerDollar": 0.5587513892341521
+      },
+      {
+        "id": "video",
+        "averageCAC": 40.11914324911418,
+        "nextCAC": 51.254460656890984,
+        "returnPerDollar": 1.6088574907659785
+      }
+    ],
+    "proposed": [
+      {
+        "id": "search",
+        "averageCAC": 55.03776324959982,
+        "nextCAC": 98.98633865323934,
+        "returnPerDollar": 0.38869137658469843
+      },
+      {
+        "id": "meta",
+        "averageCAC": 55.5937879576538,
+        "nextCAC": 94.39396593494428,
+        "returnPerDollar": 0.40156448840216036
+      },
+      {
+        "id": "creator",
+        "averageCAC": 45.264664580041256,
+        "nextCAC": 95.69310522248765,
+        "returnPerDollar": 0.38513974476704604
+      },
+      {
+        "id": "video",
+        "averageCAC": 52.87409308118512,
+        "nextCAC": 95.1397523462783,
+        "returnPerDollar": 0.4054081369946361
+      }
+    ]
   }
 }

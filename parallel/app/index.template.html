@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#07101a"/><title>PARALLEL — A City of Consequences | Superpower Growth Research</title>
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#07101a"/><title>PARALLEL: A City of Consequences | Superpower growth research by Sara Abia</title>
 <meta name="description" content="A cinematic, interactive 3D digital twin of two possible acquisition futures. Independent research exercise using synthetic data, not actual Superpower performance."/>
 <style>/*INLINE_CSS*/</style></head><body>
 <div id="app" class="app" data-mode="world">
@@ -8,10 +8,10 @@
  <header class="masthead">
   <div class="brand"><div class="brand-emblem"><span></span><span></span></div><div class="brand-name">PARALLEL<span class="brand-point">.</span></div><span class="brand-sep"></span><div class="brand-meta">A CITY OF CONSEQUENCES<br>INDEPENDENT GROWTH RESEARCH</div></div>
   <nav class="mode-tabs" aria-label="Explore four research dimensions"><button type="button" class="tab active" data-mode="world"><span>01</span> THE WORLD</button><button type="button" class="tab" data-mode="attribution"><span>02</span> INVISIBLE SALES</button><button type="button" class="tab" data-mode="capacity"><span>03</span> THE BOTTLENECK</button><button type="button" class="tab" data-mode="geo"><span>04</span> CAUSAL LAB</button><button type="button" class="tab" id="ltvNavBtn"><span>05</span> PREDICTIVE LTV</button></nav>
-  <div class="head-status"><i></i><span>LIVE SIMULATION</span><button id="aboutBtn" class="tiny-arrow" type="button" title="What is this?" aria-label="About the simulation">↗</button></div>
+  <a class="desk-link" href="desk/">Open the bid desk</a><div class="head-status"><i></i><span>LIVE SIMULATION</span><button id="aboutBtn" class="tiny-arrow" type="button" title="What is this?" aria-label="About the simulation">↗</button></div>
  </header>
  <div class="headline"><div class="micro-line"><span class="tiny-mark">✳</span> <span>24,000 HYPOTHETICAL LIVES · TWO PARALLEL ECONOMIES</span> <div class="line-cap"></div><span class="micro-no">EXPERIMENT 001 / 2026</span></div>
-  <h1>What if the next dollar <i>changed everything?</i></h1><p>Move money between channels. Watch the same population travel through two possible futures—right down to the lab draw.</p>
+  <h1>What if the next dollar <i>changed everything?</i></h1><p>Move money between channels. Watch the same population travel through two possible futures, right down to the lab draw.</p>
  </div>
  <aside class="control-panel" aria-label="Budget allocation controls">
   <div class="module-eyebrow"><span class="lit-dot"></span> THE CONTROL ROOM <span class="module-code">A / 04</span></div>
@@ -29,22 +29,22 @@
   <div class="delta-pre">INCREMENTAL CONTRIBUTION</div>
   <div class="hero-delta" id="delta">+$0</div>
   <div class="delta-sub" id="deltaSub">Different allocation. Same budget. Same simulated population.</div>
-  <div class="outcome-pair"><div><small>WORLD A · CONTROL</small><strong id="baseProfit">—</strong></div><div><small>WORLD B · YOUR POLICY</small><strong id="testProfit">—</strong></div></div>
+  <div class="outcome-pair"><div><small>WORLD A · CONTROL</small><strong id="baseProfit">0</strong></div><div><small>WORLD B · YOUR POLICY</small><strong id="testProfit">0</strong></div></div>
   <div class="control-separator"></div>
   <div class="insight-heading"><div>THE ATTRIBUTION ILLUSION</div><button type="button" id="explainAttrib">DETAILS ↗</button></div>
-  <div class="signal-label"><span>Platform-reported conversions</span><b id="claimed">—</b></div><div class="signal-meter"><i id="claimedBar" class="claim"></i></div>
-  <div class="signal-label"><span>Deduplicated touched purchasers</span><b id="dedup">—</b></div><div class="signal-meter"><i id="dedupBar" class="touched"></i></div>
-  <div class="signal-label"><span>Modeled incremental purchases</span><b id="incremental">—</b></div><div class="signal-meter"><i id="incrementalBar" class="causal"></i></div>
+  <div class="signal-label"><span>Platform-reported conversions</span><b id="claimed">0</b></div><div class="signal-meter"><i id="claimedBar" class="claim"></i></div>
+  <div class="signal-label"><span>Deduplicated touched purchasers</span><b id="dedup">0</b></div><div class="signal-meter"><i id="dedupBar" class="touched"></i></div>
+  <div class="signal-label"><span>Modeled incremental purchases</span><b id="incremental">0</b></div><div class="signal-meter"><i id="incrementalBar" class="causal"></i></div>
   <div class="foot-explain">These are three different estimands. A touch is not proof that advertising caused a purchase.</div>
   <div class="control-separator"></div>
-  <div class="insight-heading">FULFILLMENT THROUGHPUT <span id="capPct">—</span></div>
+  <div class="insight-heading">FULFILLMENT THROUGHPUT <span id="capPct">0</span></div>
   <div class="capacity-meter"><i id="capacityFill"></i><span id="capMarker"></span></div>
   <div class="capacity-control"><label for="capacitySlider">MONTHLY DRAW CAPACITY</label><b id="capacityVal">820 draws</b></div><input aria-label="Hypothetical monthly draw capacity" type="range" id="capacitySlider" min="400" max="1250" value="820" step="10"/>
   <div class="capacity-note" id="capNote">The lab must keep up with the advertising.</div>
   <div class="control-separator"></div>
   <button type="button" id="ltvBtn" class="detail-action">◇ INSPECT THE PREDICTIVE LTV LAB <span>⟶</span></button>
   <button type="button" id="stressBtn" class="detail-action">↗ RUN THE 27-WORLD STRESS TEST <span>⟶</span></button>
-  <button type="button" id="geoBtn" class="detail-action muted">◈ INSPECT THE SYNTHETIC GEO HOLDOUT <span>⟶</span></button>
+  <button type="button" id="geoBtn" class="detail-action muted">◈ WOULD A GEO TEST CATCH THIS? <span>⟶</span></button>
  </aside>
  <div class="cinema-overlay"><div class="cinema-kicker">PARALLEL / THE RESEARCH FILM · SCENE 01</div><h2>Two worlds.<br><em>One decision.</em></h2><p>The same hypothetical people in both worlds. The only thing that changed was where the marketing budget went.</p><div class="cinema-delta">THE FINANCIAL CONSEQUENCE <strong id="cinemaDelta">+$7,651</strong></div><div class="cinema-help">DRAG TO ORBIT · SCROLL TO FLY THROUGH · ESC TO EXIT</div></div><button type="button" id="exitImmersiveBtn" class="cinema-exit" aria-label="Exit cinematic view">EXIT THE WORLD ↗</button>
  <div class="world-captions"><div class="world-caption control"><div class="caption-no">01 <span class="caption-line"></span> THE COUNTERFACTUAL CONTROL</div><strong>WORLD A</strong><span>Original media allocation</span></div><div class="world-caption future"><div class="caption-no">02 <span class="caption-line"></span> THE POSSIBLE FUTURE</div><strong>WORLD B</strong><span>Same people. A different allocation.</span></div></div>

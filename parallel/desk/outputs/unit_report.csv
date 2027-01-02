@@ -1,0 +1,31 @@
+platform,campaign,ad_group,unit,match_type,clicks,cost_usd,reported_members,credited_members,daily_budget_usd
+google,Blood test,Blood test,blood test,Broad,2100,7239.29,20,20,
+google,Blood test,At home,at home blood test,Phrase,870,4518.1,12,12,
+google,Single markers,Hormones,testosterone test,Phrase,980,3298.26,16,15,
+google,Competitor,Comparison,function health,Phrase,2350,2771.15,24,23,
+google,Blood test,Local,blood work near me,Phrase,1650,2147.45,19,19,
+google,Single markers,Hormones,hormone test,Phrase,760,2117.61,13,12,
+google,Blood test,Blood test,full body blood test,Phrase,690,1933.86,37,37,
+google,Blood test,Blood test,comprehensive blood panel,Phrase,540,1608.57,25,25,
+google,Brand,Brand,superpower blood test,Exact,1624,1213.99,379,372,
+google,Blood test,Local,order blood test online,Exact,455,1206.54,27,26,
+google,Blood test,At home,at home blood test kit,Exact,240,1154.63,2,2,
+google,Longevity,Longevity,biological age test,Phrase,510,984.52,23,23,
+google,Blood test,Local,blood test without doctor,Phrase,380,787.25,19,18,
+google,Longevity,Longevity,biomarker test,Phrase,335,743.89,22,21,
+google,Single markers,Hormones,thyroid blood test,Phrase,310,730.86,14,14,
+google,Competitor,Comparison,function health alternative,Exact,260,508.92,22,21,
+google,Longevity,Longevity,executive physical,Phrase,230,491.49,8,8,
+google,Longevity,Longevity,longevity blood test,Exact,205,483.93,19,18,
+google,Brand,Brand,superpower reviews,Phrase,420,367.75,33,33,
+google,Brand,Brand,superpower membership,Exact,610,365.89,128,125,
+google,Blood test,Blood test,annual blood test,Phrase,148,358.03,17,17,
+google,Single markers,Heart,apob test,Exact,120,221.82,4,4,
+google,Single markers,Heart,advanced lipid panel,Exact,88,164.48,8,8,
+google,Competitor,Comparison,insidetracker alternative,Exact,64,113.44,5,5,
+meta,Prospecting,"Broad, US, 25+","Broad, US, 25+",,7900,11992.73,209,95,135
+meta,Prospecting,Creator partnerships,Creator partnerships,,4300,7302.32,190,98,80
+meta,Prospecting,Founder story video,Founder story video,,1720,3399.59,33,10,38
+meta,Retargeting,"Site visitors, 30 days","Site visitors, 30 days",,1310,2421.26,88,39,27
+meta,Prospecting,Explainer carousel,Explainer carousel,,1180,2400.48,39,15,27
+meta,Retargeting,"Cart abandoners, 14 days","Cart abandoners, 14 days",,290,687.2,34,19,8

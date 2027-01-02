@@ -1,0 +1,297 @@
+{
+ "google": [
+  {
+   "campaign": "Blood test",
+   "group": "Blood test",
+   "name": "blood test",
+   "match": "Broad",
+   "clicks": 2100,
+   "cost": 7239.29,
+   "members": 20
+  },
+  {
+   "campaign": "Blood test",
+   "group": "At home",
+   "name": "at home blood test",
+   "match": "Phrase",
+   "clicks": 870,
+   "cost": 4518.1,
+   "members": 12
+  },
+  {
+   "campaign": "Single markers",
+   "group": "Hormones",
+   "name": "testosterone test",
+   "match": "Phrase",
+   "clicks": 980,
+   "cost": 3298.26,
+   "members": 16
+  },
+  {
+   "campaign": "Competitor",
+   "group": "Comparison",
+   "name": "function health",
+   "match": "Phrase",
+   "clicks": 2350,
+   "cost": 2771.15,
+   "members": 24
+  },
+  {
+   "campaign": "Blood test",
+   "group": "Local",
+   "name": "blood work near me",
+   "match": "Phrase",
+   "clicks": 1650,
+   "cost": 2147.45,
+   "members": 19
+  },
+  {
+   "campaign": "Single markers",
+   "group": "Hormones",
+   "name": "hormone test",
+   "match": "Phrase",
+   "clicks": 760,
+   "cost": 2117.61,
+   "members": 13
+  },
+  {
+   "campaign": "Blood test",
+   "group": "Blood test",
+   "name": "full body blood test",
+   "match": "Phrase",
+   "clicks": 690,
+   "cost": 1933.86,
+   "members": 37
+  },
+  {
+   "campaign": "Blood test",
+   "group": "Blood test",
+   "name": "comprehensive blood panel",
+   "match": "Phrase",
+   "clicks": 540,
+   "cost": 1608.57,
+   "members": 25
+  },
+  {
+   "campaign": "Brand",
+   "group": "Brand",
+   "name": "superpower blood test",
+   "match": "Exact",
+   "clicks": 1624,
+   "cost": 1213.99,
+   "members": 379
+  },
+  {
+   "campaign": "Blood test",
+   "group": "Local",
+   "name": "order blood test online",
+   "match": "Exact",
+   "clicks": 455,
+   "cost": 1206.54,
+   "members": 27
+  },
+  {
+   "campaign": "Blood test",
+   "group": "At home",
+   "name": "at home blood test kit",
+   "match": "Exact",
+   "clicks": 240,
+   "cost": 1154.63,
+   "members": 2
+  },
+  {
+   "campaign": "Longevity",
+   "group": "Longevity",
+   "name": "biological age test",
+   "match": "Phrase",
+   "clicks": 510,
+   "cost": 984.52,
+   "members": 23
+  },
+  {
+   "campaign": "Blood test",
+   "group": "Local",
+   "name": "blood test without doctor",
+   "match": "Phrase",
+   "clicks": 380,
+   "cost": 787.25,
+   "members": 19
+  },
+  {
+   "campaign": "Longevity",
+   "group": "Longevity",
+   "name": "biomarker test",
+   "match": "Phrase",
+   "clicks": 335,
+   "cost": 743.89,
+   "members": 22
+  },
+  {
+   "campaign": "Single markers",
+   "group": "Hormones",
+   "name": "thyroid blood test",
+   "match": "Phrase",
+   "clicks": 310,
+   "cost": 730.86,
+   "members": 14
+  },
+  {
+   "campaign": "Competitor",
+   "group": "Comparison",
+   "name": "function health alternative",
+   "match": "Exact",
+   "clicks": 260,
+   "cost": 508.92,
+   "members": 22
+  },
+  {
+   "campaign": "Longevity",
+   "group": "Longevity",
+   "name": "executive physical",
+   "match": "Phrase",
+   "clicks": 230,
+   "cost": 491.49,
+   "members": 8
+  },
+  {
+   "campaign": "Longevity",
+   "group": "Longevity",
+   "name": "longevity blood test",
+   "match": "Exact",
+   "clicks": 205,
+   "cost": 483.93,
+   "members": 19
+  },
+  {
+   "campaign": "Brand",
+   "group": "Brand",
+   "name": "superpower reviews",
+   "match": "Phrase",
+   "clicks": 420,
+   "cost": 367.75,
+   "members": 33
+  },
+  {
+   "campaign": "Brand",
+   "group": "Brand",
+   "name": "superpower membership",
+   "match": "Exact",
+   "clicks": 610,
+   "cost": 365.89,
+   "members": 128
+  },
+  {
+   "campaign": "Blood test",
+   "group": "Blood test",
+   "name": "annual blood test",
+   "match": "Phrase",
+   "clicks": 148,
+   "cost": 358.03,
+   "members": 17
+  },
+  {
+   "campaign": "Single markers",
+   "group": "Heart",
+   "name": "apob test",
+   "match": "Exact",
+   "clicks": 120,
+   "cost": 221.82,
+   "members": 4
+  },
+  {
+   "campaign": "Single markers",
+   "group": "Heart",
+   "name": "advanced lipid panel",
+   "match": "Exact",
+   "clicks": 88,
+   "cost": 164.48,
+   "members": 8
+  },
+  {
+   "campaign": "Competitor",
+   "group": "Comparison",
+   "name": "insidetracker alternative",
+   "match": "Exact",
+   "clicks": 64,
+   "cost": 113.44,
+   "members": 5
+  }
+ ],
+ "meta": [
+  {
+   "campaign": "Prospecting",
+   "group": "Prospecting",
+   "name": "Broad, US, 25+",
+   "match": "",
+   "clicks": 7900,
+   "cost": 11992.73,
+   "members": 209,
+   "budget": 135.0
+  },
+  {
+   "campaign": "Prospecting",
+   "group": "Prospecting",
+   "name": "Creator partnerships",
+   "match": "",
+   "clicks": 4300,
+   "cost": 7302.32,
+   "members": 190,
+   "budget": 80.0
+  },
+  {
+   "campaign": "Prospecting",
+   "group": "Prospecting",
+   "name": "Founder story video",
+   "match": "",
+   "clicks": 1720,
+   "cost": 3399.59,
+   "members": 33,
+   "budget": 38.0
+  },
+  {
+   "campaign": "Retargeting",
+   "group": "Retargeting",
+   "name": "Site visitors, 30 days",
+   "match": "",
+   "clicks": 1310,
+   "cost": 2421.26,
+   "members": 88,
+   "budget": 27.0
+  },
+  {
+   "campaign": "Prospecting",
+   "group": "Prospecting",
+   "name": "Explainer carousel",
+   "match": "",
+   "clicks": 1180,
+   "cost": 2400.48,
+   "members": 39,
+   "budget": 27.0
+  },
+  {
+   "campaign": "Retargeting",
+   "group": "Retargeting",
+   "name": "Cart abandoners, 14 days",
+   "match": "",
+   "clicks": 290,
+   "cost": 687.2,
+   "members": 34,
+   "budget": 8.0
+  }
+ ],
+ "reconciliation": {
+  "google_says": 896.0,
+  "meta_says": 593.0,
+  "platforms_total": 1489.0,
+  "paid_orders_after_a_click": 1154.0,
+  "paid_orders_all": 1558.0,
+  "caused_by_ads": 692.0,
+  "spend_usd": 63735.3
+ },
+ "causedShare": {
+  "Google brand": 0.157,
+  "Google other": 0.795,
+  "Meta prospecting": 0.607,
+  "Meta retargeting": 0.311
+ }
+}

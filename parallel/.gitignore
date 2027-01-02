@@ -1,0 +1,3 @@
+__pycache__/
+outputs/aggregate_warehouse.sqlite
+outputs/synthetic_population.json

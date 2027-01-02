@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PARALLEL bid desk: what can Superpower pay for a new member?</title>
+<meta name="description" content="A working bid desk by Sara Abia. It turns membership price, costs and renewals into cost targets and keyword bids, and reads a Google Ads or Meta report in your browser.">
+<meta property="og:title" content="PARALLEL bid desk, by Sara Abia">
+<meta property="og:description" content="What can Superpower pay for a new member, and what should each keyword bid?">
+<meta property="og:image" content="https://saraabia.com/parallel/desk/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2313212B'/%3E%3Crect x='5' y='13' width='14' height='6' fill='%2371c9b5'/%3E%3Ccircle cx='21' cy='16' r='4' fill='%23fff'/%3E%3C/svg%3E">
+<style>/*CSS*/</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="name" href="#main">PARALLEL bid desk</a>
+  <nav aria-label="Project links"><a href="../">3D simulation</a><a href="https://github.com/saraabia/portfolio/tree/main/parallel/desk">Code</a><a href="https://saraabia.com/">Sara Abia</a></nav>
+</div></header>
+
+<main id="main">
+<section class="wrap hero">
+  <div class="ask">
+    <h1>What can Superpower pay for a new member?</h1>
+    <p>Set the price, the costs and the renewals. Every cost target and bid on this page follows from them.</p>
+  </div>
+  <div class="slip">
+    <form id="inputs" aria-label="What a member costs to serve" onsubmit="return false">
+      <fieldset class="price"><legend>Membership price</legend>
+        <label><input type="radio" name="price" value="199" checked><span>$199 standard</span></label>
+        <label><input type="radio" name="price" value="179"><span>$179 New Year offer</span></label>
+        <label><input type="radio" name="price" value="399"><span>$399 in NY and NJ</span></label>
+      </fieldset>
+      <label class="field"><span>Lab cost per member</span><span class="num">$<input id="labs" type="number" min="0" max="400" value="77" inputmode="decimal"></span></label>
+      <label class="field"><span>Care and support per member</span><span class="num">$<input id="care" type="number" min="0" max="400" value="17" inputmode="decimal"></span></label>
+      <label class="field"><span>Members who renew the first time</span><span class="num"><input id="r1" type="number" min="1" max="99" value="63" inputmode="decimal">%</span></label>
+      <label class="field"><span>Of those, who renew again</span><span class="num"><input id="r2" type="number" min="1" max="99" value="74" inputmode="decimal">%</span></label>
+      <label class="field"><span>Share to keep after ads</span><span class="num"><input id="keep" type="number" min="0" max="90" value="35" inputmode="decimal">%</span></label>
+      <p class="aside">Prices are from superpower.com. Costs are my placeholders, so put yours in.</p>
+    </form>
+    <div class="answer">
+      <table>
+        <thead><tr><th scope="col">If you count on</th><th scope="col">A member is worth</th><th scope="col">Pay up to</th></tr></thead>
+        <tbody id="payoff"></tbody>
+      </table>
+      <div class="splitbox"><p id="splitTitle"></p><div id="split" class="split"></div></div>
+      <p id="offer" class="finding"></p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="searches">
+  <h2 id="searchTitle">Eight searches at today’s click prices</h2>
+  <p class="lead" id="searchLead"></p>
+  <div id="clickChart" class="clicks"></div>
+  <p class="aside" id="clickNote"></p>
+</section>
+
+<section class="wrap" id="panel">
+  <div class="panelhead">
+    <div><h2>An ad report, read like a blood panel</h2>
+    <p class="lead">Each line shows what a member is likely to cost on that keyword or ad set. Few clicks make a long line. The green zone is what you can pay.</p></div>
+    <div class="tools">
+      <div class="switch" role="group" aria-label="Platform"><button type="button" data-platform="google" aria-pressed="true">Google keywords</button><button type="button" data-platform="meta" aria-pressed="false">Meta ad sets</button></div>
+      <label class="button"><input id="file" type="file" accept=".csv,.tsv,.txt,text/csv"><span>Use your report</span></label>
+      <button type="button" id="download" class="button solid">Download changes</button>
+    </div>
+  </div>
+  <p id="reading" class="aside" aria-live="polite"></p>
+  <div id="filters" class="filters" role="group" aria-label="Show"></div>
+  <div class="tablewrap"><table class="rows" id="rows"><thead></thead><tbody></tbody></table></div>
+  <details><summary>How a bid is set</summary>
+    <ul>
+      <li>A keyword with little data borrows from its ad group, and the ad group borrows from the account. How much it borrows is learned from the report.</li>
+      <li>A keyword is called too costly or in range only when the odds are at least 4 to 1. Until then its bid does not move.</li>
+      <li>The break-even bid is the join rate times the most you can pay, times the share of members the ads caused.</li>
+      <li>No bid moves more than 20% at a time. A keyword paying over twice its break-even price is paused. Brand bids are never raised for looking cheap, because most of those people were already coming.</li>
+      <li>On automated bidding, use the cost limit as the target for each campaign.</li>
+    </ul>
+  </details>
+</section>
+
+<section class="wrap" id="credit">
+  <h2>Platforms claim more members than the bank saw</h2>
+  <div class="two">
+    <div id="creditChart"></div>
+    <form id="shares" aria-label="Share of reported members that ads caused" onsubmit="return false">
+      <p class="lead">Of 100 members a platform reports, how many did its ads cause? These shares lower every limit in the panel. Replace them with your own holdout results.</p>
+      <label class="field"><span>Google brand</span><span class="num"><input data-share="Google brand" type="number" min="0" max="100">%</span></label>
+      <label class="field"><span>Google, everything else</span><span class="num"><input data-share="Google other" type="number" min="0" max="100">%</span></label>
+      <label class="field"><span>Meta prospecting</span><span class="num"><input data-share="Meta prospecting" type="number" min="0" max="100">%</span></label>
+      <label class="field"><span>Meta retargeting</span><span class="num"><input data-share="Meta retargeting" type="number" min="0" max="100">%</span></label>
+    </form>
+  </div>
+</section>
+
+<section class="wrap" id="renewals">
+  <h2>How many renewals before you can trust the price?</h2>
+  <p class="lead">Two real groups of yearly subscribers, followed for 12 years. The forecast sees only the first few renewals and has to guess the rest.</p>
+  <label class="slider"><span>Renewals seen: <output id="seenOut">2</output></span><input id="seen" type="range" min="2" max="6" value="2"></label>
+  <div class="two" id="renewalCharts"></div>
+  <p class="aside">Customer data: Fader and Hardie, How to Project Customer Retention, 2007. Not Superpower members.</p>
+</section>
+
+<section class="wrap" id="test">
+  <h2>Size the market test before paying for it</h2>
+  <div class="two">
+    <form id="plan" aria-label="Market test design" onsubmit="return false">
+      <label class="slider"><span>New members a week: <output></output></span><input name="membersPerWeek" type="range" min="50" max="3000" step="50" value="250"></label>
+      <label class="slider"><span>Pairs of matched markets: <output></output></span><input name="pairs" type="range" min="4" max="50" value="8"></label>
+      <label class="slider"><span>Weeks: <output></output></span><input name="weeks" type="range" min="2" max="16" value="4"></label>
+      <label class="slider"><span>Lift you expect: <output></output></span><input name="lift" type="range" min="2" max="50" value="10"></label>
+    </form>
+    <div class="verdict" aria-live="polite"><p id="planSays"></p><p class="aside">Ads change in one market of each pair. Assumes 8 weeks of history and 12% weekly wobble in each market.</p></div>
+  </div>
+</section>
+
+<section class="wrap sources" id="sources">
+  <h2>What is real here</h2>
+  <div class="two">
+    <div><h3>Real</h3><ul><li>Superpower’s prices, from <a href="https://superpower.com/faqs">its FAQ</a> and home page, January 2, 2027</li><li>Click prices, from Serpstat</li><li>Renewals, from the published study above</li><li>The maths, tested against SciPy and simulation</li></ul></div>
+    <div><h3>Invented</h3><ul><li>The sample ad account: 32,639 clicks and 1,587 orders, built as raw tables and joined in <a href="https://github.com/saraabia/portfolio/tree/main/parallel/desk/warehouse/models">SQL</a></li><li>Lab, care and support costs</li><li>The shares of members that ads caused</li></ul></div>
+  </div>
+  <p class="aside">Independent project by <a href="https://saraabia.com/">Sara Abia</a>, not affiliated with Superpower. Reports you open here stay in your browser. <a href="mailto:abia@usc.edu">abia@usc.edu</a></p>
+</section>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<script>/*ENGINE*/</script>
+<script>const DATA=/*DATA*/;</script>
+<script>/*APP*/</script>
+</body>
+</html>

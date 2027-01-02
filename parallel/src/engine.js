@@ -165,7 +165,33 @@
     }
     boots.sort((a,b)=>a-b);
     const low=boots[Math.floor(boots.length*.025)],high=boots[Math.floor(boots.length*.975)];
-    return {pairs,estimate:point,ci95:[low,high],conclusive:low>0||high<0,simulatedTruth:intervention.purchases-control.purchases};
+    return {pairs,estimate:point,ci95:[low,high],intervalExcludesZero:low>0||high<0,simulatedTruth:intervention.purchases-control.purchases};
+  }
+  // What the NEXT member costs in each channel, measured by adding a small amount of spend.
+  // Averages hide this: a channel can look fine on average while its next dollar loses money.
+  function marginals(budgets,options={},step=500){
+    const now=simulate(budgets,options);
+    return CHANNELS.map((c,j)=>{
+      const more=budgets.slice();more[j]+=step;
+      const then=simulate(more,options),members=then.incremental-now.incremental;
+      return {id:c.id,averageCAC:now.channelCAC[j],nextCAC:members>0?step/members:Infinity,returnPerDollar:(then.netContribution-now.netContribution)/step};
+    });
+  }
+  // How often would the eight-pair test above find the effect, and how big would it look when it did?
+  function geoReliability(control,intervention,runs=3000){
+    const truth=intervention.purchases-control.purchases,T975=2.3646; // t, 7 degrees of freedom
+    let found=0,size=0;
+    for(let k=0;k<runs;k++){
+      let sum=0,sq=0;
+      for(let pair=0;pair<8;pair++){
+        const c=pair*2,t=c+1,shock=(u(pair+k*8,311)-u(pair+k*8,312))*27;
+        const d=intervention.purchaseByGeo[t]-control.purchaseByGeo[t]*.78-control.purchaseByGeo[c]*.22+shock;
+        sum+=d;sq+=d*d;
+      }
+      const mean=sum/8,se=Math.sqrt((sq-sum*sum/8)/7/8);
+      if(Math.abs(mean/se)>T975){found++;size+=Math.abs(mean*16);}
+    }
+    return {truth,chance:found/runs,sizeWhenFound:found?size/found:0,runs};
   }
   // No PII/health statuses; CSV export is a decision memo, not ad-platform conversion payload.
   function csv(baseline,proposed){
@@ -176,7 +202,7 @@
     CHANNELS.forEach((c,j)=>rows.push(['budget_'+c.id,baseline.budgets[j],proposed.budgets[j],proposed.budgets[j]-baseline.budgets[j]]));
     return rows.map(r=>r.join(',')).join('\n');
   }
-  const API={CHANNELS,DEFAULT_BUDGETS,TOTAL,N,STATES,simulate,optimize,geoHoldout,stressTest,normalizeBudgets,csv,people:PEOPLE};
+  const API={CHANNELS,DEFAULT_BUDGETS,TOTAL,N,STATES,simulate,optimize,marginals,geoHoldout,geoReliability,stressTest,normalizeBudgets,csv,people:PEOPLE};
   if(typeof module!=='undefined'&&module.exports) module.exports=API;
-  root.ForkEngine=API;
+  root.ParallelEngine=API;
 })(typeof window!=='undefined'?window:globalThis);

@@ -8,7 +8,8 @@ const result={generated:'deterministic simulator - no timestamp dependency',assu
  base_budgets:E.DEFAULT_BUDGETS,optimized_budgets:opt.budgets,
  baseline:{purchases:baseline.purchases,incremental:baseline.incremental,netContribution:baseline.netContribution,attributed:baseline.attributed,drawn:baseline.drawn,capacityUtil:baseline.capacityUtil},
  proposed:{purchases:proposed.purchases,incremental:proposed.incremental,netContribution:proposed.netContribution,attributed:proposed.attributed,drawn:proposed.drawn,capacityUtil:proposed.capacityUtil},
- geoHoldout:{estimate:geo.estimate,ci95:geo.ci95,simulatedTruth:geo.simulatedTruth,conclusive:geo.conclusive}};
+ geoHoldout:{estimate:geo.estimate,ci95:geo.ci95,simulatedTruth:geo.simulatedTruth,intervalExcludesZero:geo.intervalExcludesZero,reliability:E.geoReliability(baseline,proposed)},
+ nextMemberCost:{baseline:E.marginals(E.DEFAULT_BUDGETS),proposed:E.marginals([13500,10400,9900,9200])}};
 fs.writeFileSync(path.join(out,'model_audit.json'),JSON.stringify(result,null,2));
 fs.writeFileSync(path.join(out,'decision_audit.csv'),E.csv(baseline,proposed));
 fs.writeFileSync(path.join(out,'geo_pair_study.csv'),['pair,control_geo,treatment_geo,did_effect,control_post,treatment_post',...geo.pairs.map(p=>[p.pair,p.control_geo,p.treatment_geo,p.estimate,p.control_post,p.treatment_post].map(x=>typeof x==='number'?x.toFixed(6):x).join(','))].join('\n'));
