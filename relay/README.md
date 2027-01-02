@@ -2,7 +2,7 @@
 
 **Independent Formation Bio Business Development Operations work sample.** Not commissioned by, associated with, or integrated with Formation Bio. Created January 2, 2027.
 
-![Actual app screenshot](outputs/desktop.png)
+![Actual app screenshot](outputs/desktop.jpg)
 
 RELAY tests a very specific operating hypothesis: as an asset-acquisition organization grows, it needs to keep *deal context* attached to each source, approval and handoff. Executing tasks faster without retaining reasons can make the next decision slower.
 
