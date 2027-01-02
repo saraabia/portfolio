@@ -1,0 +1,12 @@
+(function(root,factory){const v=factory();if(typeof module==='object'&&module.exports)module.exports=v;else root.FoodQuestionEngine=v})(typeof self!=='undefined'?self:this,function(){'use strict';
+const ALLERGENS=['milk','eggs','fish','crustacean shellfish','tree nuts','peanuts','wheat','soybeans','sesame'];
+function status(dish,allergen,review){
+if(!ALLERGENS.includes(allergen))throw new Error('Unknown allergen');
+if(dish.declared.includes(allergen))return{code:'contains',headline:'Contains '+allergen,description:'Listed ingredients contain the selected allergen. Do not treat this dish as suitable for that allergy.',canReview:false};
+if(!review||review.dish!==dish.id||review.allergen!==allergen||review.version!==String(dish.version||1)||!review.ingredientCheck||!review.crossContactCheck)return{code:'unknown',headline:'Cannot confirm yet',description:'Ingredient information or cross-contact controls are not fully verified. Ask the venue directly before ordering.',canReview:true};
+return{code:'reviewed',headline:'Staff review recorded',description:'The fictional staff check found no declared '+allergen+' ingredient. This does not guarantee absence or suitability. Discuss your allergy and cross-contact needs with qualified venue staff.',canReview:true};}
+function reviewDish(dish,allergen,note,ingredientCheck,crossContactCheck){if(!ALLERGENS.includes(allergen))throw Error('Unsupported allergen');if(dish.declared.includes(allergen))throw Error('Cannot mark a known allergen as absent.');if(!ingredientCheck||!crossContactCheck)throw Error('Both recipe and cross-contact checks are required.');if(String(note||'').trim().length<12)throw Error('Record a meaningful verification note.');return{dish:dish.id,allergen,note:String(note).trim(),ingredientCheck:true,crossContactCheck:true,version:String(dish.version||1),origin:'FICTIONAL STAFF REVIEW'};}
+function invalidates(before,after){return String(before.version||1)!==String(after.version||1);}
+function exportRows(items,allergen,reviews){return items.map(d=>({dish:d.name,venue:d.venue,allergen,status:status(d,allergen,reviews[d.id+'-'+allergen]).code,evidence_gaps:d.uncertain.join(' / ')}));}
+function csv(rows){const cols=['dish','venue','allergen','status','evidence_gaps'];return cols.join(',')+'\n'+rows.map(r=>cols.map(k=>'"'+String(r[k]).replaceAll('"','""')+'"').join(',')).join('\n');}
+return{ALLERGENS,status,reviewDish,invalidates,exportRows,csv};});
